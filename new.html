@@ -51,7 +51,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
 
 <main id="homePage"><div class="container">
 <div class="card"><h2 style="text-align:center">📊 सम्मेलन का मुख्य डैशबोर्ड</h2>
-<div class="stats"><div class="stat"><b id="publicReg">0</b><span>कुल पंजीयन</span></div><div class="stat"><b id="publicDon">₹0</b><span>कुल दान</span></div><div class="stat"><b id="publicExp">₹0</b><span>कुल खर्च</span></div><div class="stat"><b id="publicBal">₹0</b><span>शेष राशि</span></div></div><p class="msg" id="publicStatus">डैशबोर्ड लोड हो रहा है...</p></div>
+<div class="stats"><div class="stat"><b id="publicReg">0</b><span>कुल पंजीयन</span></div></div><p class="msg" id="publicStatus">डैशबोर्ड लोड हो रहा है...</p></div>
 <div class="card"><h2 style="text-align:center">🔐 लॉगिन पोर्टल</h2><div class="login-grid">
 <div class="card"><h3 style="text-align:center">👑 एडमिन लॉगिन</h3><label>यूजरनेम</label><input id="adminUser"><label>पासवर्ड</label><input id="adminPass" type="password"><button id="adminLoginBtn" onclick="login('admin')">एडमिन लॉगिन</button><div class="msg err" id="adminMsg"></div></div>
 <div class="card"><h3 style="text-align:center">👤 ऑपरेटर लॉगिन</h3><label>यूजरनेम</label><input id="operatorUser"><label>पासवर्ड</label><input id="operatorPass" type="password"><button id="operatorLoginBtn" onclick="login('operator')">ऑपरेटर लॉगिन</button><div class="msg err" id="operatorMsg"></div></div>
@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
 
 <main id="appPage" class="hidden"><div class="container">
 <div class="card"><div class="flex" style="justify-content:space-between"><h2 id="welcome">नमस्कार</h2><button class="danger small" onclick="logout()">लॉगआउट</button></div><p id="roleInfo"></p></div>
-<div class="card"><h2>📊 आपका डैशबोर्ड</h2><div class="stats"><div class="stat"><b id="myReg">0</b><span>पंजीयन</span></div><div class="stat"><b id="myDon">₹0</b><span>दान</span></div><div class="stat"><b id="myExp">₹0</b><span>खर्च</span></div><div class="stat"><b id="myBal">₹0</b><span>शेष राशि</span></div></div><button class="secondary" onclick="loadDashboard()">🔄 डैशबोर्ड अपडेट करें</button></div>
+<div class="card"><h2>📊 आपका डैशबोर्ड</h2><div class="stats"><div class="stat"><b id="myReg">0</b><span>पंजीयन</span></div><d</div><button class="secondary" onclick="loadDashboard()">🔄 डैशबोर्ड अपडेट करें</button></div>
 
 <div class="card adminOnly hidden"><h2>⚙️ एडमिन पैनल</h2>
 <div class="tabs"><button class="secondary" onclick="showAdminTab('col')">🧾 कॉलम प्रबंधन</button><button class="secondary" onclick="showAdminTab('op')">👥 ऑपरेटर बनाएं</button><button class="secondary" onclick="showAdminTab('report')">📊 ऑपरेटर रिपोर्ट</button></div>
