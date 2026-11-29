@@ -17,6 +17,7 @@ h2,h3{color:#9a3412}
 label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
 input,select{width:100%;padding:11px;border:1px solid #d6d3d1;border-radius:9px;font:inherit}
 button{border:0;background:#ea580c;color:white;padding:12px 16px;border-radius:9px;font-weight:700;cursor:pointer;width:100%;margin-top:10px;font:inherit}
+button:disabled{opacity:.6;cursor:wait}
 button.secondary{background:white;color:#c2410c;border:1px solid #ea580c}
 button.danger{background:#dc2626}
 button.small{width:auto;padding:8px 12px;font-size:13px}
@@ -26,7 +27,7 @@ button.small{width:auto;padding:8px 12px;font-size:13px}
 .login-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{width:auto;flex:1}
-.msg{text-align:center;font-weight:700;margin-top:10px;color:#15803d}
+.msg{text-align:center;font-weight:700;margin-top:10px;color:#15803d;overflow-wrap:anywhere}
 .err{color:#dc2626}
 .field-row{border:1px solid #fed7aa;padding:12px;border-radius:10px;margin:10px 0;background:#fffaf5}
 .field-row input[type=checkbox]{width:auto}
@@ -40,7 +41,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border:1px solid #fed7aa;padding:8px;text-align:left}
 th{background:#fff7ed}
 .table-wrap{overflow-x:auto}
-.stat-note{font-size:12px;color:#78716c}
 @media(max-width:650px){
  .stats{grid-template-columns:1fr 1fr}
  .login-grid{grid-template-columns:1fr}
@@ -64,7 +64,6 @@ th{background:#fff7ed}
 
 <main id="homePage">
 <div class="container">
-
 <div class="card">
 <h2 style="text-align:center">📊 सम्मेलन का मुख्य डैशबोर्ड</h2>
 <div class="stats">
@@ -85,7 +84,7 @@ th{background:#fff7ed}
 <input id="adminUser" autocomplete="username">
 <label>पासवर्ड</label>
 <input id="adminPass" type="password" autocomplete="current-password">
-<button onclick="login('admin')">एडमिन लॉगिन</button>
+<button id="adminLoginBtn" onclick="login('admin')">एडमिन लॉगिन</button>
 <div class="msg err" id="adminMsg"></div>
 </div>
 <div class="card">
@@ -94,7 +93,7 @@ th{background:#fff7ed}
 <input id="operatorUser" autocomplete="username">
 <label>पासवर्ड</label>
 <input id="operatorPass" type="password" autocomplete="current-password">
-<button onclick="login('operator')">ऑपरेटर लॉगिन</button>
+<button id="operatorLoginBtn" onclick="login('operator')">ऑपरेटर लॉगिन</button>
 <div class="msg err" id="operatorMsg"></div>
 </div>
 </div>
@@ -104,7 +103,6 @@ th{background:#fff7ed}
 
 <main id="appPage" class="hidden">
 <div class="container">
-
 <div class="card">
 <div class="flex" style="justify-content:space-between">
 <h2 id="welcome">नमस्कार</h2>
@@ -124,7 +122,6 @@ th{background:#fff7ed}
 <button class="secondary" onclick="loadDashboard()">🔄 डैशबोर्ड अपडेट करें</button>
 </div>
 
-<!-- ADMIN PANEL -->
 <div class="card adminOnly hidden">
 <h2>⚙️ एडमिन पैनल</h2>
 <div class="tabs">
@@ -176,7 +173,6 @@ th{background:#fff7ed}
 </div>
 </div>
 
-<!-- RECEIPT FORM -->
 <div class="card" id="receiptFormCard">
 <h2>🧾 रसीद बनाएं</h2>
 <div class="tabs">
@@ -184,7 +180,6 @@ th{background:#fff7ed}
 <button class="secondary" onclick="setType('don')">🙏 दान</button>
 <button class="secondary adminOnly hidden" onclick="setType('exp')">📒 खर्च</button>
 </div>
-
 <p style="text-align:center"><b id="typeName">पंजीयन रसीद</b></p>
 
 <div id="f-reg">
@@ -203,9 +198,7 @@ th{background:#fff7ed}
 <label>दान राशि ₹ *</label><input id="dAmount" type="number" min="1">
 <label>दान का प्रकार</label>
 <select id="dType">
-<option>सामान्य</option>
-<option>गुप्त</option>
-<option>विशेष</option>
+<option>सामान्य</option><option>गुप्त</option><option>विशेष</option>
 </select>
 </div>
 
@@ -221,14 +214,12 @@ th{background:#fff7ed}
 <div class="msg" id="msg"></div>
 </div>
 
-<!-- RECEIPT PREVIEW -->
 <div class="card hidden" id="receiptCard">
 <div class="receipt" id="receiptBox"></div>
 <button class="no-print" onclick="window.print()">🖨️ प्रिंट / PDF</button>
 <button class="secondary no-print" onclick="newReceipt()">➕ नई रसीद</button>
 </div>
 
-<!-- RECORD LISTS -->
 <div class="card">
 <h2>📋 रिकॉर्ड और रिपोर्ट</h2>
 <div class="tabs">
@@ -244,7 +235,6 @@ th{background:#fff7ed}
 </div>
 <div class="msg" id="listMsg"></div>
 </div>
-
 </div>
 </main>
 
@@ -254,6 +244,7 @@ th{background:#fff7ed}
 </footer>
 
 <script>
+/* अपना Apps Script Web App URL यहाँ डालें */
 const API_URL = "https://script.google.com/macros/s/AKfycbzeclWgmPQdS180kyU6aufd5he2_uWVkF_vnvQ4AfKwOA013TjfLiNGHuRsWN_oMr8fzQ/exec";
 
 let TOKEN = sessionStorage.getItem("spr_token") || "";
@@ -264,20 +255,33 @@ let formFields = [];
 let saving = false;
 
 async function call(action, data = {}) {
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {"Content-Type":"text/plain;charset=utf-8"},
-    body: JSON.stringify({
-      action,
-      token: TOKEN,
-      ...data
-    })
-  });
+  let response;
 
-  const result = await response.json();
+  try {
+    response = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({action, token:TOKEN, ...data})
+    });
+  } catch (err) {
+    throw new Error("Google Apps Script से संपर्क नहीं हो पाया। इंटरनेट और Web App URL जाँचें। " + err.message);
+  }
 
-  if (!result.success && action !== "publicDashboard") {
-    throw new Error(result.message || "अनुरोध पूरा नहीं हुआ");
+  const raw = await response.text();
+  let result;
+
+  try {
+    result = JSON.parse(raw);
+  } catch (err) {
+    throw new Error("API ने JSON जवाब नहीं दिया। Apps Script को Web App के रूप में Deploy करें। जवाब: " + raw.slice(0,180));
+  }
+
+  if (!response.ok) {
+    throw new Error("HTTP त्रुटि: " + response.status);
+  }
+
+  if (result.success === false) {
+    throw new Error(result.message || "सर्वर ने अनुरोध अस्वीकार किया।");
   }
 
   return result;
@@ -293,79 +297,67 @@ function v(id) {
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
 
 async function loadPublic() {
+  const status = document.getElementById("publicStatus");
   try {
     const r = await call("publicDashboard");
-
-    if (!r.success) throw new Error(r.message);
-
     document.getElementById("publicReg").textContent = r.registrations || 0;
     document.getElementById("publicDon").textContent = money(r.donation);
     document.getElementById("publicExp").textContent = money(r.expenses);
     document.getElementById("publicBal").textContent = money(r.balance);
-
-    document.getElementById("publicStatus").textContent =
-      "डैशबोर्ड सफलतापूर्वक अपडेट हुआ";
+    status.textContent = "डैशबोर्ड सफलतापूर्वक अपडेट हुआ";
+    status.classList.remove("err");
   } catch (e) {
-    document.getElementById("publicStatus").textContent =
-      "डैशबोर्ड लोड नहीं हुआ: " + e.message;
+    status.textContent = "डैशबोर्ड लोड नहीं हुआ: " + e.message;
+    status.classList.add("err");
   }
 }
 
 async function login(role) {
-  const admin = role === "admin";
-  const username = v(admin ? "adminUser" : "operatorUser");
-  const password = document.getElementById(
-    admin ? "adminPass" : "operatorPass"
-  ).value;
-
-  const msg = document.getElementById(
-    admin ? "adminMsg" : "operatorMsg"
-  );
+  const isAdmin = role === "admin";
+  const username = v(isAdmin ? "adminUser" : "operatorUser");
+  const password = document.getElementById(isAdmin ? "adminPass" : "operatorPass").value;
+  const msg = document.getElementById(isAdmin ? "adminMsg" : "operatorMsg");
+  const btn = document.getElementById(isAdmin ? "adminLoginBtn" : "operatorLoginBtn");
 
   if (!username || !password) {
     msg.textContent = "यूजरनेम और पासवर्ड भरें";
     return;
   }
 
+  btn.disabled = true;
   msg.textContent = "लॉगिन हो रहा है...";
 
   try {
-    const r = await call("login", {
-      username,
-      password,
-      expectedRole: role
-    });
+    const r = await call("login", {username, password, expectedRole:role});
+
+    if (!r.token || !r.role) throw new Error("सर्वर से लॉगिन टोकन प्राप्त नहीं हुआ।");
 
     TOKEN = r.token;
     ROLE = r.role;
-    USERNAME = username;
+    USERNAME = r.username || username;
 
     sessionStorage.setItem("spr_token", TOKEN);
     sessionStorage.setItem("spr_role", ROLE);
     sessionStorage.setItem("spr_username", USERNAME);
 
+    msg.textContent = "";
     await openApp(r.name);
   } catch (e) {
-    msg.textContent = e.message;
+    msg.textContent = "लॉगिन त्रुटि: " + e.message;
+  } finally {
+    btn.disabled = false;
   }
 }
 
 async function openApp(name) {
   document.getElementById("homePage").classList.add("hidden");
   document.getElementById("appPage").classList.remove("hidden");
-
-  document.getElementById("welcome").textContent =
-    "नमस्कार, " + (name || USERNAME);
-
+  document.getElementById("welcome").textContent = "नमस्कार, " + (name || USERNAME);
   document.getElementById("roleInfo").textContent =
     ROLE === "admin"
       ? "👑 एडमिन - सभी रिकॉर्ड, ऑपरेटर और रिपोर्ट प्रबंधन"
@@ -375,9 +367,7 @@ async function openApp(name) {
     el.classList.toggle("hidden", ROLE !== "admin");
   });
 
-  if (ROLE === "operator") {
-    setType("reg");
-  }
+  if (ROLE === "operator") setType("reg");
 
   try {
     await loadFields();
@@ -385,7 +375,7 @@ async function openApp(name) {
     renderDynamic();
     await loadDashboard();
   } catch (e) {
-    alert(e.message);
+    alert("ऐप लोड नहीं हुआ: " + e.message);
     logout();
   }
 }
@@ -394,50 +384,39 @@ function logout() {
   TOKEN = "";
   ROLE = "";
   USERNAME = "";
-
   sessionStorage.removeItem("spr_token");
   sessionStorage.removeItem("spr_role");
   sessionStorage.removeItem("spr_username");
-
   document.getElementById("appPage").classList.add("hidden");
   document.getElementById("homePage").classList.remove("hidden");
-
   loadPublic();
 }
 
 async function loadDashboard() {
-  try {
-    const r = await call("dashboard");
-
-    document.getElementById("myReg").textContent = r.registrations || 0;
-    document.getElementById("myDon").textContent = money(r.donation);
-    document.getElementById("myExp").textContent = money(r.expenses);
-    document.getElementById("myBal").textContent = money(r.balance);
-  } catch (e) {
-    alert(e.message);
-  }
+  const r = await call("dashboard");
+  document.getElementById("myReg").textContent = r.registrations || 0;
+  document.getElementById("myDon").textContent = money(r.donation);
+  document.getElementById("myExp").textContent = money(r.expenses);
+  document.getElementById("myBal").textContent = money(r.balance);
 }
 
-// ADMIN TABS
+/* ADMIN TABS */
 function showAdminTab(tab) {
   ["col","op","report"].forEach(x => {
-    document.getElementById("admin-" + x)
-      .classList.toggle("hidden", x !== tab);
+    document.getElementById("admin-" + x).classList.toggle("hidden", x !== tab);
   });
-
   if (tab === "op") loadOperators();
   if (tab === "report") loadOperatorReport();
 }
 
-// DYNAMIC FORM BUILDER
+/* DYNAMIC FORM BUILDER */
 async function loadFields() {
   const r = await call("getFormFields");
-  formFields = r.data || [];
+  formFields = Array.isArray(r.data) ? r.data : [];
 }
 
 function renderBuilder() {
   const box = document.getElementById("builderFields");
-
   if (!formFields.length) {
     box.innerHTML = "<p>अभी कोई अतिरिक्त कॉलम नहीं है।</p>";
     return;
@@ -447,7 +426,6 @@ function renderBuilder() {
     <div class="field-row">
       <label>कॉलम का नाम</label>
       <input class="f-label" data-i="${i}" value="${esc(f.label)}">
-
       <label>कॉलम का प्रकार</label>
       <select class="f-type" data-i="${i}">
         <option value="text" ${f.type==="text"?"selected":""}>टेक्स्ट</option>
@@ -456,255 +434,194 @@ function renderBuilder() {
         <option value="date" ${f.type==="date"?"selected":""}>तारीख</option>
         <option value="select" ${f.type==="select"?"selected":""}>ड्रॉपडाउन</option>
       </select>
-
       <div class="flex">
         <label><input type="checkbox" class="f-req" data-i="${i}" ${f.required?"checked":""}> अनिवार्य</label>
         <label><input type="checkbox" class="f-act" data-i="${i}" ${f.active?"checked":""}> सक्रिय</label>
         <button class="danger small" onclick="deleteField(${i})">हटाएं</button>
       </div>
-
       <label>ड्रॉपडाउन विकल्प (कॉमा लगाकर लिखें)</label>
       <input class="f-opt" data-i="${i}" value="${esc((f.options||[]).join(", "))}">
     </div>
   `).join("");
 
   document.querySelectorAll(".f-label").forEach(el =>
-    el.oninput = () => formFields[el.dataset.i].label = el.value
+    el.oninput = () => formFields[Number(el.dataset.i)].label = el.value
   );
-
   document.querySelectorAll(".f-type").forEach(el =>
-    el.onchange = () => formFields[el.dataset.i].type = el.value
+    el.onchange = () => formFields[Number(el.dataset.i)].type = el.value
   );
-
   document.querySelectorAll(".f-req").forEach(el =>
-    el.onchange = () => formFields[el.dataset.i].required = el.checked
+    el.onchange = () => formFields[Number(el.dataset.i)].required = el.checked
   );
-
   document.querySelectorAll(".f-act").forEach(el =>
-    el.onchange = () => formFields[el.dataset.i].active = el.checked
+    el.onchange = () => formFields[Number(el.dataset.i)].active = el.checked
   );
-
   document.querySelectorAll(".f-opt").forEach(el =>
-    el.oninput = () => {
-      formFields[el.dataset.i].options =
-        el.value.split(",").map(x => x.trim()).filter(Boolean);
-    }
+    el.oninput = () => formFields[Number(el.dataset.i)].options =
+      el.value.split(",").map(x => x.trim()).filter(Boolean)
   );
 }
 
 function addField() {
   formFields.push({
-    id: "field_" + Date.now(),
-    label: "नया कॉलम",
-    type: "text",
-    required: false,
-    options: [],
-    active: true
+    id:"field_" + Date.now(),
+    label:"नया कॉलम",
+    type:"text",
+    required:false,
+    options:[],
+    active:true
   });
-
   renderBuilder();
 }
 
 function deleteField(i) {
   if (!confirm("क्या यह कॉलम हटाना चाहते हैं?")) return;
-
-  formFields.splice(i, 1);
+  formFields.splice(i,1);
   renderBuilder();
   renderDynamic();
 }
 
 async function saveFields() {
   const msg = document.getElementById("builderMsg");
-
   if (formFields.some(f => !String(f.label || "").trim())) {
     msg.textContent = "हर कॉलम का नाम भरें";
     return;
   }
-
   msg.textContent = "सेव हो रहा है...";
-
   try {
-    const r = await call("saveFormFields", {
-      fields: formFields
-    });
-
+    const r = await call("saveFormFields", {fields:formFields});
     formFields = r.data || formFields;
-
     renderBuilder();
     renderDynamic();
-
     msg.textContent = "✅ कॉलम Google Sheets में सुरक्षित हो गए";
   } catch (e) {
     msg.textContent = "त्रुटि: " + e.message;
   }
 }
 
-// OPERATOR MANAGEMENT
+/* OPERATOR MANAGEMENT */
 async function addOp() {
   const msg = document.getElementById("opMsg");
-
   if (!v("oName") || !v("oUser") || !v("oPass")) {
     msg.textContent = "नाम, यूजरनेम और पासवर्ड भरें";
     return;
   }
-
   if (v("oPass").length < 6) {
     msg.textContent = "पासवर्ड कम से कम 6 अक्षर का हो";
     return;
   }
-
   msg.textContent = "ऑपरेटर बनाया जा रहा है...";
-
   try {
     const r = await call("addOp", {
-      data: {
-        name: v("oName"),
-        username: v("oUser"),
-        password: v("oPass"),
-        village: v("oVillage")
+      data:{
+        name:v("oName"),
+        username:v("oUser"),
+        password:v("oPass"),
+        village:v("oVillage")
       }
     });
-
     msg.textContent = "✅ " + r.message;
-
     ["oName","oUser","oPass","oVillage"].forEach(id => {
       document.getElementById(id).value = "";
     });
-
-    loadOperators();
+    await loadOperators();
   } catch (e) {
     msg.textContent = "त्रुटि: " + e.message;
   }
 }
 
 async function loadOperators() {
+  const body = document.getElementById("opTable");
+  body.innerHTML = '<tr><td colspan="3">लोड हो रहा है...</td></tr>';
   try {
     const r = await call("listOperators");
     const rows = r.data || [];
-
-    document.getElementById("opTable").innerHTML =
-      rows.length ? rows.map(o => `
-        <tr>
-          <td>${esc(o.name)}</td>
-          <td>${esc(o.username)}</td>
-          <td>${esc(o.village)}</td>
-        </tr>
-      `).join("") :
-      '<tr><td colspan="3">अभी कोई ऑपरेटर नहीं है</td></tr>';
-
+    body.innerHTML = rows.length ? rows.map(o => `
+      <tr><td>${esc(o.name)}</td><td>${esc(o.username)}</td><td>${esc(o.village)}</td></tr>
+    `).join("") : '<tr><td colspan="3">अभी कोई ऑपरेटर नहीं है</td></tr>';
   } catch (e) {
-    document.getElementById("opTable").innerHTML =
-      `<tr><td colspan="3">${esc(e.message)}</td></tr>`;
+    body.innerHTML = `<tr><td colspan="3">${esc(e.message)}</td></tr>`;
   }
 }
 
 async function loadOperatorReport() {
   try {
     const r = await call("operatorReport");
-
     document.getElementById("reportTable").innerHTML =
       (r.data || []).map(o => `
-        <tr>
-          <td>${esc(o.name)}</td>
-          <td>${esc(o.username)}</td>
-          <td>${o.total}</td>
-        </tr>
-      `).join("") ||
-      '<tr><td colspan="3">कोई रिकॉर्ड नहीं</td></tr>';
-
+        <tr><td>${esc(o.name)}</td><td>${esc(o.username)}</td><td>${o.total}</td></tr>
+      `).join("") || '<tr><td colspan="3">कोई रिकॉर्ड नहीं</td></tr>';
     document.getElementById("reportTotal").textContent =
       "कुल पंजीयन: " + r.grandTotal;
-
   } catch (e) {
     document.getElementById("reportTotal").textContent = e.message;
   }
 }
 
-// RECEIPT TYPE
+/* RECEIPT TYPE */
 function setType(t) {
   if (t === "exp" && ROLE !== "admin") return;
-
   TYPE = t;
-
   document.getElementById("typeName").textContent =
-    t === "reg" ? "पंजीयन रसीद" :
-    t === "don" ? "दान रसीद" : "खर्च रसीद";
+    t === "reg" ? "पंजीयन रसीद" : t === "don" ? "दान रसीद" : "खर्च रसीद";
 
   ["reg","don","exp"].forEach(x => {
-    document.getElementById("f-" + x)
-      .classList.toggle("hidden", x !== t);
+    document.getElementById("f-" + x).classList.toggle("hidden", x !== t);
   });
-
   document.getElementById("receiptCard").classList.add("hidden");
-
   renderDynamic();
 }
 
-// DYNAMIC RECEIPT FIELDS
+/* DYNAMIC RECEIPT FIELDS */
 function renderDynamic() {
   const box = document.getElementById("dynamicFields");
   const active = formFields.filter(f => f.active);
-
   if (!active.length) {
     box.innerHTML = "";
     return;
   }
 
-  box.innerHTML =
-    "<h3>अतिरिक्त जानकारी</h3>" +
-    active.map(f => {
-      if (f.type === "select") {
-        return `
-          <label>${esc(f.label)} ${f.required?"*":""}</label>
-          <select id="custom_${esc(f.id)}">
-            <option value="">चुनें</option>
-            ${(f.options||[]).map(o =>
-              `<option value="${esc(o)}">${esc(o)}</option>`
-            ).join("")}
-          </select>`;
-      }
-
-      const type = f.type === "mobile" ? "tel" :
-        f.type === "date" ? "date" :
-        f.type === "number" ? "number" : "text";
-
+  box.innerHTML = "<h3>अतिरिक्त जानकारी</h3>" + active.map(f => {
+    if (f.type === "select") {
       return `
         <label>${esc(f.label)} ${f.required?"*":""}</label>
-        <input id="custom_${esc(f.id)}"
-          type="${type}"
-          ${f.type==="mobile"?'maxlength="10"':''}>
-      `;
-    }).join("");
+        <select id="custom_${esc(f.id)}">
+          <option value="">चुनें</option>
+          ${(f.options||[]).map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}
+        </select>`;
+    }
+    const type = f.type === "mobile" ? "tel" :
+      f.type === "date" ? "date" :
+      f.type === "number" ? "number" : "text";
+    return `
+      <label>${esc(f.label)} ${f.required?"*":""}</label>
+      <input id="custom_${esc(f.id)}" type="${type}"
+        ${f.type==="mobile"?'maxlength="10"':''}>
+    `;
+  }).join("");
 }
 
 function getCustom() {
   const data = {};
-
   for (const f of formFields.filter(x => x.active)) {
     const el = document.getElementById("custom_" + f.id);
     const value = el ? el.value.trim() : "";
-
     data[f.id] = value;
-
     if (f.required && !value) {
       alert(f.label + " भरें");
       return null;
     }
-
-    if (f.type === "mobile" && value &&
-        !/^[0-9]{10}$/.test(value)) {
+    if (f.type === "mobile" && value && !/^[0-9]{10}$/.test(value)) {
       alert(f.label + " 10 अंकों का होना चाहिए");
       return null;
     }
   }
-
   return data;
 }
 
-// SAVE AND GENERATE RECEIPT
+/* SAVE AND PRINT RECEIPT */
 async function makeReceipt() {
   if (saving) return;
-
   const custom = getCustom();
   if (custom === null) return;
 
@@ -717,32 +634,23 @@ async function makeReceipt() {
       alert("गांव, वर और वधू का नाम भरें");
       return;
     }
-
     if (v("rMobile") && !/^[0-9]{10}$/.test(v("rMobile"))) {
       alert("मोबाइल नंबर 10 अंकों का होना चाहिए");
       return;
     }
-
     action = "saveReg";
-
     data = {
-      village: v("rVillage"),
-      groom: v("rGroom"),
-      bride: v("rBride"),
-      father: v("rFather"),
-      mobile: v("rMobile"),
-      amount: Number(v("rAmount") || 0),
-      customFields: custom
+      village:v("rVillage"), groom:v("rGroom"), bride:v("rBride"),
+      father:v("rFather"), mobile:v("rMobile"),
+      amount:Number(v("rAmount") || 0), customFields:custom
     };
-
     rows = `
       <tr><td>गांव</td><td>${esc(data.village)}</td></tr>
       <tr><td>वर का नाम</td><td>${esc(data.groom)}</td></tr>
       <tr><td>वधू का नाम</td><td>${esc(data.bride)}</td></tr>
       <tr><td>पिता का नाम</td><td>${esc(data.father)}</td></tr>
       <tr><td>मोबाइल</td><td>${esc(data.mobile)}</td></tr>
-      <tr><td>पंजीयन राशि</td><td>${money(data.amount)}</td></tr>
-    `;
+      <tr><td>पंजीयन राशि</td><td>${money(data.amount)}</td></tr>`;
   }
 
   if (TYPE === "don") {
@@ -750,30 +658,21 @@ async function makeReceipt() {
       alert("दान राशि सही भरें");
       return;
     }
-
     if (v("dType") !== "गुप्त" && !v("dName")) {
       alert("दानदाता का नाम भरें");
       return;
     }
-
     action = "saveDon";
-
     data = {
-      village: v("dVillage"),
-      name: v("dName"),
-      father: v("dFather"),
-      amount: Number(v("dAmount")),
-      type: v("dType"),
-      customFields: custom
+      village:v("dVillage"), name:v("dName"), father:v("dFather"),
+      amount:Number(v("dAmount")), type:v("dType"), customFields:custom
     };
-
     rows = `
       <tr><td>गांव</td><td>${esc(data.village)}</td></tr>
       <tr><td>दानदाता</td><td>${data.type==="गुप्त"?"गुप्त दान":esc(data.name)}</td></tr>
       <tr><td>पिता का नाम</td><td>${data.type==="गुप्त"?"-":esc(data.father)}</td></tr>
       <tr><td>दान का प्रकार</td><td>${esc(data.type)}</td></tr>
-      <tr><td>दान राशि</td><td>${money(data.amount)}</td></tr>
-    `;
+      <tr><td>दान राशि</td><td>${money(data.amount)}</td></tr>`;
   }
 
   if (TYPE === "exp") {
@@ -781,23 +680,16 @@ async function makeReceipt() {
       alert("खर्च मद और सही राशि भरें");
       return;
     }
-
     action = "saveExp";
-
     data = {
-      item: v("eItem"),
-      description: v("eDesc"),
-      paidBy: v("ePaid"),
-      amount: Number(v("eAmount")),
-      customFields: custom
+      item:v("eItem"), description:v("eDesc"),
+      paidBy:v("ePaid"), amount:Number(v("eAmount")), customFields:custom
     };
-
     rows = `
       <tr><td>खर्च मद</td><td>${esc(data.item)}</td></tr>
       <tr><td>विवरण</td><td>${esc(data.description)}</td></tr>
       <tr><td>भुगतानकर्ता</td><td>${esc(data.paidBy)}</td></tr>
-      <tr><td>राशि</td><td>${money(data.amount)}</td></tr>
-    `;
+      <tr><td>राशि</td><td>${money(data.amount)}</td></tr>`;
   }
 
   saving = true;
@@ -807,52 +699,32 @@ async function makeReceipt() {
 
   try {
     const result = await call(action, {data});
-
-    // केवल सर्वर की सफलता के बाद रसीद दिखाई जाएगी।
     if (!result.success || !result.receipt) {
-      throw new Error(result.message || "रसीद सुरक्षित नहीं हुई");
+      throw new Error(result.message || "रसीद सुरक्षित नहीं हुई।");
     }
 
     for (const f of formFields.filter(x => x.active)) {
       const value = custom[f.id];
-      if (value) {
-        rows += `
-          <tr>
-            <td>${esc(f.label)}</td>
-            <td>${esc(value)}</td>
-          </tr>`;
-      }
+      if (value) rows += `<tr><td>${esc(f.label)}</td><td>${esc(value)}</td></tr>`;
     }
 
-    const title =
-      TYPE === "reg" ? "पंजीयन रसीद" :
+    const title = TYPE === "reg" ? "पंजीयन रसीद" :
       TYPE === "don" ? "दान रसीद" : "खर्च रसीद";
-
-    const date = new Date().toLocaleDateString("hi-IN");
 
     document.getElementById("receiptBox").innerHTML = `
       <h2 style="text-align:center">🏵️ यादव समाज सामूहिक विवाह सम्मेलन</h2>
       <p style="text-align:center;font-weight:bold">${title}</p>
-      <p style="text-align:center">
-        रसीद क्रमांक: <b>${esc(result.receipt)}</b>
-        <br>दिनांक: ${date}
-      </p>
-      <hr>
-      <table>${rows}</table>
-      <hr>
+      <p style="text-align:center">रसीद क्रमांक: <b>${esc(result.receipt)}</b>
+      <br>दिनांक: ${new Date().toLocaleDateString("hi-IN")}</p>
+      <hr><table>${rows}</table><hr>
       <p style="text-align:center">॥ राधे राधे ॥</p>
-      <div class="sign">
-        <span>प्राप्तकर्ता</span>
-        <span>हस्ताक्षर</span>
-      </div>
-    `;
+      <div class="sign"><span>प्राप्तकर्ता</span><span>हस्ताक्षर</span></div>`;
 
     document.getElementById("receiptCard").classList.remove("hidden");
     msg.textContent = "✅ " + result.message + " | " + result.receipt;
 
     await loadDashboard();
     await loadPublic();
-
   } catch (e) {
     msg.textContent = "❌ " + e.message;
     alert("रिकॉर्ड सुरक्षित नहीं हुआ: " + e.message);
@@ -865,101 +737,65 @@ async function makeReceipt() {
 
 function newReceipt() {
   document.getElementById("receiptCard").classList.add("hidden");
-
   document.querySelectorAll("#receiptFormCard input").forEach(el => {
-    if (el.id === "rAmount") {
-      el.value = "1100";
-    } else {
-      el.value = "";
-    }
+    el.value = el.id === "rAmount" ? "1100" : "";
   });
-
   document.getElementById("dType").value = "सामान्य";
   document.getElementById("msg").textContent = "";
-
   renderDynamic();
 }
 
-// RECORD LISTS
+/* RECORD LISTS */
 async function loadList(action) {
   const head = document.getElementById("listHead");
   const body = document.getElementById("listBody");
   const msg = document.getElementById("listMsg");
-
   body.innerHTML = '<tr><td>लोड हो रहा है...</td></tr>';
 
   try {
     const r = await call(action);
+    const rows = r.data || [];
 
     if (action === "listReg") {
-      head.innerHTML = `
-        <tr>
-          <th>रसीद</th><th>प्रकार</th><th>गांव</th>
-          <th>नाम</th><th>पिता</th><th>राशि</th><th>ऑपरेटर</th>
-        </tr>`;
-
-      body.innerHTML = r.data.map(x => `
-        <tr>
-          <td>${esc(x.receipt)}</td>
-          <td>${esc(x.type)}</td>
-          <td>${esc(x.village)}</td>
-          <td>${esc(x.name)}</td>
-          <td>${esc(x.father)}</td>
-          <td>${money(x.amount)}</td>
-          <td>${esc(x.operator)}</td>
-        </tr>
+      head.innerHTML = `<tr><th>रसीद</th><th>प्रकार</th><th>गांव</th><th>नाम</th><th>पिता</th><th>राशि</th><th>ऑपरेटर</th></tr>`;
+      body.innerHTML = rows.map(x => `
+        <tr><td>${esc(x.receipt)}</td><td>${esc(x.type)}</td>
+        <td>${esc(x.village)}</td><td>${esc(x.name)}</td>
+        <td>${esc(x.father)}</td><td>${money(x.amount)}</td>
+        <td>${esc(x.operator)}</td></tr>
       `).join("") || '<tr><td colspan="7">कोई रिकॉर्ड नहीं</td></tr>';
     }
 
     if (action === "listDon") {
-      head.innerHTML = `
-        <tr><th>रसीद</th><th>गांव</th><th>दानदाता</th>
-        <th>प्रकार</th><th>राशि</th><th>ऑपरेटर</th></tr>`;
-
-      body.innerHTML = r.data.map(x => `
-        <tr>
-          <td>${esc(x.receipt)}</td>
-          <td>${esc(x.village)}</td>
-          <td>${esc(x.name)}</td>
-          <td>${esc(x.type)}</td>
-          <td>${money(x.amount)}</td>
-          <td>${esc(x.operator)}</td>
-        </tr>
+      head.innerHTML = `<tr><th>रसीद</th><th>गांव</th><th>दानदाता</th><th>प्रकार</th><th>राशि</th><th>ऑपरेटर</th></tr>`;
+      body.innerHTML = rows.map(x => `
+        <tr><td>${esc(x.receipt)}</td><td>${esc(x.village)}</td>
+        <td>${esc(x.name)}</td><td>${esc(x.type)}</td>
+        <td>${money(x.amount)}</td><td>${esc(x.operator)}</td></tr>
       `).join("") || '<tr><td colspan="6">कोई रिकॉर्ड नहीं</td></tr>';
     }
 
     if (action === "listExp") {
-      head.innerHTML = `
-        <tr><th>रसीद</th><th>खर्च मद</th><th>विवरण</th>
-        <th>भुगतानकर्ता</th><th>राशि</th><th>ऑपरेटर</th></tr>`;
-
-      body.innerHTML = r.data.map(x => `
-        <tr>
-          <td>${esc(x.receipt)}</td>
-          <td>${esc(x.item)}</td>
-          <td>${esc(x.description)}</td>
-          <td>${esc(x.paidBy)}</td>
-          <td>${money(x.amount)}</td>
-          <td>${esc(x.operator)}</td>
-        </tr>
+      head.innerHTML = `<tr><th>रसीद</th><th>खर्च मद</th><th>विवरण</th><th>भुगतानकर्ता</th><th>राशि</th><th>ऑपरेटर</th></tr>`;
+      body.innerHTML = rows.map(x => `
+        <tr><td>${esc(x.receipt)}</td><td>${esc(x.item)}</td>
+        <td>${esc(x.description)}</td><td>${esc(x.paidBy)}</td>
+        <td>${money(x.amount)}</td><td>${esc(x.operator)}</td></tr>
       `).join("") || '<tr><td colspan="6">कोई रिकॉर्ड नहीं</td></tr>';
     }
-
     msg.textContent = "रिकॉर्ड लोड हो गए";
-
   } catch (e) {
     body.innerHTML = `<tr><td>${esc(e.message)}</td></tr>`;
     msg.textContent = "रिपोर्ट लोड नहीं हुई";
   }
 }
 
-// SESSION RESTORE
+/* RESTORE PREVIOUS LOGIN */
 async function restoreSession() {
   if (!TOKEN || !["admin","operator"].includes(ROLE)) return;
-
   try {
     const r = await call("dashboard");
-    await openApp(r.name);
+    await openApp(r.name || USERNAME);
   } catch (e) {
     logout();
   }
