@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -21,6 +20,8 @@ button:disabled{opacity:.6;cursor:wait}
 button.secondary{background:white;color:#c2410c;border:1px solid #ea580c}
 button.danger{background:#dc2626}
 button.small{width:auto;padding:8px 12px;font-size:13px}
+button.blue{background:#2563eb}
+button.pink{background:#db2777}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stat{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px;text-align:center}
 .stat b{display:block;font-size:22px;color:#c2410c}
@@ -41,768 +42,212 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border:1px solid #fed7aa;padding:8px;text-align:left}
 th{background:#fff7ed}
 .table-wrap{overflow-x:auto}
-@media(max-width:650px){
- .stats{grid-template-columns:1fr 1fr}
- .login-grid{grid-template-columns:1fr}
- header h1{font-size:18px}
-}
-@media print{
- body{background:white}
- header,footer,.no-print,#homePage,#appPage{display:none!important}
- #receiptCard{display:block!important;border:0}
- #receiptCard .card{border:0}
- .receipt{border:2px solid #9a3412}
-}
+@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.login-grid{grid-template-columns:1fr}header h1{font-size:18px}}
+@media print{body{background:white}header,footer,.no-print,#homePage,#appPage{display:none!important}#receiptCard{display:block!important;border:0}.receipt{border:2px solid #9a3412}}
 </style>
 </head>
 <body>
+<header><h1>🏵️ यादव समाज सामूहिक विवाह सम्मेलन</h1><p>सामाजिक एकता • सहयोग • समर्पण</p></header>
 
-<header>
-<h1>🏵️ यादव समाज सामूहिक विवाह सम्मेलन</h1>
-<p>सामाजिक एकता • सहयोग • समर्पण</p>
-</header>
-
-<main id="homePage">
-<div class="container">
-<div class="card">
-<h2 style="text-align:center">📊 सम्मेलन का मुख्य डैशबोर्ड</h2>
+<main id="homePage"><div class="container">
+<div class="card"><h2 style="text-align:center">📊 सम्मेलन का मुख्य डैशबोर्ड</h2>
 <div class="stats">
 <div class="stat"><b id="publicReg">0</b><span>कुल जोड़े पंजीयन</span></div>
 <div class="stat"><b id="publicDon">₹0</b><span>कुल दान</span></div>
 <div class="stat"><b id="publicExp">₹0</b><span>कुल खर्च</span></div>
 <div class="stat"><b id="publicBal">₹0</b><span>शेष राशि</span></div>
-</div>
-<p class="msg" id="publicStatus">डैशबोर्ड लोड हो रहा है...</p>
-</div>
-
-<div class="card">
-<h2 style="text-align:center">🔐 लॉगिन पोर्टल</h2>
+</div><p class="msg" id="publicStatus">डैशबोर्ड लोड हो रहा है...</p></div>
+<div class="card"><h2 style="text-align:center">🔐 लॉगिन पोर्टल</h2>
 <div class="login-grid">
-<div class="card">
-<h3 style="text-align:center">👑 एडमिन लॉगिन</h3>
-<label>यूजरनेम</label>
-<input id="adminUser" autocomplete="username">
-<label>पासवर्ड</label>
-<input id="adminPass" type="password" autocomplete="current-password">
-<button id="adminLoginBtn" onclick="login('admin')">एडमिन लॉगिन</button>
-<div class="msg err" id="adminMsg"></div>
-</div>
-<div class="card">
-<h3 style="text-align:center">👤 ऑपरेटर लॉगिन</h3>
-<label>यूजरनेम</label>
-<input id="operatorUser" autocomplete="username">
-<label>पासवर्ड</label>
-<input id="operatorPass" type="password" autocomplete="current-password">
-<button id="operatorLoginBtn" onclick="login('operator')">ऑपरेटर लॉगिन</button>
-<div class="msg err" id="operatorMsg"></div>
-</div>
-</div>
-</div>
-</div>
-</main>
+<div class="card"><h3 style="text-align:center">👑 एडमिन लॉगिन</h3><label>यूजरनेम</label><input id="adminUser"><label>पासवर्ड</label><input id="adminPass" type="password"><button id="adminLoginBtn" onclick="login('admin')">एडमिन लॉगिन</button><div class="msg err" id="adminMsg"></div></div>
+<div class="card"><h3 style="text-align:center">👤 ऑपरेटर लॉगिन</h3><label>यूजरनेम</label><input id="operatorUser"><label>पासवर्ड</label><input id="operatorPass" type="password"><button id="operatorLoginBtn" onclick="login('operator')">ऑपरेटर लॉगिन</button><div class="msg err" id="operatorMsg"></div></div>
+</div></div>
+</div></main>
 
-<main id="appPage" class="hidden">
-<div class="container">
-<div class="card">
-<div class="flex" style="justify-content:space-between">
-<h2 id="welcome">नमस्कार</h2>
-<button class="danger small" onclick="logout()">लॉगआउट</button>
-</div>
-<p id="roleInfo"></p>
+<main id="appPage" class="hidden"><div class="container">
+<div class="card"><div class="flex" style="justify-content:space-between"><h2 id="welcome">नमस्कार</h2><button class="danger small" onclick="logout()">लॉगआउट</button></div><p id="roleInfo"></p></div>
+<div class="card"><h2>📊 आपका डैशबोर्ड</h2><div class="stats"><div class="stat"><b id="myReg">0</b><span>पंजीयन</span></div><div class="stat"><b id="myDon">₹0</b><span>दान</span></div><div class="stat"><b id="myExp">₹0</b><span>खर्च</span></div><div class="stat"><b id="myBal">₹0</b><span>शेष राशि</span></div></div><button class="secondary" onclick="loadDashboard()">🔄 डैशबोर्ड अपडेट करें</button></div>
+
+<div class="card adminOnly hidden"><h2>⚙️ एडमिन पैनल</h2>
+<div class="tabs"><button class="secondary" onclick="showAdminTab('col')">🧾 कॉलम प्रबंधन</button><button class="secondary" onclick="showAdminTab('op')">👥 ऑपरेटर बनाएं</button><button class="secondary" onclick="showAdminTab('report')">📊 ऑपरेटर रिपोर्ट</button></div>
+<div id="admin-col"><h3>Dynamic Form Builder</h3><p>यहाँ बनाए गए सक्रिय कॉलम रसीद फॉर्म में दिखाई देंगे।</p><div id="builderFields"></div><button class="secondary" onclick="addField()">＋ नया कॉलम जोड़ें</button><button onclick="saveFields()">✅ बदलाव सुरक्षित करें</button><div class="msg" id="builderMsg"></div></div>
+<div id="admin-op" class="hidden"><h3>नया ऑपरेटर बनाएं</h3><label>ऑपरेटर का पूरा नाम *</label><input id="oName"><label>यूजरनेम *</label><input id="oUser"><label>पासवर्ड *</label><input id="oPass" type="password"><label>गांव / जिम्मेदारी</label><input id="oVillage"><button onclick="addOp()">✅ ऑपरेटर बनाएं</button><div class="msg" id="opMsg"></div><button class="secondary" onclick="loadOperators()">🔄 ऑपरेटर सूची देखें</button><div class="table-wrap"><table><thead><tr><th>नाम</th><th>यूजरनेम</th><th>गांव</th></tr></thead><tbody id="opTable"><tr><td colspan="3">सूची लोड करें</td></tr></tbody></table></div></div>
+<div id="admin-report" class="hidden"><h3>ऑपरेटरवार पंजीयन रिपोर्ट</h3><button class="secondary" onclick="loadOperatorReport()">रिपोर्ट देखें</button><div class="table-wrap"><table><thead><tr><th>ऑपरेटर</th><th>यूजरनेम</th><th>पंजीयन</th></tr></thead><tbody id="reportTable"><tr><td colspan="3">रिपोर्ट लोड करें</td></tr></tbody></table></div><div id="reportTotal" class="msg"></div></div>
 </div>
 
-<div class="card">
-<h2>📊 आपका डैशबोर्ड</h2>
-<div class="stats">
-<div class="stat"><b id="myReg">0</b><span>पंजीयन</span></div>
-<div class="stat"><b id="myDon">₹0</b><span>दान</span></div>
-<div class="stat"><b id="myExp">₹0</b><span>खर्च</span></div>
-<div class="stat"><b id="myBal">₹0</b><span>शेष राशि</span></div>
-</div>
-<button class="secondary" onclick="loadDashboard()">🔄 डैशबोर्ड अपडेट करें</button>
-</div>
-
-<div class="card adminOnly hidden">
-<h2>⚙️ एडमिन पैनल</h2>
-<div class="tabs">
-<button class="secondary" onclick="showAdminTab('col')">🧾 कॉलम प्रबंधन</button>
-<button class="secondary" onclick="showAdminTab('op')">👥 ऑपरेटर बनाएं</button>
-<button class="secondary" onclick="showAdminTab('report')">📊 ऑपरेटर रिपोर्ट</button>
-</div>
-
-<div id="admin-col">
-<h3>Dynamic Form Builder</h3>
-<p>यहाँ बनाए गए सक्रिय कॉलम रसीद फॉर्म में दिखाई देंगे।</p>
-<div id="builderFields"></div>
-<button class="secondary" onclick="addField()">＋ नया कॉलम जोड़ें</button>
-<button onclick="saveFields()">✅ बदलाव सुरक्षित करें</button>
-<div class="msg" id="builderMsg"></div>
-</div>
-
-<div id="admin-op" class="hidden">
-<h3>नया ऑपरेटर बनाएं</h3>
-<label>ऑपरेटर का पूरा नाम *</label>
-<input id="oName" placeholder="जैसे - राम यादव">
-<label>यूजरनेम *</label>
-<input id="oUser" placeholder="जैसे - ram123">
-<label>पासवर्ड * (कम से कम 6 अक्षर)</label>
-<input id="oPass" type="password">
-<label>गांव / जिम्मेदारी</label>
-<input id="oVillage" placeholder="गांव का नाम">
-<button onclick="addOp()">✅ ऑपरेटर बनाएं</button>
-<div class="msg" id="opMsg"></div>
-<button class="secondary" onclick="loadOperators()">🔄 ऑपरेटर सूची देखें</button>
-<div class="table-wrap">
-<table>
-<thead><tr><th>नाम</th><th>यूजरनेम</th><th>गांव</th></tr></thead>
-<tbody id="opTable"><tr><td colspan="3">सूची लोड करें</td></tr></tbody>
-</table>
-</div>
-</div>
-
-<div id="admin-report" class="hidden">
-<h3>ऑपरेटरवार पंजीयन रिपोर्ट</h3>
-<button class="secondary" onclick="loadOperatorReport()">रिपोर्ट देखें</button>
-<div class="table-wrap">
-<table>
-<thead><tr><th>ऑपरेटर</th><th>यूजरनेम</th><th>पंजीयन</th></tr></thead>
-<tbody id="reportTable"><tr><td colspan="3">रिपोर्ट लोड करें</td></tr></tbody>
-</table>
-</div>
-<div id="reportTotal" class="msg"></div>
-</div>
-</div>
-
+<!-- RASEED FORM -->
 <div class="card" id="receiptFormCard">
 <h2>🧾 रसीद बनाएं</h2>
-<div class="tabs">
-<button class="secondary" onclick="setType('reg')">📝 पंजीयन</button>
-<button class="secondary" onclick="setType('don')">🙏 दान</button>
-<button class="secondary adminOnly hidden" onclick="setType('exp')">📒 खर्च</button>
-</div>
+<div class="tabs"><button class="secondary" onclick="setType('reg')">📝 पंजीयन</button><button class="secondary" onclick="setType('don')">🙏 दान</button><button class="secondary adminOnly hidden" onclick="setType('exp')">📒 खर्च</button></div>
 <p style="text-align:center"><b id="typeName">पंजीयन रसीद</b></p>
 
+<!-- VAR / VADHU ALAG-ALAG -->
 <div id="f-reg">
 <label>गांव *</label><input id="rVillage">
-<label>वर/वधु  का नाम *</label><input id="rGroom">
-
+<label>👦 वर का नाम *</label><input id="rGroom" placeholder="वर का पूरा नाम">
+<label>👧 वधू का नाम *</label><input id="rBride" placeholder="वधू का पूरा नाम">
 <label>पिता का नाम</label><input id="rFather">
 <label>मोबाइल</label><input id="rMobile" type="tel" maxlength="10">
-<label>पंजीयन राशि ₹</label><input id="rAmount" type="number" min="0" value="1100">
+<label>पंजीयन राशि ₹ (एक व्यक्ति की)</label><input id="rAmount" type="number" min="0" value="1100">
+<p style="font-size:13px;text-align:center">वर और वधू की रसीद अलग-अलग कटेगी। पहले वर की काटें, फिर वधू की।</p>
 </div>
 
-<div id="f-don" class="hidden">
-<label>गांव</label><input id="dVillage">
-<label>दानदाता का नाम</label><input id="dName">
-<label>पिता का नाम</label><input id="dFather">
-<label>दान राशि ₹ *</label><input id="dAmount" type="number" min="1">
-<label>दान का प्रकार</label>
-<select id="dType">
-<option>सामान्य</option><option>गुप्त</option><option>विशेष</option>
-</select>
-</div>
-
-<div id="f-exp" class="hidden">
-<label>खर्च मद *</label><input id="eItem">
-<label>विवरण</label><input id="eDesc">
-<label>भुगतानकर्ता</label><input id="ePaid">
-<label>राशि ₹ *</label><input id="eAmount" type="number" min="1">
-</div>
-
+<div id="f-don" class="hidden"><label>गांव</label><input id="dVillage"><label>दानदाता का नाम</label><input id="dName"><label>पिता का नाम</label><input id="dFather"><label>दान राशि ₹ *</label><input id="dAmount" type="number" min="1"><label>दान का प्रकार</label><select id="dType"><option>सामान्य</option><option>गुप्त</option><option>विशेष</option></select></div>
+<div id="f-exp" class="hidden"><label>खर्च मद *</label><input id="eItem"><label>विवरण</label><input id="eDesc"><label>भुगतानकर्ता</label><input id="ePaid"><label>राशि ₹ *</label><input id="eAmount" type="number" min="1"></div>
 <div id="dynamicFields"></div>
-<button id="saveReceiptBtn" onclick="makeReceipt()">🧾 रसीद बनाएं और सुरक्षित करें</button>
+
+<!-- PANJIYAN KE LIYE 2 BUTTON, BAKI KE LIYE 1 BUTTON -->
+<div id="regButtons">
+<div class="flex"><button class="blue" style="flex:1" id="varBtn" onclick="makeReceipt('var')">👦 वर की रसीद काटें</button><button class="pink" style="flex:1" id="brideBtn" onclick="makeReceipt('bride')">👧 वधू की रसीद काटें</button></div>
+<button class="secondary" onclick="makeReceipt('both')">👫 दोनों की एक साथ रसीद काटें (2 रसीद)</button>
+</div>
+<div id="otherButtons" class="hidden"><button id="saveReceiptBtn" onclick="makeReceipt('single')">🧾 रसीद बनाएं और सुरक्षित करें</button></div>
 <div class="msg" id="msg"></div>
 </div>
 
-<div class="card hidden" id="receiptCard">
-<div class="receipt" id="receiptBox"></div>
-<button class="no-print" onclick="window.print()">🖨️ प्रिंट / PDF</button>
-<button class="secondary no-print" onclick="newReceipt()">➕ नई रसीद</button>
-</div>
+<div class="card hidden" id="receiptCard"><div class="receipt" id="receiptBox"></div><button class="no-print" onclick="window.print()">🖨️ प्रिंट / PDF</button><button class="secondary no-print" onclick="newReceipt()">➕ नई रसीद</button></div>
 
-<div class="card">
-<h2>📋 रिकॉर्ड और रिपोर्ट</h2>
-<div class="tabs">
-<button class="secondary" onclick="loadList('listReg')">पंजीयन</button>
-<button class="secondary" onclick="loadList('listDon')">दान</button>
-<button class="secondary adminOnly hidden" onclick="loadList('listExp')">खर्च</button>
-</div>
-<div class="table-wrap">
-<table>
-<thead id="listHead"><tr><th>जानकारी</th></tr></thead>
-<tbody id="listBody"><tr><td>रिपोर्ट देखने के लिए ऊपर बटन दबाएँ</td></tr></tbody>
-</table>
-</div>
-<div class="msg" id="listMsg"></div>
-</div>
-</div>
-</main>
+<div class="card"><h2>📋 रिकॉर्ड और रिपोर्ट</h2><div class="tabs"><button class="secondary" onclick="loadList('listReg')">पंजीयन</button><button class="secondary" onclick="loadList('listDon')">दान</button><button class="secondary adminOnly hidden" onclick="loadList('listExp')">खर्च</button></div><div class="table-wrap"><table><thead id="listHead"><tr><th>जानकारी</th></tr></thead><tbody id="listBody"><tr><td>रिपोर्ट देखने के लिए ऊपर बटन दबाएँ</td></tr></tbody></table></div><div class="msg" id="listMsg"></div></div>
+</div></main>
 
-<footer>
-<b>🏵️ यादव समाज सामूहिक विवाह सम्मेलन</b>
-<p>॥ राधे राधे ॥</p>
-</footer>
+<footer><b>🏵️ यादव समाज सामूहिक विवाह सम्मेलन</b><p>॥ राधे राधे ॥</p></footer>
 
 <script>
-/* अपना Apps Script Web App URL यहाँ डालें */
 const API_URL = "https://script.google.com/macros/s/AKfycbzyYcfYWbPYQOFhkBpyDRWtJkjpOp3TOngYAyA6tCTera1o8u9NhMZ8my0QkFmj2ig35Q/exec";
-
 let TOKEN = sessionStorage.getItem("spr_token") || "";
 let ROLE = sessionStorage.getItem("spr_role") || "";
 let USERNAME = sessionStorage.getItem("spr_username") || "";
 let TYPE = "reg";
 let formFields = [];
 let saving = false;
-
 async function call(action, data = {}) {
   let response;
-
-  try {
-    response = await fetch(API_URL, {
-      method: "POST",
-      headers: {"Content-Type":"text/plain;charset=utf-8"},
-      body: JSON.stringify({action, token:TOKEN, ...data})
-    });
-  } catch (err) {
-    throw new Error("Google Apps Script से संपर्क नहीं हो पाया। इंटरनेट और Web App URL जाँचें। " + err.message);
-  }
-
+  try { response = await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,token:TOKEN,...data})}); }
+  catch(err){ throw new Error("Google Apps Script से संपर्क नहीं हो पाया। "+err.message); }
   const raw = await response.text();
-  let result;
-
-  try {
-    result = JSON.parse(raw);
-  } catch (err) {
-    throw new Error("API ने JSON जवाब नहीं दिया। Apps Script को Web App के रूप में Deploy करें। जवाब: " + raw.slice(0,180));
-  }
-
-  if (!response.ok) {
-    throw new Error("HTTP त्रुटि: " + response.status);
-  }
-
-  if (result.success === false) {
-    throw new Error(result.message || "सर्वर ने अनुरोध अस्वीकार किया।");
-  }
-
+  let result; try{ result = JSON.parse(raw); }catch(err){ throw new Error("API ने JSON जवाब नहीं दिया: "+raw.slice(0,180)); }
+  if(!response.ok) throw new Error("HTTP त्रुटि: "+response.status);
+  if(result.success===false) throw new Error(result.message||"सर्वर ने अनुरोध अस्वीकार किया।");
   return result;
 }
+function money(n){ return "₹"+Number(n||0).toLocaleString("en-IN"); }
+function v(id){ return document.getElementById(id).value.trim(); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+async function loadPublic(){ const status=document.getElementById("publicStatus"); try{ const r=await call("publicDashboard"); document.getElementById("publicReg").textContent=r.registrations||0; document.getElementById("publicDon").textContent=money(r.donation); document.getElementById("publicExp").textContent=money(r.expenses); document.getElementById("publicBal").textContent=money(r.balance); status.textContent="डैशबोर्ड सफलतापूर्वक अपडेट हुआ"; status.classList.remove("err"); }catch(e){ status.textContent="डैशबोर्ड लोड नहीं हुआ: "+e.message; status.classList.add("err"); } }
+async function login(role){ const isAdmin=role==="admin"; const username=v(isAdmin?"adminUser":"operatorUser"); const password=document.getElementById(isAdmin?"adminPass":"operatorPass").value; const msg=document.getElementById(isAdmin?"adminMsg":"operatorMsg"); const btn=document.getElementById(isAdmin?"adminLoginBtn":"operatorLoginBtn"); if(!username||!password){msg.textContent="यूजरनेम और पासवर्ड भरें";return;} btn.disabled=true; msg.textContent="लॉगिन हो रहा है..."; try{ const r=await call("login",{username,password,expectedRole:role}); if(!r.token||!r.role) throw new Error("टोकन नहीं मिला"); TOKEN=r.token; ROLE=r.role; USERNAME=r.username||username; sessionStorage.setItem("spr_token",TOKEN); sessionStorage.setItem("spr_role",ROLE); sessionStorage.setItem("spr_username",USERNAME); msg.textContent=""; await openApp(r.name); }catch(e){ msg.textContent="लॉगिन त्रुटि: "+e.message; }finally{ btn.disabled=false; } }
+async function openApp(name){ document.getElementById("homePage").classList.add("hidden"); document.getElementById("appPage").classList.remove("hidden"); document.getElementById("welcome").textContent="नमस्कार, "+(name||USERNAME); document.getElementById("roleInfo").textContent=ROLE==="admin"?"👑 एडमिन - सभी रिकॉर्ड, ऑपरेटर और रिपोर्ट प्रबंधन":"👤 ऑपरेटर - अपना पंजीयन और दान रिकॉर्ड"; document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",ROLE!=="admin")); if(ROLE==="operator") setType("reg"); try{ await loadFields(); renderBuilder(); renderDynamic(); await loadDashboard(); }catch(e){ alert("ऐप लोड नहीं हुआ: "+e.message); logout(); } }
+function logout(){ TOKEN="";ROLE="";USERNAME=""; sessionStorage.removeItem("spr_token"); sessionStorage.removeItem("spr_role"); sessionStorage.removeItem("spr_username"); document.getElementById("appPage").classList.add("hidden"); document.getElementById("homePage").classList.remove("hidden"); loadPublic(); }
+async function loadDashboard(){ const r=await call("dashboard"); document.getElementById("myReg").textContent=r.registrations||0; document.getElementById("myDon").textContent=money(r.donation); document.getElementById("myExp").textContent=money(r.expenses); document.getElementById("myBal").textContent=money(r.balance); }
+function showAdminTab(tab){ ["col","op","report"].forEach(x=>document.getElementById("admin-"+x).classList.toggle("hidden",x!==tab)); if(tab==="op") loadOperators(); if(tab==="report") loadOperatorReport(); }
+async function loadFields(){ const r=await call("getFormFields"); formFields=Array.isArray(r.data)?r.data:[]; }
+function renderBuilder(){ const box=document.getElementById("builderFields"); if(!formFields.length){box.innerHTML="<p>अभी कोई अतिरिक्त कॉलम नहीं है।</p>";return;} box.innerHTML=formFields.map((f,i)=>`<div class="field-row"><label>कॉलम का नाम</label><input class="f-label" data-i="${i}" value="${esc(f.label)}"><label>कॉलम का प्रकार</label><select class="f-type" data-i="${i}"><option value="text" ${f.type==="text"?"selected":""}>टेक्स्ट</option><option value="number" ${f.type==="number"?"selected":""}>नंबर</option><option value="mobile" ${f.type==="mobile"?"selected":""}>मोबाइल</option><option value="date" ${f.type==="date"?"selected":""}>तारीख</option><option value="select" ${f.type==="select"?"selected":""}>ड्रॉपडाउन</option></select><div class="flex"><label><input type="checkbox" class="f-req" data-i="${i}" ${f.required?"checked":""}> अनिवार्य</label><label><input type="checkbox" class="f-act" data-i="${i}" ${f.active?"checked":""}> सक्रिय</label><button class="danger small" onclick="deleteField(${i})">हटाएं</button></div><label>ड्रॉपडाउन विकल्प (कॉमा लगाकर लिखें)</label><input class="f-opt" data-i="${i}" value="${esc((f.options||[]).join(", "))}"></div>`).join(""); document.querySelectorAll(".f-label").forEach(el=>el.oninput=()=>formFields[Number(el.dataset.i)].label=el.value); document.querySelectorAll(".f-type").forEach(el=>el.onchange=()=>formFields[Number(el.dataset.i)].type=el.value); document.querySelectorAll(".f-req").forEach(el=>el.onchange=()=>formFields[Number(el.dataset.i)].required=el.checked); document.querySelectorAll(".f-act").forEach(el=>el.onchange=()=>formFields[Number(el.dataset.i)].active=el.checked); document.querySelectorAll(".f-opt").forEach(el=>el.oninput=()=>formFields[Number(el.dataset.i)].options=el.value.split(",").map(x=>x.trim()).filter(Boolean)); }
+function addField(){ formFields.push({id:"field_"+Date.now(),label:"नया कॉलम",type:"text",required:false,options:[],active:true}); renderBuilder(); }
+function deleteField(i){ if(!confirm("क्या यह कॉलम हटाना चाहते हैं?")) return; formFields.splice(i,1); renderBuilder(); renderDynamic(); }
+async function saveFields(){ const msg=document.getElementById("builderMsg"); if(formFields.some(f=>!String(f.label||"").trim())){msg.textContent="हर कॉलम का नाम भरें";return;} msg.textContent="सेव हो रहा है..."; try{ const r=await call("saveFormFields",{fields:formFields}); formFields=r.data||formFields; renderBuilder(); renderDynamic(); msg.textContent="✅ कॉलम Google Sheets में सुरक्षित हो गए"; }catch(e){ msg.textContent="त्रुटि: "+e.message; } }
+async function addOp(){ const msg=document.getElementById("opMsg"); if(!v("oName")||!v("oUser")||!v("oPass")){msg.textContent="नाम, यूजरनेम और पासवर्ड भरें";return;} if(v("oPass").length<6){msg.textContent="पासवर्ड कम से कम 6 अक्षर का हो";return;} msg.textContent="ऑपरेटर बनाया जा रहा है..."; try{ const r=await call("addOp",{data:{name:v("oName"),username:v("oUser"),password:v("oPass"),village:v("oVillage")}}); msg.textContent="✅ "+r.message; ["oName","oUser","oPass","oVillage"].forEach(id=>document.getElementById(id).value=""); await loadOperators(); }catch(e){ msg.textContent="त्रुटि: "+e.message; } }
+async function loadOperators(){ const body=document.getElementById("opTable"); body.innerHTML='<tr><td colspan="3">लोड हो रहा है...</td></tr>'; try{ const r=await call("listOperators"); const rows=r.data||[]; body.innerHTML=rows.length?rows.map(o=>`<tr><td>${esc(o.name)}</td><td>${esc(o.username)}</td><td>${esc(o.village)}</td></tr>`).join(""):'<tr><td colspan="3">अभी कोई ऑपरेटर नहीं है</td></tr>'; }catch(e){ body.innerHTML=`<tr><td colspan="3">${esc(e.message)}</td></tr>`; } }
+async function loadOperatorReport(){ try{ const r=await call("operatorReport"); document.getElementById("reportTable").innerHTML=(r.data||[]).map(o=>`<tr><td>${esc(o.name)}</td><td>${esc(o.username)}</td><td>${o.total}</td></tr>`).join("")||'<tr><td colspan="3">कोई रिकॉर्ड नहीं</td></tr>'; document.getElementById("reportTotal").textContent="कुल पंजीयन: "+r.grandTotal; }catch(e){ document.getElementById("reportTotal").textContent=e.message; } }
 
-function money(n) {
-  return "₹" + Number(n || 0).toLocaleString("en-IN");
-}
+// TYPE BADLO
+function setType(t){ if(t==="exp"&&ROLE!=="admin") return; TYPE=t; document.getElementById("typeName").textContent=t==="reg"?"पंजीयन रसीद":t==="don"?"दान रसीद":"खर्च रसीद"; ["reg","don","exp"].forEach(x=>document.getElementById("f-"+x).classList.toggle("hidden",x!==t)); document.getElementById("regButtons").classList.toggle("hidden",t!=="reg"); document.getElementById("otherButtons").classList.toggle("hidden",t==="reg"); document.getElementById("receiptCard").classList.add("hidden"); renderDynamic(); }
+function renderDynamic(){ const box=document.getElementById("dynamicFields"); const active=formFields.filter(f=>f.active); if(!active.length){box.innerHTML="";return;} box.innerHTML="<h3>अतिरिक्त जानकारी</h3>"+active.map(f=>{ if(f.type==="select"){ return `<label>${esc(f.label)} ${f.required?"*":""}</label><select id="custom_${esc(f.id)}"><option value="">चुनें</option>${(f.options||[]).map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>`; } const type=f.type==="mobile"?"tel":f.type==="date"?"date":f.type==="number"?"number":"text"; return `<label>${esc(f.label)} ${f.required?"*":""}</label><input id="custom_${esc(f.id)}" type="${type}" ${f.type==="mobile"?'maxlength="10"':''}>`; }).join(""); }
+function getCustom(){ const data={}; for(const f of formFields.filter(x=>x.active)){ const el=document.getElementById("custom_"+f.id); const value=el?el.value.trim():""; data[f.id]=value; if(f.required&&!value){alert(f.label+" भरें");return null;} if(f.type==="mobile"&&value&&!/^[0-9]{10}$/.test(value)){alert(f.label+" 10 अंकों का होना चाहिए");return null;} } return data; }
 
-function v(id) {
-  return document.getElementById(id).value.trim();
-}
+// ★★★ VAR / VADHU ALAG-ALAG RASEED - MAIN LOGIC ★★★
+async function makeReceipt(person){
+  if(saving) return;
+  // Daan / Kharch ke liye purana wala
+  if(TYPE!=="reg"){ return makeOtherReceipt(); }
 
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
+  // Panjiyan ke liye
+  if(!v("rVillage")||!v("rGroom")||!v("rBride")){ alert("गांव, वर और वधू का नाम भरें"); return; }
+  if(v("rMobile")&&!/^[0-9]{10}$/.test(v("rMobile"))){ alert("मोबाइल 10 अंक का हो"); return; }
+  const custom=getCustom(); if(custom===null) return;
 
-async function loadPublic() {
-  const status = document.getElementById("publicStatus");
-  try {
-    const r = await call("publicDashboard");
-    document.getElementById("publicReg").textContent = r.registrations || 0;
-    document.getElementById("publicDon").textContent = money(r.donation);
-    document.getElementById("publicExp").textContent = money(r.expenses);
-    document.getElementById("publicBal").textContent = money(r.balance);
-    status.textContent = "डैशबोर्ड सफलतापूर्वक अपडेट हुआ";
-    status.classList.remove("err");
-  } catch (e) {
-    status.textContent = "डैशबोर्ड लोड नहीं हुआ: " + e.message;
-    status.classList.add("err");
-  }
-}
+  const msg=document.getElementById("msg");
+  saving=true; msg.textContent="रसीद बन रही है...";
 
-async function login(role) {
-  const isAdmin = role === "admin";
-  const username = v(isAdmin ? "adminUser" : "operatorUser");
-  const password = document.getElementById(isAdmin ? "adminPass" : "operatorPass").value;
-  const msg = document.getElementById(isAdmin ? "adminMsg" : "operatorMsg");
-  const btn = document.getElementById(isAdmin ? "adminLoginBtn" : "operatorLoginBtn");
-
-  if (!username || !password) {
-    msg.textContent = "यूजरनेम और पासवर्ड भरें";
-    return;
-  }
-
-  btn.disabled = true;
-  msg.textContent = "लॉगिन हो रहा है...";
-
-  try {
-    const r = await call("login", {username, password, expectedRole:role});
-
-    if (!r.token || !r.role) throw new Error("सर्वर से लॉगिन टोकन प्राप्त नहीं हुआ।");
-
-    TOKEN = r.token;
-    ROLE = r.role;
-    USERNAME = r.username || username;
-
-    sessionStorage.setItem("spr_token", TOKEN);
-    sessionStorage.setItem("spr_role", ROLE);
-    sessionStorage.setItem("spr_username", USERNAME);
-
-    msg.textContent = "";
-    await openApp(r.name);
-  } catch (e) {
-    msg.textContent = "लॉगिन त्रुटि: " + e.message;
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-async function openApp(name) {
-  document.getElementById("homePage").classList.add("hidden");
-  document.getElementById("appPage").classList.remove("hidden");
-  document.getElementById("welcome").textContent = "नमस्कार, " + (name || USERNAME);
-  document.getElementById("roleInfo").textContent =
-    ROLE === "admin"
-      ? "👑 एडमिन - सभी रिकॉर्ड, ऑपरेटर और रिपोर्ट प्रबंधन"
-      : "👤 ऑपरेटर - अपना पंजीयन और दान रिकॉर्ड";
-
-  document.querySelectorAll(".adminOnly").forEach(el => {
-    el.classList.toggle("hidden", ROLE !== "admin");
-  });
-
-  if (ROLE === "operator") setType("reg");
-
-  try {
-    await loadFields();
-    renderBuilder();
-    renderDynamic();
-    await loadDashboard();
-  } catch (e) {
-    alert("ऐप लोड नहीं हुआ: " + e.message);
-    logout();
-  }
-}
-
-function logout() {
-  TOKEN = "";
-  ROLE = "";
-  USERNAME = "";
-  sessionStorage.removeItem("spr_token");
-  sessionStorage.removeItem("spr_role");
-  sessionStorage.removeItem("spr_username");
-  document.getElementById("appPage").classList.add("hidden");
-  document.getElementById("homePage").classList.remove("hidden");
-  loadPublic();
-}
-
-async function loadDashboard() {
-  const r = await call("dashboard");
-  document.getElementById("myReg").textContent = r.registrations || 0;
-  document.getElementById("myDon").textContent = money(r.donation);
-  document.getElementById("myExp").textContent = money(r.expenses);
-  document.getElementById("myBal").textContent = money(r.balance);
-}
-
-/* ADMIN TABS */
-function showAdminTab(tab) {
-  ["col","op","report"].forEach(x => {
-    document.getElementById("admin-" + x).classList.toggle("hidden", x !== tab);
-  });
-  if (tab === "op") loadOperators();
-  if (tab === "report") loadOperatorReport();
-}
-
-/* DYNAMIC FORM BUILDER */
-async function loadFields() {
-  const r = await call("getFormFields");
-  formFields = Array.isArray(r.data) ? r.data : [];
-}
-
-function renderBuilder() {
-  const box = document.getElementById("builderFields");
-  if (!formFields.length) {
-    box.innerHTML = "<p>अभी कोई अतिरिक्त कॉलम नहीं है।</p>";
-    return;
-  }
-
-  box.innerHTML = formFields.map((f,i) => `
-    <div class="field-row">
-      <label>कॉलम का नाम</label>
-      <input class="f-label" data-i="${i}" value="${esc(f.label)}">
-      <label>कॉलम का प्रकार</label>
-      <select class="f-type" data-i="${i}">
-        <option value="text" ${f.type==="text"?"selected":""}>टेक्स्ट</option>
-        <option value="number" ${f.type==="number"?"selected":""}>नंबर</option>
-        <option value="mobile" ${f.type==="mobile"?"selected":""}>मोबाइल</option>
-        <option value="date" ${f.type==="date"?"selected":""}>तारीख</option>
-        <option value="select" ${f.type==="select"?"selected":""}>ड्रॉपडाउन</option>
-      </select>
-      <div class="flex">
-        <label><input type="checkbox" class="f-req" data-i="${i}" ${f.required?"checked":""}> अनिवार्य</label>
-        <label><input type="checkbox" class="f-act" data-i="${i}" ${f.active?"checked":""}> सक्रिय</label>
-        <button class="danger small" onclick="deleteField(${i})">हटाएं</button>
-      </div>
-      <label>ड्रॉपडाउन विकल्प (कॉमा लगाकर लिखें)</label>
-      <input class="f-opt" data-i="${i}" value="${esc((f.options||[]).join(", "))}">
-    </div>
-  `).join("");
-
-  document.querySelectorAll(".f-label").forEach(el =>
-    el.oninput = () => formFields[Number(el.dataset.i)].label = el.value
-  );
-  document.querySelectorAll(".f-type").forEach(el =>
-    el.onchange = () => formFields[Number(el.dataset.i)].type = el.value
-  );
-  document.querySelectorAll(".f-req").forEach(el =>
-    el.onchange = () => formFields[Number(el.dataset.i)].required = el.checked
-  );
-  document.querySelectorAll(".f-act").forEach(el =>
-    el.onchange = () => formFields[Number(el.dataset.i)].active = el.checked
-  );
-  document.querySelectorAll(".f-opt").forEach(el =>
-    el.oninput = () => formFields[Number(el.dataset.i)].options =
-      el.value.split(",").map(x => x.trim()).filter(Boolean)
-  );
-}
-
-function addField() {
-  formFields.push({
-    id:"field_" + Date.now(),
-    label:"नया कॉलम",
-    type:"text",
-    required:false,
-    options:[],
-    active:true
-  });
-  renderBuilder();
-}
-
-function deleteField(i) {
-  if (!confirm("क्या यह कॉलम हटाना चाहते हैं?")) return;
-  formFields.splice(i,1);
-  renderBuilder();
-  renderDynamic();
-}
-
-async function saveFields() {
-  const msg = document.getElementById("builderMsg");
-  if (formFields.some(f => !String(f.label || "").trim())) {
-    msg.textContent = "हर कॉलम का नाम भरें";
-    return;
-  }
-  msg.textContent = "सेव हो रहा है...";
-  try {
-    const r = await call("saveFormFields", {fields:formFields});
-    formFields = r.data || formFields;
-    renderBuilder();
-    renderDynamic();
-    msg.textContent = "✅ कॉलम Google Sheets में सुरक्षित हो गए";
-  } catch (e) {
-    msg.textContent = "त्रुटि: " + e.message;
-  }
-}
-
-/* OPERATOR MANAGEMENT */
-async function addOp() {
-  const msg = document.getElementById("opMsg");
-  if (!v("oName") || !v("oUser") || !v("oPass")) {
-    msg.textContent = "नाम, यूजरनेम और पासवर्ड भरें";
-    return;
-  }
-  if (v("oPass").length < 6) {
-    msg.textContent = "पासवर्ड कम से कम 6 अक्षर का हो";
-    return;
-  }
-  msg.textContent = "ऑपरेटर बनाया जा रहा है...";
-  try {
-    const r = await call("addOp", {
-      data:{
-        name:v("oName"),
-        username:v("oUser"),
-        password:v("oPass"),
-        village:v("oVillage")
-      }
-    });
-    msg.textContent = "✅ " + r.message;
-    ["oName","oUser","oPass","oVillage"].forEach(id => {
-      document.getElementById(id).value = "";
-    });
-    await loadOperators();
-  } catch (e) {
-    msg.textContent = "त्रुटि: " + e.message;
-  }
-}
-
-async function loadOperators() {
-  const body = document.getElementById("opTable");
-  body.innerHTML = '<tr><td colspan="3">लोड हो रहा है...</td></tr>';
-  try {
-    const r = await call("listOperators");
-    const rows = r.data || [];
-    body.innerHTML = rows.length ? rows.map(o => `
-      <tr><td>${esc(o.name)}</td><td>${esc(o.username)}</td><td>${esc(o.village)}</td></tr>
-    `).join("") : '<tr><td colspan="3">अभी कोई ऑपरेटर नहीं है</td></tr>';
-  } catch (e) {
-    body.innerHTML = `<tr><td colspan="3">${esc(e.message)}</td></tr>`;
-  }
-}
-
-async function loadOperatorReport() {
-  try {
-    const r = await call("operatorReport");
-    document.getElementById("reportTable").innerHTML =
-      (r.data || []).map(o => `
-        <tr><td>${esc(o.name)}</td><td>${esc(o.username)}</td><td>${o.total}</td></tr>
-      `).join("") || '<tr><td colspan="3">कोई रिकॉर्ड नहीं</td></tr>';
-    document.getElementById("reportTotal").textContent =
-      "कुल पंजीयन: " + r.grandTotal;
-  } catch (e) {
-    document.getElementById("reportTotal").textContent = e.message;
-  }
-}
-
-/* RECEIPT TYPE */
-function setType(t) {
-  if (t === "exp" && ROLE !== "admin") return;
-  TYPE = t;
-  document.getElementById("typeName").textContent =
-    t === "reg" ? "पंजीयन रसीद" : t === "don" ? "दान रसीद" : "खर्च रसीद";
-
-  ["reg","don","exp"].forEach(x => {
-    document.getElementById("f-" + x).classList.toggle("hidden", x !== t);
-  });
-  document.getElementById("receiptCard").classList.add("hidden");
-  renderDynamic();
-}
-
-/* DYNAMIC RECEIPT FIELDS */
-function renderDynamic() {
-  const box = document.getElementById("dynamicFields");
-  const active = formFields.filter(f => f.active);
-  if (!active.length) {
-    box.innerHTML = "";
-    return;
-  }
-
-  box.innerHTML = "<h3>अतिरिक्त जानकारी</h3>" + active.map(f => {
-    if (f.type === "select") {
-      return `
-        <label>${esc(f.label)} ${f.required?"*":""}</label>
-        <select id="custom_${esc(f.id)}">
-          <option value="">चुनें</option>
-          ${(f.options||[]).map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}
-        </select>`;
-    }
-    const type = f.type === "mobile" ? "tel" :
-      f.type === "date" ? "date" :
-      f.type === "number" ? "number" : "text";
-    return `
-      <label>${esc(f.label)} ${f.required?"*":""}</label>
-      <input id="custom_${esc(f.id)}" type="${type}"
-        ${f.type==="mobile"?'maxlength="10"':''}>
-    `;
-  }).join("");
-}
-
-function getCustom() {
-  const data = {};
-  for (const f of formFields.filter(x => x.active)) {
-    const el = document.getElementById("custom_" + f.id);
-    const value = el ? el.value.trim() : "";
-    data[f.id] = value;
-    if (f.required && !value) {
-      alert(f.label + " भरें");
-      return null;
-    }
-    if (f.type === "mobile" && value && !/^[0-9]{10}$/.test(value)) {
-      alert(f.label + " 10 अंकों का होना चाहिए");
-      return null;
-    }
-  }
-  return data;
-}
-
-/* SAVE AND PRINT RECEIPT */
-async function makeReceipt() {
-  if (saving) return;
-  const custom = getCustom();
-  if (custom === null) return;
-
-  let action, data, rows = "";
-  const button = document.getElementById("saveReceiptBtn");
-  const msg = document.getElementById("msg");
-
-  if (TYPE === "reg") {
-    if (!v("rVillage") || !v("rGroom") || !v("rBride")) {
-      alert("गांव, वर और वधू का नाम भरें");
-      return;
-    }
-    if (v("rMobile") && !/^[0-9]{10}$/.test(v("rMobile"))) {
-      alert("मोबाइल नंबर 10 अंकों का होना चाहिए");
-      return;
-    }
-    action = "saveReg";
-    data = {
+  try{
+    // Ek hi baar Sheet me Joda save karo, 2 Raseed No. wapas lo
+    const result=await call("saveReg",{data:{
       village:v("rVillage"), groom:v("rGroom"), bride:v("rBride"),
       father:v("rFather"), mobile:v("rMobile"),
-      amount:Number(v("rAmount") || 0), customFields:custom
-    };
-    rows = `
-      <tr><td>गांव</td><td>${esc(data.village)}</td></tr>
-      <tr><td>वर का नाम</td><td>${esc(data.groom)}</td></tr>
-      <tr><td>वधू का नाम</td><td>${esc(data.bride)}</td></tr>
-      <tr><td>पिता का नाम</td><td>${esc(data.father)}</td></tr>
-      <tr><td>मोबाइल</td><td>${esc(data.mobile)}</td></tr>
-      <tr><td>पंजीयन राशि</td><td>${money(data.amount)}</td></tr>`;
-  }
+      amount:Number(v("rAmount")||0), customFields:custom
+    }});
+    // Backend se 2 receipt aayengi: groomReceipt aur brideReceipt
+    // Agar purana backend hai to ek hi receipt ko dono me use kar lega
+    const varReceipt = result.groomReceipt || result.receipt || "VAR-?";
+    const vadhuReceipt = result.brideReceipt || result.receipt || "VADHU-?";
+    let html="";
+    let customRows="";
+    for(const f of formFields.filter(x=>x.active)){ if(custom[f.id]) customRows+=`<tr><td>${esc(f.label)}</td><td>${esc(custom[f.id])}</td></tr>`; }
+    const date=new Date().toLocaleDateString("hi-IN");
 
-  if (TYPE === "don") {
-    if (!v("dAmount") || Number(v("dAmount")) <= 0) {
-      alert("दान राशि सही भरें");
-      return;
+    if(person==="var"){
+      html=`<h2 style="text-align:center">🏵️ यादव समाज सामूहिक विवाह सम्मेलन</h2><p style="text-align:center;font-weight:bold">👦 वर पंजीयन रसीद</p><p style="text-align:center">रसीद क्रमांक: <b>${esc(varReceipt)}</b><br>दिनांक: ${date}</p><hr><table>
+      <tr><td>गांव</td><td>${esc(v("rVillage"))}</td></tr>
+      <tr><td>वर का नाम</td><td><b>${esc(v("rGroom"))}</b></td></tr>
+      <tr><td>वधू का नाम</td><td>${esc(v("rBride"))} (साथ में)</td></tr>
+      <tr><td>पिता का नाम</td><td>${esc(v("rFather"))}</td></tr>
+      <tr><td>मोबाइल</td><td>${esc(v("rMobile"))}</td></tr>
+      <tr><td>पंजीयन राशि</td><td>${money(v("rAmount"))}</td></tr>${customRows}</table><hr><p style="text-align:center">॥ राधे राधे ॥</p><div class="sign"><span>प्राप्तकर्ता</span><span>हस्ताक्षर</span></div>`;
+      msg.textContent="✅ वर की रसीद बन गई - "+varReceipt+" | अब वधू की काटें";
     }
-    if (v("dType") !== "गुप्त" && !v("dName")) {
-      alert("दानदाता का नाम भरें");
-      return;
+    if(person==="bride"){
+      html=`<h2 style="text-align:center">🏵️ यादव समाज सामूहिक विवाह सम्मेलन</h2><p style="text-align:center;font-weight:bold">👧 वधू पंजीयन रसीद</p><p style="text-align:center">रसीद क्रमांक: <b>${esc(vadhuReceipt)}</b><br>दिनांक: ${date}</p><hr><table>
+      <tr><td>गांव</td><td>${esc(v("rVillage"))}</td></tr>
+      <tr><td>वधू का नाम</td><td><b>${esc(v("rBride"))}</b></td></tr>
+      <tr><td>वर का नाम</td><td>${esc(v("rGroom"))} (साथ में)</td></tr>
+      <tr><td>पिता का नाम</td><td>${esc(v("rFather"))}</td></tr>
+      <tr><td>मोबाइल</td><td>${esc(v("rMobile"))}</td></tr>
+      <tr><td>पंजीयन राशि</td><td>${money(v("rAmount"))}</td></tr>${customRows}</table><hr><p style="text-align:center">॥ राधे राधे ॥</p><div class="sign"><span>प्राप्तकर्ता</span><span>हस्ताक्षर</span></div>`;
+      msg.textContent="✅ वधू की रसीद बन गई - "+vadhuReceipt;
     }
-    action = "saveDon";
-    data = {
-      village:v("dVillage"), name:v("dName"), father:v("dFather"),
-      amount:Number(v("dAmount")), type:v("dType"), customFields:custom
-    };
-    rows = `
-      <tr><td>गांव</td><td>${esc(data.village)}</td></tr>
-      <tr><td>दानदाता</td><td>${data.type==="गुप्त"?"गुप्त दान":esc(data.name)}</td></tr>
-      <tr><td>पिता का नाम</td><td>${data.type==="गुप्त"?"-":esc(data.father)}</td></tr>
-      <tr><td>दान का प्रकार</td><td>${esc(data.type)}</td></tr>
-      <tr><td>दान राशि</td><td>${money(data.amount)}</td></tr>`;
-  }
-
-  if (TYPE === "exp") {
-    if (!v("eItem") || !v("eAmount") || Number(v("eAmount")) <= 0) {
-      alert("खर्च मद और सही राशि भरें");
-      return;
-    }
-    action = "saveExp";
-    data = {
-      item:v("eItem"), description:v("eDesc"),
-      paidBy:v("ePaid"), amount:Number(v("eAmount")), customFields:custom
-    };
-    rows = `
-      <tr><td>खर्च मद</td><td>${esc(data.item)}</td></tr>
-      <tr><td>विवरण</td><td>${esc(data.description)}</td></tr>
-      <tr><td>भुगतानकर्ता</td><td>${esc(data.paidBy)}</td></tr>
-      <tr><td>राशि</td><td>${money(data.amount)}</td></tr>`;
-  }
-
-  saving = true;
-  button.disabled = true;
-  button.textContent = "कृपया प्रतीक्षा करें...";
-  msg.textContent = "Google Sheets में रिकॉर्ड सुरक्षित हो रहा है...";
-
-  try {
-    const result = await call(action, {data});
-    if (!result.success || !result.receipt) {
-      throw new Error(result.message || "रसीद सुरक्षित नहीं हुई।");
+    if(person==="both"){
+      html=`<h2 style="text-align:center">🏵️ यादव समाज सामूहिक विवाह सम्मेलन</h2><p style="text-align:center;font-weight:bold">👦 वर पंजीयन रसीद</p><p style="text-align:center">रसीद क्रमांक: <b>${esc(varReceipt)}</b> | दिनांक: ${date}</p><hr><table><tr><td>गांव</td><td>${esc(v("rVillage"))}</td></tr><tr><td>वर का नाम</td><td><b>${esc(v("rGroom"))}</b></td></tr><tr><td>वधू का नाम</td><td>${esc(v("rBride"))}</td></tr><tr><td>पिता</td><td>${esc(v("rFather"))}</td></tr><tr><td>राशि</td><td>${money(v("rAmount"))}</td></tr>${customRows}</table><hr><p style="text-align:center">॥ राधे राधे ॥</p><div class="sign"><span>प्राप्तकर्ता</span><span>हस्ताक्षर</span></div>
+      <div style="page-break-before:always"></div>
+      <h2 style="text-align:center">🏵️ यादव समाज सामूहिक विवाह सम्मेलन</h2><p style="text-align:center;font-weight:bold">👧 वधू पंजीयन रसीद</p><p style="text-align:center">रसीद क्रमांक: <b>${esc(vadhuReceipt)}</b> | दिनांक: ${date}</p><hr><table><tr><td>गांव</td><td>${esc(v("rVillage"))}</td></tr><tr><td>वधू का नाम</td><td><b>${esc(v("rBride"))}</b></td></tr><tr><td>वर का नाम</td><td>${esc(v("rGroom"))}</td></tr><tr><td>पिता</td><td>${esc(v("rFather"))}</td></tr><tr><td>राशि</td><td>${money(v("rAmount"))}</td></tr>${customRows}</table><hr><p style="text-align:center">॥ राधे राधे ॥</p><div class="sign"><span>प्राप्तकर्ता</span><span>हस्ताक्षर</span></div>`;
+      msg.textContent="✅ दोनों रसीद बन गई - वर: "+varReceipt+" | वधू: "+vadhuReceipt+" | Print दबाओ तो 2 Page छपेगा";
     }
 
-    for (const f of formFields.filter(x => x.active)) {
-      const value = custom[f.id];
-      if (value) rows += `<tr><td>${esc(f.label)}</td><td>${esc(value)}</td></tr>`;
-    }
-
-    const title = TYPE === "reg" ? "पंजीयन रसीद" :
-      TYPE === "don" ? "दान रसीद" : "खर्च रसीद";
-
-    document.getElementById("receiptBox").innerHTML = `
-      <h2 style="text-align:center">🏵️ यादव समाज सामूहिक विवाह सम्मेलन</h2>
-      <p style="text-align:center;font-weight:bold">${title}</p>
-      <p style="text-align:center">रसीद क्रमांक: <b>${esc(result.receipt)}</b>
-      <br>दिनांक: ${new Date().toLocaleDateString("hi-IN")}</p>
-      <hr><table>${rows}</table><hr>
-      <p style="text-align:center">॥ राधे राधे ॥</p>
-      <div class="sign"><span>प्राप्तकर्ता</span><span>हस्ताक्षर</span></div>`;
-
+    document.getElementById("receiptBox").innerHTML=html;
     document.getElementById("receiptCard").classList.remove("hidden");
-    msg.textContent = "✅ " + result.message + " | " + result.receipt;
+    await loadDashboard(); await loadPublic();
+  }catch(e){ msg.textContent="❌ "+e.message; alert("रसीद नहीं बनी: "+e.message); }
+  finally{ saving=false; }
+}
 
-    await loadDashboard();
-    await loadPublic();
-  } catch (e) {
-    msg.textContent = "❌ " + e.message;
-    alert("रिकॉर्ड सुरक्षित नहीं हुआ: " + e.message);
-  } finally {
-    saving = false;
-    button.disabled = false;
-    button.textContent = "🧾 रसीद बनाएं और सुरक्षित करें";
+// Daan / Kharch ke liye
+async function makeOtherReceipt(){
+  const custom=getCustom(); if(custom===null) return;
+  let action,data,rows="";
+  const msg=document.getElementById("msg");
+  if(TYPE==="don"){
+    if(!v("dAmount")||Number(v("dAmount"))<=0){alert("दान राशि सही भरें");return;}
+    if(v("dType")!=="गुप्त"&&!v("dName")){alert("दानदाता का नाम भरें");return;}
+    action="saveDon"; data={village:v("dVillage"),name:v("dName"),father:v("dFather"),amount:Number(v("dAmount")),type:v("dType"),customFields:custom};
+    rows=`<tr><td>गांव</td><td>${esc(data.village)}</td></tr><tr><td>दानदाता</td><td>${data.type==="गुप्त"?"गुप्त दान":esc(data.name)}</td></tr><tr><td>पिता</td><td>${data.type==="गुप्त"?"-":esc(data.father)}</td></tr><tr><td>प्रकार</td><td>${esc(data.type)}</td></tr><tr><td>राशि</td><td>${money(data.amount)}</td></tr>`;
   }
-}
-
-function newReceipt() {
-  document.getElementById("receiptCard").classList.add("hidden");
-  document.querySelectorAll("#receiptFormCard input").forEach(el => {
-    el.value = el.id === "rAmount" ? "1100" : "";
-  });
-  document.getElementById("dType").value = "सामान्य";
-  document.getElementById("msg").textContent = "";
-  renderDynamic();
-}
-
-/* RECORD LISTS */
-async function loadList(action) {
-  const head = document.getElementById("listHead");
-  const body = document.getElementById("listBody");
-  const msg = document.getElementById("listMsg");
-  body.innerHTML = '<tr><td>लोड हो रहा है...</td></tr>';
-
-  try {
-    const r = await call(action);
-    const rows = r.data || [];
-
-    if (action === "listReg") {
-      head.innerHTML = `<tr><th>रसीद</th><th>प्रकार</th><th>गांव</th><th>नाम</th><th>पिता</th><th>राशि</th><th>ऑपरेटर</th></tr>`;
-      body.innerHTML = rows.map(x => `
-        <tr><td>${esc(x.receipt)}</td><td>${esc(x.type)}</td>
-        <td>${esc(x.village)}</td><td>${esc(x.name)}</td>
-        <td>${esc(x.father)}</td><td>${money(x.amount)}</td>
-        <td>${esc(x.operator)}</td></tr>
-      `).join("") || '<tr><td colspan="7">कोई रिकॉर्ड नहीं</td></tr>';
-    }
-
-    if (action === "listDon") {
-      head.innerHTML = `<tr><th>रसीद</th><th>गांव</th><th>दानदाता</th><th>प्रकार</th><th>राशि</th><th>ऑपरेटर</th></tr>`;
-      body.innerHTML = rows.map(x => `
-        <tr><td>${esc(x.receipt)}</td><td>${esc(x.village)}</td>
-        <td>${esc(x.name)}</td><td>${esc(x.type)}</td>
-        <td>${money(x.amount)}</td><td>${esc(x.operator)}</td></tr>
-      `).join("") || '<tr><td colspan="6">कोई रिकॉर्ड नहीं</td></tr>';
-    }
-
-    if (action === "listExp") {
-      head.innerHTML = `<tr><th>रसीद</th><th>खर्च मद</th><th>विवरण</th><th>भुगतानकर्ता</th><th>राशि</th><th>ऑपरेटर</th></tr>`;
-      body.innerHTML = rows.map(x => `
-        <tr><td>${esc(x.receipt)}</td><td>${esc(x.item)}</td>
-        <td>${esc(x.description)}</td><td>${esc(x.paidBy)}</td>
-        <td>${money(x.amount)}</td><td>${esc(x.operator)}</td></tr>
-      `).join("") || '<tr><td colspan="6">कोई रिकॉर्ड नहीं</td></tr>';
-    }
-    msg.textContent = "रिकॉर्ड लोड हो गए";
-  } catch (e) {
-    body.innerHTML = `<tr><td>${esc(e.message)}</td></tr>`;
-    msg.textContent = "रिपोर्ट लोड नहीं हुई";
+  if(TYPE==="exp"){
+    if(!v("eItem")||!v("eAmount")||Number(v("eAmount"))<=0){alert("खर्च मद और राशि भरें");return;}
+    action="saveExp"; data={item:v("eItem"),description:v("eDesc"),paidBy:v("ePaid"),amount:Number(v("eAmount")),customFields:custom};
+    rows=`<tr><td>खर्च मद</td><td>${esc(data.item)}</td></tr><tr><td>विवरण</td><td>${esc(data.description)}</td></tr><tr><td>भुगतानकर्ता</td><td>${esc(data.paidBy)}</td></tr><tr><td>राशि</td><td>${money(data.amount)}</td></tr>`;
   }
+  saving=true; msg.textContent="सेव हो रहा है...";
+  try{
+    const result=await call(action,{data});
+    for(const f of formFields.filter(x=>x.active)){ if(custom[f.id]) rows+=`<tr><td>${esc(f.label)}</td><td>${esc(custom[f.id])}</td></tr>`; }
+    const title=TYPE==="don"?"दान रसीद":"खर्च रसीद";
+    document.getElementById("receiptBox").innerHTML=`<h2 style="text-align:center">🏵️ यादव समाज सामूहिक विवाह सम्मेलन</h2><p style="text-align:center;font-weight:bold">${title}</p><p style="text-align:center">रसीद क्रमांक: <b>${esc(result.receipt)}</b><br>दिनांक: ${new Date().toLocaleDateString("hi-IN")}</p><hr><table>${rows}</table><hr><p style="text-align:center">॥ राधे राधे ॥</p><div class="sign"><span>प्राप्तकर्ता</span><span>हस्ताक्षर</span></div>`;
+    document.getElementById("receiptCard").classList.remove("hidden"); msg.textContent="✅ "+result.message+" | "+result.receipt;
+    await loadDashboard(); await loadPublic();
+  }catch(e){ msg.textContent="❌ "+e.message; alert(e.message); }finally{ saving=false; }
 }
 
-/* RESTORE PREVIOUS LOGIN */
-async function restoreSession() {
-  if (!TOKEN || !["admin","operator"].includes(ROLE)) return;
-  try {
-    const r = await call("dashboard");
-    await openApp(r.name || USERNAME);
-  } catch (e) {
-    logout();
-  }
-}
-
-loadPublic();
-restoreSession();
+function newReceipt(){ document.getElementById("receiptCard").classList.add("hidden"); document.querySelectorAll("#receiptFormCard input").forEach(el=>{ el.value=el.id==="rAmount"?"1100":""; }); document.getElementById("dType").value="सामान्य"; document.getElementById("msg").textContent=""; renderDynamic(); }
+async function loadList(action){ const head=document.getElementById("listHead"); const body=document.getElementById("listBody"); const msg=document.getElementById("listMsg"); body.innerHTML='<tr><td>लोड हो रहा है...</td></tr>'; try{ const r=await call(action); const rows=r.data||[]; if(action==="listReg"){ head.innerHTML=`<tr><th>रसीद</th><th>प्रकार</th><th>गांव</th><th>नाम</th><th>पिता</th><th>राशि</th><th>ऑपरेटर</th></tr>`; body.innerHTML=rows.map(x=>`<tr><td>${esc(x.receipt)}</td><td>${esc(x.type)}</td><td>${esc(x.village)}</td><td>${esc(x.name)}</td><td>${esc(x.father)}</td><td>${money(x.amount)}</td><td>${esc(x.operator)}</td></tr>`).join("")||'<tr><td colspan="7">कोई रिकॉर्ड नहीं</td></tr>'; } if(action==="listDon"){ head.innerHTML=`<tr><th>रसीद</th><th>गांव</th><th>दानदाता</th><th>प्रकार</th><th>राशि</th><th>ऑपरेटर</th></tr>`; body.innerHTML=rows.map(x=>`<tr><td>${esc(x.receipt)}</td><td>${esc(x.village)}</td><td>${esc(x.name)}</td><td>${esc(x.type)}</td><td>${money(x.amount)}</td><td>${esc(x.operator)}</td></tr>`).join("")||'<tr><td colspan="6">कोई रिकॉर्ड नहीं</td></tr>'; } if(action==="listExp"){ head.innerHTML=`<tr><th>रसीद</th><th>खर्च मद</th><th>विवरण</th><th>भुगतानकर्ता</th><th>राशि</th><th>ऑपरेटर</th></tr>`; body.innerHTML=rows.map(x=>`<tr><td>${esc(x.receipt)}</td><td>${esc(x.item)}</td><td>${esc(x.description)}</td><td>${esc(x.paidBy)}</td><td>${money(x.amount)}</td><td>${esc(x.operator)}</td></tr>`).join("")||'<tr><td colspan="6">कोई रिकॉर्ड नहीं</td></tr>'; } msg.textContent="रिकॉर्ड लोड हो गए"; }catch(e){ body.innerHTML=`<tr><td>${esc(e.message)}</td></tr>`; msg.textContent="रिपोर्ट लोड नहीं हुई"; } }
+async function restoreSession(){ if(!TOKEN||!["admin","operator"].includes(ROLE)) return; try{ const r=await call("dashboard"); await openApp(r.name||USERNAME); }catch(e){ logout(); } }
+loadPublic(); restoreSession();
 </script>
 </body>
 </html>
