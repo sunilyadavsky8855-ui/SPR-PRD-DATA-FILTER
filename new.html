@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>यादव समाज सामूहिक विवाह सम्मेलन</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f4f6fb;color:#20243a}
@@ -36,285 +35,266 @@ th,td{padding:11px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
 th{background:#f3eafa;color:#60218b}
 .notice{padding:12px;border-radius:8px;background:#fff5dc;color:#755000;margin:12px 0}
 .success{color:#13834c;font-weight:bold}
-.error{color:#c62828;font-weight:bold}
+.error{color:#c62828;font-weight:bold;white-space:pre-wrap}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 footer{text-align:center;padding:25px;background:#28133c;color:#eee;margin-top:40px}
 .badge{background:#eee1f8;color:#70239a;padding:5px 9px;border-radius:20px;font-size:12px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 @media(max-width:600px){
- header h1{font-size:20px}
- .card{padding:15px}
- button{padding:10px 12px;font-size:13px}
+header h1{font-size:20px}
+.card{padding:15px}
+button{padding:10px 12px;font-size:13px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>🙏 यादव समाज सामूहिक विवाह सम्मेलन 🙏</h1>
-  <p>सामाजिक एकता • सहयोग • सामूहिक विवाह आयोजन</p>
+<h1>🙏 यादव समाज सामूहिक विवाह सम्मेलन 🙏</h1>
+<p>सामाजिक एकता • सहयोग • सामूहिक विवाह आयोजन</p>
 </header>
 
 <nav id="publicNav">
-  <button onclick="showPublicHome()">होम पेज</button>
-  <button onclick="showLogin('admin')">एडमिन लॉगिन</button>
-  <button onclick="showLogin('operator')">ऑपरेटर लॉगिन</button>
+<button onclick="showPublicHome()">होम पेज</button>
+<button onclick="showLogin('admin')">एडमिन लॉगिन</button>
+<button onclick="showLogin('operator')">ऑपरेटर लॉगिन</button>
 </nav>
 
 <main>
 
-<!-- PUBLIC HOME -->
 <section id="homeSection">
-  <div class="card" style="text-align:center">
-    <h2>यादव समाज सामूहिक विवाह सम्मेलन में आपका स्वागत है</h2>
-    <p>सम्मेलन की पंजीयन जानकारी देखने के लिए आपका स्वागत है।</p>
-  </div>
-
-  <div class="grid">
-    <div class="stat">
-      <small>कुल पंजीयन</small>
-      <strong id="publicTotal">0</strong>
-      <small>वर + वधू पंजीयन</small>
-    </div>
-  </div>
-
-  <div class="card" style="text-align:center;margin-top:18px">
-    <h3>सम्मेलन प्रबंधन प्रणाली</h3>
-    <p>अधिकृत एडमिन एवं ऑपरेटर अपने लॉगिन से प्रवेश करें।</p>
-    <button onclick="showLogin('admin')">एडमिन लॉगिन</button>
-    <button onclick="showLogin('operator')">ऑपरेटर लॉगिन</button>
-  </div>
+<div class="card" style="text-align:center">
+<h2>यादव समाज सामूहिक विवाह सम्मेलन में आपका स्वागत है</h2>
+<p>सम्मेलन की पंजीयन जानकारी देखने के लिए आपका स्वागत है।</p>
+</div>
+<div class="grid">
+<div class="stat">
+<small>कुल पंजीयन</small>
+<strong id="publicTotal">0</strong>
+<small>वर + वधू पंजीयन</small>
+</div>
+</div>
+<div class="card" style="text-align:center;margin-top:18px">
+<h3>सम्मेलन प्रबंधन प्रणाली</h3>
+<p>अधिकृत एडमिन एवं ऑपरेटर अपने लॉगिन से प्रवेश करें।</p>
+<button onclick="showLogin('admin')">एडमिन लॉगिन</button>
+<button onclick="showLogin('operator')">ऑपरेटर लॉगिन</button>
+</div>
 </section>
 
-<!-- LOGIN -->
 <section id="loginSection" class="hidden">
-  <div class="card" style="max-width:450px;margin:25px auto">
-    <h2 id="loginTitle">लॉगिन</h2>
-    <label>यूजर आईडी</label>
-    <input id="username" placeholder="यूजर आईडी">
-
-    <label>पासवर्ड</label>
-    <input id="password" type="password" placeholder="पासवर्ड">
-
-    <button class="green" style="width:100%" onclick="login()">लॉगिन करें</button>
-    <p id="loginMessage"></p>
-    <button class="secondary" onclick="showPublicHome()">वापस होम पेज</button>
-  </div>
+<div class="card" style="max-width:450px;margin:25px auto">
+<h2 id="loginTitle">लॉगिन</h2>
+<label>यूजर आईडी</label>
+<input id="username" placeholder="यूजर आईडी">
+<label>पासवर्ड</label>
+<input id="password" type="password" placeholder="पासवर्ड">
+<button class="green" style="width:100%" onclick="login()">लॉगिन करें</button>
+<p id="loginMessage"></p>
+<button class="secondary" onclick="showPublicHome()">वापस होम पेज</button>
+</div>
 </section>
 
-<!-- PRIVATE APP -->
 <section id="appSection" class="hidden">
+<div class="card">
+<div class="section-title">
+<div>
+<h2 style="margin-bottom:5px">सम्मेलन डैशबोर्ड</h2>
+<span id="welcomeText"></span>
+<span id="roleBadge" class="badge"></span>
+</div>
+<button class="danger" onclick="logout()">लॉगआउट</button>
+</div>
+</div>
 
-  <div class="card">
-    <div class="section-title">
-      <div>
-        <h2 style="margin-bottom:5px">सम्मेलन डैशबोर्ड</h2>
-        <span id="welcomeText"></span>
-        <span id="roleBadge" class="badge"></span>
-      </div>
-      <button class="danger" onclick="logout()">लॉगआउट</button>
-    </div>
-  </div>
+<div class="card">
+<div class="actions">
+<button onclick="showPage('dashboardPage')">डैशबोर्ड</button>
+<button onclick="showPage('groomPage')">वर पंजीयन</button>
+<button onclick="showPage('bridePage')">वधू पंजीयन</button>
+<button onclick="showPage('groomListPage');loadGroomList()">वर सूची</button>
+<button onclick="showPage('brideListPage');loadBrideList()">वधू सूची</button>
+<button onclick="showPage('donationPage')">दान एंट्री</button>
+<button onclick="showPage('expensePage')">खर्च एंट्री</button>
+<button onclick="showPage('donationListPage');loadDonationList()">दान सूची</button>
+<button onclick="showPage('expenseListPage');loadExpenseList()">खर्च सूची</button>
+<button id="operatorReportButton" class="hidden" onclick="showPage('operatorReportPage');loadOperatorReport()">ऑपरेटर रिपोर्ट</button>
+<button id="addOperatorButton" class="hidden" onclick="showPage('operatorPage')">ऑपरेटर बनाएं</button>
+</div>
+</div>
 
-  <div class="card">
-    <div class="actions">
-      <button onclick="showPage('dashboardPage')">डैशबोर्ड</button>
-      <button onclick="showPage('groomPage')">वर पंजीयन</button>
-      <button onclick="showPage('bridePage')">वधू पंजीयन</button>
-      <button onclick="showPage('groomListPage');loadGroomList()">वर सूची</button>
-      <button onclick="showPage('brideListPage');loadBrideList()">वधू सूची</button>
-      <button onclick="showPage('donationPage')">दान एंट्री</button>
-      <button onclick="showPage('expensePage')">खर्च एंट्री</button>
-      <button onclick="showPage('donationListPage');loadDonationList()">दान सूची</button>
-      <button onclick="showPage('expenseListPage');loadExpenseList()">खर्च सूची</button>
-      <button id="operatorReportButton" class="hidden" onclick="showPage('operatorReportPage');loadOperatorReport()">ऑपरेटर रिपोर्ट</button>
-      <button id="addOperatorButton" class="hidden" onclick="showPage('operatorPage')">ऑपरेटर बनाएं</button>
-    </div>
-  </div>
+<div id="dashboardPage" class="page">
+<div class="grid">
+<div class="stat"><small>कुल पंजीयन</small><strong id="totalReg">0</strong></div>
+<div class="stat"><small>वर पंजीयन</small><strong id="totalGroom">0</strong></div>
+<div class="stat"><small>वधू पंजीयन</small><strong id="totalBride">0</strong></div>
+<div class="stat"><small>कुल दान</small><strong id="totalDonation">₹0</strong></div>
+<div class="stat"><small>कुल खर्च</small><strong id="totalExpense">₹0</strong></div>
+<div class="stat"><small>शेष राशि</small><strong id="totalBalance">₹0</strong></div>
+</div>
+<div class="card" style="margin-top:18px">
+<h3>गांव-वार पंजीयन</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>गांव</th><th>कुल पंजीयन</th></tr></thead>
+<tbody id="villageTable"></tbody>
+</table>
+</div>
+</div>
+</div>
 
-  <!-- DASHBOARD -->
-  <div id="dashboardPage" class="page">
-    <div class="grid">
-      <div class="stat"><small>कुल पंजीयन</small><strong id="totalReg">0</strong></div>
-      <div class="stat"><small>वर पंजीयन</small><strong id="totalGroom">0</strong></div>
-      <div class="stat"><small>वधू पंजीयन</small><strong id="totalBride">0</strong></div>
-      <div class="stat"><small>कुल दान</small><strong id="totalDonation">₹0</strong></div>
-      <div class="stat"><small>कुल खर्च</small><strong id="totalExpense">₹0</strong></div>
-      <div class="stat"><small>शेष राशि</small><strong id="totalBalance">₹0</strong></div>
-    </div>
+<div id="groomPage" class="page hidden">
+<div class="card">
+<h2>वर पंजीयन फॉर्म</h2>
+<div class="notice">वर का पंजीयन अलग से दर्ज करें। रसीद क्रमांक स्वतः बनेगा।</div>
+<div class="form-grid">
+<div><label>गांव *</label><input id="gVillage" placeholder="गांव का नाम"></div>
+<div><label>वर का नाम *</label><input id="gName" placeholder="वर का पूरा नाम"></div>
+<div><label>पिता का नाम</label><input id="gFather" placeholder="पिता का नाम"></div>
+<div><label>दादाजी का नाम</label><input id="gGrandfather" placeholder="दादाजी का नाम"></div>
+<div><label>मोबाइल नंबर</label><input id="gMobile" maxlength="10" inputmode="numeric" placeholder="मोबाइल नंबर"></div>
+<div><label>पंजीयन राशि</label><input id="gAmount" type="number" min="0" value="0"></div>
+</div>
+<button class="green" id="gSaveButton" onclick="saveRegistration('saveGroom','g')">वर पंजीयन सेव करें</button>
+<p id="gMessage"></p>
+</div>
+</div>
 
-    <div class="card" style="margin-top:18px">
-      <h3>गांव-वार पंजीयन</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>गांव</th><th>कुल पंजीयन</th></tr></thead>
-          <tbody id="villageTable"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+<div id="bridePage" class="page hidden">
+<div class="card">
+<h2>वधू पंजीयन फॉर्म</h2>
+<div class="notice">वधू का पंजीयन अलग से दर्ज करें। रसीद क्रमांक स्वतः बनेगा।</div>
+<div class="form-grid">
+<div><label>गांव *</label><input id="bVillage" placeholder="गांव का नाम"></div>
+<div><label>वधू का नाम *</label><input id="bName" placeholder="वधू का पूरा नाम"></div>
+<div><label>पिता का नाम</label><input id="bFather" placeholder="पिता का नाम"></div>
+<div><label>दादाजी का नाम</label><input id="bGrandfather" placeholder="दादाजी का नाम"></div>
+<div><label>मोबाइल नंबर</label><input id="bMobile" maxlength="10" inputmode="numeric" placeholder="मोबाइल नंबर"></div>
+<div><label>पंजीयन राशि</label><input id="bAmount" type="number" min="0" value="0"></div>
+</div>
+<button class="green" id="bSaveButton" onclick="saveRegistration('saveBride','b')">वधू पंजीयन सेव करें</button>
+<p id="bMessage"></p>
+</div>
+</div>
 
-  <!-- GROOM FORM -->
-  <div id="groomPage" class="page hidden">
-    <div class="card">
-      <h2>वर पंजीयन फॉर्म</h2>
-      <div class="notice">वर का पंजीयन अलग से दर्ज करें। रसीद क्रमांक स्वतः बनेगा।</div>
-      <div class="form-grid">
-        <div><label>गांव *</label><input id="gVillage" placeholder="गांव का नाम"></div>
-        <div><label>वर का नाम *</label><input id="gName" placeholder="वर का पूरा नाम"></div>
-        <div><label>पिता का नाम</label><input id="gFather" placeholder="पिता का नाम"></div>
-        <div><label>मोबाइल नंबर</label><input id="gMobile" maxlength="10" placeholder="मोबाइल नंबर"></div>
-        <div><label>पंजीयन राशि</label><input id="gAmount" type="number" min="0" value="0"></div>
-      </div>
-      <button class="green" onclick="saveRegistration('saveGroom','g')">वर पंजीयन सेव करें</button>
-      <p id="gMessage"></p>
-    </div>
-  </div>
+<div id="groomListPage" class="page hidden">
+<div class="card">
+<h2>वर पंजीयन सूची</h2>
+<input id="groomSearch" placeholder="नाम, गांव या रसीद नंबर खोजें" oninput="filterTable('groomTable','groomSearch')">
+<div class="table-wrap">
+<table>
+<thead><tr><th>दिनांक</th><th>रसीद</th><th>गांव</th><th>वर का नाम</th><th>पिता</th><th>दादाजी</th><th>मोबाइल</th><th>राशि</th><th>ऑपरेटर</th></tr></thead>
+<tbody id="groomTable"></tbody>
+</table>
+</div>
+</div>
+</div>
 
-  <!-- BRIDE FORM -->
-  <div id="bridePage" class="page hidden">
-    <div class="card">
-      <h2>वधू पंजीयन फॉर्म</h2>
-      <div class="notice">वधू का पंजीयन अलग से दर्ज करें। रसीद क्रमांक स्वतः बनेगा।</div>
-      <div class="form-grid">
-        <div><label>गांव *</label><input id="bVillage" placeholder="गांव का नाम"></div>
-        <div><label>वधू का नाम *</label><input id="bName" placeholder="वधू का पूरा नाम"></div>
-        <div><label>पिता का नाम</label><input id="bFather" placeholder="पिता का नाम"></div>
-        <div><label>मोबाइल नंबर</label><input id="bMobile" maxlength="10" placeholder="मोबाइल नंबर"></div>
-        <div><label>पंजीयन राशि</label><input id="bAmount" type="number" min="0" value="0"></div>
-      </div>
-      <button class="green" onclick="saveRegistration('saveBride','b')">वधू पंजीयन सेव करें</button>
-      <p id="bMessage"></p>
-    </div>
-  </div>
+<div id="brideListPage" class="page hidden">
+<div class="card">
+<h2>वधू पंजीयन सूची</h2>
+<input id="brideSearch" placeholder="नाम, गांव या रसीद नंबर खोजें" oninput="filterTable('brideTable','brideSearch')">
+<div class="table-wrap">
+<table>
+<thead><tr><th>दिनांक</th><th>रसीद</th><th>गांव</th><th>वधू का नाम</th><th>पिता</th><th>दादाजी</th><th>मोबाइल</th><th>राशि</th><th>ऑपरेटर</th></tr></thead>
+<tbody id="brideTable"></tbody>
+</table>
+</div>
+</div>
+</div>
 
-  <!-- GROOM LIST -->
-  <div id="groomListPage" class="page hidden">
-    <div class="card">
-      <h2>वर पंजीयन सूची</h2>
-      <input id="groomSearch" placeholder="नाम, गांव या रसीद नंबर खोजें" oninput="filterTable('groomTable','groomSearch')">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>दिनांक</th><th>रसीद</th><th>गांव</th><th>वर का नाम</th><th>पिता</th><th>मोबाइल</th><th>राशि</th><th>ऑपरेटर</th></tr></thead>
-          <tbody id="groomTable"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+<div id="donationPage" class="page hidden">
+<div class="card">
+<h2>दान एंट्री</h2>
+<div class="form-grid">
+<div><label>गांव</label><input id="dVillage" placeholder="गांव"></div>
+<div><label>दानदाता का नाम</label><input id="dName" placeholder="नाम"></div>
+<div><label>पिता का नाम</label><input id="dFather" placeholder="पिता का नाम"></div>
+<div><label>दान का प्रकार</label>
+<select id="dType">
+<option>सामान्य दान</option>
+<option>सहयोग राशि</option>
+<option>गुप्त दान</option>
+<option>अन्य</option>
+</select>
+</div>
+<div><label>राशि *</label><input id="dAmount" type="number" min="1" placeholder="दान राशि"></div>
+</div>
+<button class="green" onclick="saveDonation()">दान सेव करें</button>
+<p id="dMessage"></p>
+</div>
+</div>
 
-  <!-- BRIDE LIST -->
-  <div id="brideListPage" class="page hidden">
-    <div class="card">
-      <h2>वधू पंजीयन सूची</h2>
-      <input id="brideSearch" placeholder="नाम, गांव या रसीद नंबर खोजें" oninput="filterTable('brideTable','brideSearch')">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>दिनांक</th><th>रसीद</th><th>गांव</th><th>वधू का नाम</th><th>पिता</th><th>मोबाइल</th><th>राशि</th><th>ऑपरेटर</th></tr></thead>
-          <tbody id="brideTable"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+<div id="expensePage" class="page hidden">
+<div class="card">
+<h2>खर्च एंट्री</h2>
+<div class="form-grid">
+<div><label>खर्च का नाम *</label><input id="eItem" placeholder="जैसे भोजन व्यवस्था"></div>
+<div><label>विवरण</label><input id="eDescription" placeholder="खर्च का विवरण"></div>
+<div><label>भुगतानकर्ता</label><input id="ePaidBy" placeholder="नाम"></div>
+<div><label>राशि *</label><input id="eAmount" type="number" min="1" placeholder="राशि"></div>
+</div>
+<button class="green" onclick="saveExpense()">खर्च सेव करें</button>
+<p id="eMessage"></p>
+</div>
+</div>
 
-  <!-- DONATION FORM -->
-  <div id="donationPage" class="page hidden">
-    <div class="card">
-      <h2>दान एंट्री</h2>
-      <div class="form-grid">
-        <div><label>गांव</label><input id="dVillage" placeholder="गांव"></div>
-        <div><label>दानदाता का नाम</label><input id="dName" placeholder="नाम"></div>
-        <div><label>पिता का नाम</label><input id="dFather" placeholder="पिता का नाम"></div>
-        <div><label>दान का प्रकार</label>
-          <select id="dType">
-            <option>सामान्य दान</option>
-            <option>सहयोग राशि</option>
-            <option>गुप्त दान</option>
-            <option>अन्य</option>
-          </select>
-        </div>
-        <div><label>राशि *</label><input id="dAmount" type="number" min="1" placeholder="दान राशि"></div>
-      </div>
-      <button class="green" onclick="saveDonation()">दान सेव करें</button>
-      <p id="dMessage"></p>
-    </div>
-  </div>
+<div id="donationListPage" class="page hidden">
+<div class="card">
+<h2>दान सूची</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>दिनांक</th><th>रसीद</th><th>गांव</th><th>नाम</th><th>प्रकार</th><th>राशि</th><th>ऑपरेटर</th></tr></thead>
+<tbody id="donationTable"></tbody>
+</table>
+</div>
+</div>
+</div>
 
-  <!-- EXPENSE FORM -->
-  <div id="expensePage" class="page hidden">
-    <div class="card">
-      <h2>खर्च एंट्री</h2>
-      <div class="form-grid">
-        <div><label>खर्च का नाम *</label><input id="eItem" placeholder="जैसे भोजन व्यवस्था"></div>
-        <div><label>विवरण</label><input id="eDescription" placeholder="खर्च का विवरण"></div>
-        <div><label>भुगतानकर्ता</label><input id="ePaidBy" placeholder="नाम"></div>
-        <div><label>राशि *</label><input id="eAmount" type="number" min="1" placeholder="राशि"></div>
-      </div>
-      <button class="green" onclick="saveExpense()">खर्च सेव करें</button>
-      <p id="eMessage"></p>
-    </div>
-  </div>
+<div id="expenseListPage" class="page hidden">
+<div class="card">
+<h2>खर्च सूची</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>दिनांक</th><th>रसीद</th><th>खर्च</th><th>विवरण</th><th>भुगतानकर्ता</th><th>राशि</th><th>ऑपरेटर</th></tr></thead>
+<tbody id="expenseTable"></tbody>
+</table>
+</div>
+</div>
+</div>
 
-  <!-- DONATION LIST -->
-  <div id="donationListPage" class="page hidden">
-    <div class="card">
-      <h2>दान सूची</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>दिनांक</th><th>रसीद</th><th>गांव</th><th>नाम</th><th>प्रकार</th><th>राशि</th><th>ऑपरेटर</th></tr></thead>
-          <tbody id="donationTable"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+<div id="operatorReportPage" class="page hidden">
+<div class="card">
+<h2>ऑपरेटर-वार पंजीयन रिपोर्ट</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>ऑपरेटर</th><th>यूजर आईडी</th><th>वर</th><th>वधू</th><th>कुल</th></tr></thead>
+<tbody id="operatorReportTable"></tbody>
+</table>
+</div>
+<h3 id="reportGrandTotal"></h3>
+</div>
+</div>
 
-  <!-- EXPENSE LIST -->
-  <div id="expenseListPage" class="page hidden">
-    <div class="card">
-      <h2>खर्च सूची</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>दिनांक</th><th>रसीद</th><th>खर्च</th><th>विवरण</th><th>भुगतानकर्ता</th><th>राशि</th><th>ऑपरेटर</th></tr></thead>
-          <tbody id="expenseTable"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- OPERATOR REPORT -->
-  <div id="operatorReportPage" class="page hidden">
-    <div class="card">
-      <h2>ऑपरेटर-वार पंजीयन रिपोर्ट</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ऑपरेटर</th><th>यूजर आईडी</th><th>वर</th><th>वधू</th><th>कुल</th></tr></thead>
-          <tbody id="operatorReportTable"></tbody>
-        </table>
-      </div>
-      <h3 id="reportGrandTotal"></h3>
-    </div>
-  </div>
-
-  <!-- ADD OPERATOR -->
-  <div id="operatorPage" class="page hidden">
-    <div class="card">
-      <h2>नया ऑपरेटर बनाएं</h2>
-      <div class="form-grid">
-        <div><label>ऑपरेटर का नाम *</label><input id="opName" placeholder="पूरा नाम"></div>
-        <div><label>यूजर आईडी *</label><input id="opUsername" placeholder="यूजर आईडी"></div>
-        <div><label>पासवर्ड *</label><input id="opPassword" type="password" placeholder="कम से कम 6 अक्षर"></div>
-      </div>
-      <button class="green" onclick="addOperator()">ऑपरेटर बनाएं</button>
-      <p id="opMessage"></p>
-    </div>
-  </div>
+<div id="operatorPage" class="page hidden">
+<div class="card">
+<h2>नया ऑपरेटर बनाएं</h2>
+<div class="form-grid">
+<div><label>ऑपरेटर का नाम *</label><input id="opName" placeholder="पूरा नाम"></div>
+<div><label>यूजर आईडी *</label><input id="opUsername" placeholder="यूजर आईडी"></div>
+<div><label>पासवर्ड *</label><input id="opPassword" type="password" placeholder="कम से कम 6 अक्षर"></div>
+</div>
+<button class="green" onclick="addOperator()">ऑपरेटर बनाएं</button>
+<p id="opMessage"></p>
+</div>
+</div>
 
 </section>
 </main>
 
 <footer>
-  <p>यादव समाज सामूहिक विवाह सम्मेलन</p>
-  <small>सम्मेलन प्रबंधन प्रणाली</small>
+<p>यादव समाज सामूहिक विवाह सम्मेलन</p>
+<small>सम्मेलन प्रबंधन प्रणाली</small>
 </footer>
 
 <script>
@@ -325,464 +305,433 @@ let currentRole = sessionStorage.getItem("spr_role") || "";
 let currentName = sessionStorage.getItem("spr_name") || "";
 let expectedLoginRole = "admin";
 
-function el(id){
-  return document.getElementById(id);
-}
+function el(id){return document.getElementById(id)}
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
+return String(value ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
 }
 
 function money(value){
-  return "₹" + Number(value || 0).toLocaleString("en-IN");
+return "₹"+Number(value||0).toLocaleString("en-IN");
 }
 
 function dateText(value){
-  if(!value) return "-";
-  const d = new Date(value);
-  if(isNaN(d.getTime())) return escapeHTML(value);
-  return d.toLocaleDateString("hi-IN");
+if(!value)return "-";
+const d=new Date(value);
+if(isNaN(d.getTime()))return escapeHTML(value);
+return d.toLocaleDateString("hi-IN");
 }
 
-async function api(action, data = {}, auth = true){
-  const payload = {action, ...data};
-  if(auth) payload.token = token;
+async function api(action,data={},auth=true){
+const payload={action,...data};
+if(auth)payload.token=token;
 
-  const res = await fetch(API_URL, {
-    method:"POST",
-    headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify(payload)
-  });
+const res=await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify(payload)
+});
 
-  return await res.json();
+const responseText=await res.text();
+let result;
+
+try{
+result=JSON.parse(responseText);
+}catch(error){
+throw new Error("सर्वर ने JSON के बजाय गलत जवाब दिया। HTTP Status: "+res.status+" | जवाब: "+responseText.substring(0,300));
+}
+
+if(!res.ok)throw new Error(result.message||"HTTP Error: "+res.status);
+return result;
+}
+
+function errorMessage(err){
+return err && err.message ? err.message : String(err||"अज्ञात त्रुटि");
 }
 
 function hideAll(){
-  ["homeSection","loginSection","appSection"].forEach(id=>{
-    el(id).classList.add("hidden");
-  });
+["homeSection","loginSection","appSection"].forEach(id=>el(id).classList.add("hidden"));
 }
 
 function showPublicHome(){
-  hideAll();
-  el("homeSection").classList.remove("hidden");
-  el("publicNav").classList.remove("hidden");
-  loadPublicDashboard();
+hideAll();
+el("homeSection").classList.remove("hidden");
+el("publicNav").classList.remove("hidden");
+loadPublicDashboard();
 }
 
 function showLogin(role){
-  expectedLoginRole = role;
-  hideAll();
-  el("loginSection").classList.remove("hidden");
-  el("publicNav").classList.remove("hidden");
-  el("loginTitle").textContent =
-    role === "admin" ? "एडमिन लॉगिन" : "ऑपरेटर लॉगिन";
-  el("loginMessage").textContent = "";
-  el("username").value = "";
-  el("password").value = "";
+expectedLoginRole=role;
+hideAll();
+el("loginSection").classList.remove("hidden");
+el("publicNav").classList.remove("hidden");
+el("loginTitle").textContent=role==="admin"?"एडमिन लॉगिन":"ऑपरेटर लॉगिन";
+el("loginMessage").textContent="";
+el("username").value="";
+el("password").value="";
 }
 
 async function loadPublicDashboard(){
-  try{
-    const result = await api("publicDashboard",{},false);
-    if(result.success){
-      el("publicTotal").textContent = result.registrations || 0;
-    }
-  }catch(err){
-    el("publicTotal").textContent = "—";
-  }
+try{
+const result=await api("publicDashboard",{},false);
+if(result.success)el("publicTotal").textContent=result.registrations||0;
+else el("publicTotal").textContent="—";
+}catch(err){el("publicTotal").textContent="—";}
 }
 
 async function login(){
-  const username = el("username").value.trim();
-  const password = el("password").value;
+const username=el("username").value.trim();
+const password=el("password").value;
 
-  if(!username || !password){
-    el("loginMessage").textContent = "यूजर आईडी और पासवर्ड भरें";
-    el("loginMessage").className = "error";
-    return;
-  }
+if(!username||!password){
+el("loginMessage").textContent="यूजर आईडी और पासवर्ड भरें";
+el("loginMessage").className="error";
+return;
+}
 
-  el("loginMessage").textContent = "लॉगिन हो रहा है...";
+el("loginMessage").textContent="लॉगिन हो रहा है...";
 
-  try{
-    const result = await api("login",{
-      username,
-      password,
-      expectedRole:expectedLoginRole
-    },false);
+try{
+const result=await api("login",{username,password,expectedRole:expectedLoginRole},false);
+if(!result.success){
+el("loginMessage").textContent=result.message||"लॉगिन असफल";
+el("loginMessage").className="error";
+return;
+}
 
-    if(!result.success){
-      el("loginMessage").textContent = result.message || "लॉगिन असफल";
-      el("loginMessage").className = "error";
-      return;
-    }
+token=result.token;
+currentRole=result.role;
+currentName=result.name;
 
-    token = result.token;
-    currentRole = result.role;
-    currentName = result.name;
+sessionStorage.setItem("spr_token",token);
+sessionStorage.setItem("spr_role",currentRole);
+sessionStorage.setItem("spr_name",currentName);
+openApp();
 
-    sessionStorage.setItem("spr_token",token);
-    sessionStorage.setItem("spr_role",currentRole);
-    sessionStorage.setItem("spr_name",currentName);
-
-    openApp();
-
-  }catch(err){
-    el("loginMessage").textContent = "सर्वर से संपर्क नहीं हो पाया। API URL और Deployment जांचें।";
-    el("loginMessage").className = "error";
-  }
+}catch(err){
+el("loginMessage").textContent="लॉगिन त्रुटि: "+errorMessage(err);
+el("loginMessage").className="error";
+}
 }
 
 function openApp(){
-  hideAll();
-  el("appSection").classList.remove("hidden");
-  el("publicNav").classList.add("hidden");
-
-  el("welcomeText").textContent = "स्वागत है: " + currentName;
-  el("roleBadge").textContent =
-    currentRole === "admin" ? "एडमिन" : "ऑपरेटर";
-
-  el("operatorReportButton").classList.toggle("hidden",currentRole !== "admin");
-  el("addOperatorButton").classList.toggle("hidden",currentRole !== "admin");
-
-  showPage("dashboardPage");
-  loadDashboard();
+hideAll();
+el("appSection").classList.remove("hidden");
+el("publicNav").classList.add("hidden");
+el("welcomeText").textContent="स्वागत है: "+currentName;
+el("roleBadge").textContent=currentRole==="admin"?"एडमिन":"ऑपरेटर";
+el("operatorReportButton").classList.toggle("hidden",currentRole!=="admin");
+el("addOperatorButton").classList.toggle("hidden",currentRole!=="admin");
+showPage("dashboardPage");
+loadDashboard();
 }
 
 function logout(){
-  token = "";
-  currentRole = "";
-  currentName = "";
-
-  sessionStorage.removeItem("spr_token");
-  sessionStorage.removeItem("spr_role");
-  sessionStorage.removeItem("spr_name");
-
-  showPublicHome();
+token="";currentRole="";currentName="";
+sessionStorage.removeItem("spr_token");
+sessionStorage.removeItem("spr_role");
+sessionStorage.removeItem("spr_name");
+showPublicHome();
 }
 
 function showPage(pageId){
-  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-  el(pageId).classList.remove("hidden");
+document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+el(pageId).classList.remove("hidden");
 }
 
 async function loadDashboard(){
-  try{
-    const r = await api("dashboard");
+try{
+const r=await api("dashboard");
+if(!r.success){if(r.message)alert(r.message);return;}
 
-    if(!r.success){
-      if(r.message) alert(r.message);
-      return;
-    }
+el("totalReg").textContent=r.registrations||0;
+el("totalGroom").textContent=r.groomCount||0;
+el("totalBride").textContent=r.brideCount||0;
+el("totalDonation").textContent=money(r.donation);
+el("totalExpense").textContent=money(r.expenses);
+el("totalBalance").textContent=money(r.balance);
 
-    el("totalReg").textContent = r.registrations || 0;
-    el("totalGroom").textContent = r.groomCount || 0;
-    el("totalBride").textContent = r.brideCount || 0;
-    el("totalDonation").textContent = money(r.donation);
-    el("totalExpense").textContent = money(r.expenses);
-    el("totalBalance").textContent = money(r.balance);
+const villages=r.villages||{};
+const tbody=el("villageTable");
+tbody.innerHTML="";
 
-    const villages = r.villages || {};
-    const tbody = el("villageTable");
-    tbody.innerHTML = "";
+Object.keys(villages).sort().forEach(v=>{
+tbody.innerHTML+=`<tr><td>${escapeHTML(v)}</td><td>${Number(villages[v])||0}</td></tr>`;
+});
 
-    Object.keys(villages).sort().forEach(v=>{
-      tbody.innerHTML += `<tr>
-        <td>${escapeHTML(v)}</td>
-        <td>${villages[v]}</td>
-      </tr>`;
-    });
-
-    if(!Object.keys(villages).length){
-      tbody.innerHTML = '<tr><td colspan="2">अभी कोई पंजीयन नहीं है</td></tr>';
-    }
-
-  }catch(err){
-    alert("डैशबोर्ड लोड नहीं हुआ।");
-  }
+if(!Object.keys(villages).length){
+tbody.innerHTML='<tr><td colspan="2">अभी कोई पंजीयन नहीं है</td></tr>';
+}
+}catch(err){alert("डैशबोर्ड त्रुटि: "+errorMessage(err));}
 }
 
 async function saveRegistration(action,prefix){
-  const village = el(prefix+"Village").value.trim();
-  const name = el(prefix+"Name").value.trim();
-  const father = el(prefix+"Father").value.trim();
-  const mobile = el(prefix+"Mobile").value.trim();
-  const amount = el(prefix+"Amount").value || 0;
-  const msg = el(prefix+"Message");
+const village=el(prefix+"Village").value.trim();
+const name=el(prefix+"Name").value.trim();
+const father=el(prefix+"Father").value.trim();
+const grandfather=el(prefix+"Grandfather").value.trim();
+const mobile=el(prefix+"Mobile").value.trim();
+const amount=el(prefix+"Amount").value||0;
+const msg=el(prefix+"Message");
+const saveButton=el(prefix+"SaveButton");
 
-  if(!village || !name){
-    msg.textContent = "गांव और नाम भरना जरूरी है";
-    msg.className = "error";
-    return;
-  }
+if(!village||!name){
+msg.textContent="गांव और नाम भरना जरूरी है";
+msg.className="error";
+return;
+}
 
-  if(mobile && !/^[0-9]{10}$/.test(mobile)){
-    msg.textContent = "मोबाइल नंबर 10 अंकों का होना चाहिए";
-    msg.className = "error";
-    return;
-  }
+if(mobile&&!/^[0-9]{10}$/.test(mobile)){
+msg.textContent="मोबाइल नंबर 10 अंकों का होना चाहिए";
+msg.className="error";
+return;
+}
 
-  try{
-    const r = await api(action,{
-      data:{village,name,father,mobile,amount}
-    });
+if(Number(amount)<0){
+msg.textContent="पंजीयन राशि सही भरें";
+msg.className="error";
+return;
+}
 
-    if(!r.success){
-      msg.textContent = r.message || "पंजीयन सेव नहीं हुआ";
-      msg.className = "error";
-      return;
-    }
+saveButton.disabled=true;
+saveButton.textContent="सेव हो रहा है...";
+msg.textContent="कृपया प्रतीक्षा करें...";
+msg.className="";
 
-    msg.innerHTML = `पंजीयन सफल! रसीद क्रमांक: <b>${escapeHTML(r.receipt)}</b>`;
-    msg.className = "success";
+try{
+const r=await api(action,{
+data:{village,name,father,grandfather,mobile,amount}
+});
 
-    ["Village","Name","Father","Mobile"].forEach(s=>{
-      el(prefix+s).value = "";
-    });
-    el(prefix+"Amount").value = 0;
+if(!r.success){
+msg.textContent=r.message||"पंजीयन सेव नहीं हुआ";
+msg.className="error";
+return;
+}
 
-    loadDashboard();
-    loadPublicDashboard();
+msg.textContent="पंजीयन सफल! रसीद क्रमांक: "+(r.receipt||"प्राप्त नहीं हुआ");
+msg.className="success";
 
-  }catch(err){
-    msg.textContent = "सर्वर से संपर्क नहीं हो पाया";
-    msg.className = "error";
-  }
+["Village","Name","Father","Grandfather","Mobile"].forEach(s=>{
+el(prefix+s).value="";
+});
+el(prefix+"Amount").value=0;
+
+await loadDashboard();
+loadPublicDashboard();
+
+}catch(err){
+msg.textContent="पंजीयन त्रुटि: "+errorMessage(err);
+msg.className="error";
+}finally{
+saveButton.disabled=false;
+saveButton.textContent=prefix==="g"?"वर पंजीयन सेव करें":"वधू पंजीयन सेव करें";
+}
 }
 
 async function loadGroomList(){
-  try{
-    const r = await api("listGroom");
-    if(!r.success) return;
+try{
+const r=await api("listGroom");
+if(!r.success){alert(r.message||"वर सूची उपलब्ध नहीं");return;}
 
-    el("groomTable").innerHTML = (r.data || []).map(x=>`
-      <tr>
-        <td>${dateText(x.date)}</td>
-        <td>${escapeHTML(x.receipt)}</td>
-        <td>${escapeHTML(x.village)}</td>
-        <td>${escapeHTML(x.name)}</td>
-        <td>${escapeHTML(x.father)}</td>
-        <td>${escapeHTML(x.mobile)}</td>
-        <td>${money(x.amount)}</td>
-        <td>${escapeHTML(x.operator)}</td>
-      </tr>`).join("") || '<tr><td colspan="8">कोई रिकॉर्ड नहीं मिला</td></tr>';
-
-  }catch(err){alert("वर सूची लोड नहीं हुई");}
+el("groomTable").innerHTML=(r.data||[]).map(x=>`
+<tr>
+<td>${dateText(x.date)}</td>
+<td>${escapeHTML(x.receipt)}</td>
+<td>${escapeHTML(x.village)}</td>
+<td>${escapeHTML(x.name)}</td>
+<td>${escapeHTML(x.father)}</td>
+<td>${escapeHTML(x.grandfather)}</td>
+<td>${escapeHTML(x.mobile)}</td>
+<td>${money(x.amount)}</td>
+<td>${escapeHTML(x.operator)}</td>
+</tr>`).join("")||'<tr><td colspan="9">कोई रिकॉर्ड नहीं मिला</td></tr>';
+}catch(err){alert("वर सूची त्रुटि: "+errorMessage(err));}
 }
 
 async function loadBrideList(){
-  try{
-    const r = await api("listBride");
-    if(!r.success) return;
+try{
+const r=await api("listBride");
+if(!r.success){alert(r.message||"वधू सूची उपलब्ध नहीं");return;}
 
-    el("brideTable").innerHTML = (r.data || []).map(x=>`
-      <tr>
-        <td>${dateText(x.date)}</td>
-        <td>${escapeHTML(x.receipt)}</td>
-        <td>${escapeHTML(x.village)}</td>
-        <td>${escapeHTML(x.name)}</td>
-        <td>${escapeHTML(x.father)}</td>
-        <td>${escapeHTML(x.mobile)}</td>
-        <td>${money(x.amount)}</td>
-        <td>${escapeHTML(x.operator)}</td>
-      </tr>`).join("") || '<tr><td colspan="8">कोई रिकॉर्ड नहीं मिला</td></tr>';
-
-  }catch(err){alert("वधू सूची लोड नहीं हुई");}
+el("brideTable").innerHTML=(r.data||[]).map(x=>`
+<tr>
+<td>${dateText(x.date)}</td>
+<td>${escapeHTML(x.receipt)}</td>
+<td>${escapeHTML(x.village)}</td>
+<td>${escapeHTML(x.name)}</td>
+<td>${escapeHTML(x.father)}</td>
+<td>${escapeHTML(x.grandfather)}</td>
+<td>${escapeHTML(x.mobile)}</td>
+<td>${money(x.amount)}</td>
+<td>${escapeHTML(x.operator)}</td>
+</tr>`).join("")||'<tr><td colspan="9">कोई रिकॉर्ड नहीं मिला</td></tr>';
+}catch(err){alert("वधू सूची त्रुटि: "+errorMessage(err));}
 }
 
 async function saveDonation(){
-  const data = {
-    village:el("dVillage").value.trim(),
-    name:el("dName").value.trim(),
-    father:el("dFather").value.trim(),
-    type:el("dType").value,
-    amount:el("dAmount").value
-  };
+const data={
+village:el("dVillage").value.trim(),
+name:el("dName").value.trim(),
+father:el("dFather").value.trim(),
+type:el("dType").value,
+amount:el("dAmount").value
+};
+const msg=el("dMessage");
 
-  const msg = el("dMessage");
+if(!data.amount||Number(data.amount)<=0){
+msg.textContent="दान राशि सही भरें";
+msg.className="error";
+return;
+}
 
-  if(!data.amount || Number(data.amount)<=0){
-    msg.textContent = "दान राशि सही भरें";
-    msg.className = "error";
-    return;
-  }
-
-  try{
-    const r = await api("saveDon",{data});
-
-    msg.textContent = r.success
-      ? "दान सेव हुआ। रसीद: " + r.receipt
-      : r.message;
-
-    msg.className = r.success ? "success" : "error";
-
-    if(r.success){
-      ["dVillage","dName","dFather","dAmount"].forEach(id=>el(id).value="");
-      loadDashboard();
-    }
-  }catch(err){
-    msg.textContent = "दान सेव नहीं हुआ";
-    msg.className = "error";
-  }
+try{
+const r=await api("saveDon",{data});
+msg.textContent=r.success?"दान सेव हुआ। रसीद: "+r.receipt:(r.message||"दान सेव नहीं हुआ");
+msg.className=r.success?"success":"error";
+if(r.success){
+["dVillage","dName","dFather","dAmount"].forEach(id=>el(id).value="");
+await loadDashboard();
+}
+}catch(err){
+msg.textContent="दान त्रुटि: "+errorMessage(err);
+msg.className="error";
+}
 }
 
 async function saveExpense(){
-  const data = {
-    item:el("eItem").value.trim(),
-    description:el("eDescription").value.trim(),
-    paidBy:el("ePaidBy").value.trim(),
-    amount:el("eAmount").value
-  };
+const data={
+item:el("eItem").value.trim(),
+description:el("eDescription").value.trim(),
+paidBy:el("ePaidBy").value.trim(),
+amount:el("eAmount").value
+};
+const msg=el("eMessage");
 
-  const msg = el("eMessage");
+if(!data.item||!data.amount||Number(data.amount)<=0){
+msg.textContent="खर्च का नाम और सही राशि भरें";
+msg.className="error";
+return;
+}
 
-  if(!data.item || !data.amount || Number(data.amount)<=0){
-    msg.textContent = "खर्च का नाम और सही राशि भरें";
-    msg.className = "error";
-    return;
-  }
-
-  try{
-    const r = await api("saveExp",{data});
-
-    msg.textContent = r.success
-      ? "खर्च सेव हुआ। रसीद: " + r.receipt
-      : r.message;
-
-    msg.className = r.success ? "success" : "error";
-
-    if(r.success){
-      ["eItem","eDescription","ePaidBy","eAmount"].forEach(id=>el(id).value="");
-      loadDashboard();
-    }
-  }catch(err){
-    msg.textContent = "खर्च सेव नहीं हुआ";
-    msg.className = "error";
-  }
+try{
+const r=await api("saveExp",{data});
+msg.textContent=r.success?"खर्च सेव हुआ। रसीद: "+r.receipt:(r.message||"खर्च सेव नहीं हुआ");
+msg.className=r.success?"success":"error";
+if(r.success){
+["eItem","eDescription","ePaidBy","eAmount"].forEach(id=>el(id).value="");
+await loadDashboard();
+}
+}catch(err){
+msg.textContent="खर्च त्रुटि: "+errorMessage(err);
+msg.className="error";
+}
 }
 
 async function loadDonationList(){
-  try{
-    const r = await api("listDon");
-    if(!r.success) return;
-
-    el("donationTable").innerHTML = (r.data || []).map(x=>`
-      <tr>
-        <td>${dateText(x.date)}</td>
-        <td>${escapeHTML(x.receipt)}</td>
-        <td>${escapeHTML(x.village)}</td>
-        <td>${escapeHTML(x.name)}</td>
-        <td>${escapeHTML(x.type)}</td>
-        <td>${money(x.amount)}</td>
-        <td>${escapeHTML(x.operator)}</td>
-      </tr>`).join("") || '<tr><td colspan="7">कोई रिकॉर्ड नहीं</td></tr>';
-
-  }catch(err){alert("दान सूची लोड नहीं हुई");}
+try{
+const r=await api("listDon");
+if(!r.success){alert(r.message||"दान सूची उपलब्ध नहीं");return;}
+el("donationTable").innerHTML=(r.data||[]).map(x=>`
+<tr>
+<td>${dateText(x.date)}</td>
+<td>${escapeHTML(x.receipt)}</td>
+<td>${escapeHTML(x.village)}</td>
+<td>${escapeHTML(x.name)}</td>
+<td>${escapeHTML(x.type)}</td>
+<td>${money(x.amount)}</td>
+<td>${escapeHTML(x.operator)}</td>
+</tr>`).join("")||'<tr><td colspan="7">कोई रिकॉर्ड नहीं</td></tr>';
+}catch(err){alert("दान सूची त्रुटि: "+errorMessage(err));}
 }
 
 async function loadExpenseList(){
-  try{
-    const r = await api("listExp");
-    if(!r.success) return;
-
-    el("expenseTable").innerHTML = (r.data || []).map(x=>`
-      <tr>
-        <td>${dateText(x.date)}</td>
-        <td>${escapeHTML(x.receipt)}</td>
-        <td>${escapeHTML(x.item)}</td>
-        <td>${escapeHTML(x.description)}</td>
-        <td>${escapeHTML(x.paidBy)}</td>
-        <td>${money(x.amount)}</td>
-        <td>${escapeHTML(x.operator)}</td>
-      </tr>`).join("") || '<tr><td colspan="7">कोई रिकॉर्ड नहीं</td></tr>';
-
-  }catch(err){alert("खर्च सूची लोड नहीं हुई");}
+try{
+const r=await api("listExp");
+if(!r.success){alert(r.message||"खर्च सूची उपलब्ध नहीं");return;}
+el("expenseTable").innerHTML=(r.data||[]).map(x=>`
+<tr>
+<td>${dateText(x.date)}</td>
+<td>${escapeHTML(x.receipt)}</td>
+<td>${escapeHTML(x.item)}</td>
+<td>${escapeHTML(x.description)}</td>
+<td>${escapeHTML(x.paidBy)}</td>
+<td>${money(x.amount)}</td>
+<td>${escapeHTML(x.operator)}</td>
+</tr>`).join("")||'<tr><td colspan="7">कोई रिकॉर्ड नहीं</td></tr>';
+}catch(err){alert("खर्च सूची त्रुटि: "+errorMessage(err));}
 }
 
 async function loadOperatorReport(){
-  if(currentRole !== "admin") return;
+if(currentRole!=="admin")return;
+try{
+const r=await api("operatorReport");
+if(!r.success){alert(r.message||"रिपोर्ट उपलब्ध नहीं");return;}
 
-  try{
-    const r = await api("operatorReport");
-    if(!r.success){
-      alert(r.message || "रिपोर्ट उपलब्ध नहीं");
-      return;
-    }
+el("operatorReportTable").innerHTML=(r.data||[]).map(x=>`
+<tr>
+<td>${escapeHTML(x.name)}</td>
+<td>${escapeHTML(x.username)}</td>
+<td>${Number(x.groomCount)||0}</td>
+<td>${Number(x.brideCount)||0}</td>
+<td><b>${Number(x.total)||0}</b></td>
+</tr>`).join("")||'<tr><td colspan="5">कोई ऑपरेटर नहीं</td></tr>';
 
-    el("operatorReportTable").innerHTML = (r.data || []).map(x=>`
-      <tr>
-        <td>${escapeHTML(x.name)}</td>
-        <td>${escapeHTML(x.username)}</td>
-        <td>${x.groomCount}</td>
-        <td>${x.brideCount}</td>
-        <td><b>${x.total}</b></td>
-      </tr>`).join("") || '<tr><td colspan="5">कोई ऑपरेटर नहीं</td></tr>';
-
-    el("reportGrandTotal").textContent =
-      "कुल वर: " + r.totalGroom +
-      " | कुल वधू: " + r.totalBride +
-      " | कुल पंजीयन: " + r.grandTotal;
-
-  }catch(err){alert("ऑपरेटर रिपोर्ट लोड नहीं हुई");}
+el("reportGrandTotal").textContent=
+"कुल वर: "+(r.totalGroom||0)+
+" | कुल वधू: "+(r.totalBride||0)+
+" | कुल पंजीयन: "+(r.grandTotal||0);
+}catch(err){alert("ऑपरेटर रिपोर्ट त्रुटि: "+errorMessage(err));}
 }
 
 async function addOperator(){
-  if(currentRole !== "admin") return;
+if(currentRole!=="admin")return;
+const data={
+name:el("opName").value.trim(),
+username:el("opUsername").value.trim(),
+password:el("opPassword").value
+};
+const msg=el("opMessage");
 
-  const data = {
-    name:el("opName").value.trim(),
-    username:el("opUsername").value.trim(),
-    password:el("opPassword").value
-  };
+if(!data.name||!data.username||!data.password){
+msg.textContent="सभी जानकारी भरें";
+msg.className="error";
+return;
+}
+if(data.password.length<6){
+msg.textContent="पासवर्ड कम से कम 6 अक्षर का होना चाहिए";
+msg.className="error";
+return;
+}
 
-  const msg = el("opMessage");
-
-  if(!data.name || !data.username || !data.password){
-    msg.textContent = "सभी जानकारी भरें";
-    msg.className = "error";
-    return;
-  }
-
-  try{
-    const r = await api("addOp",{data});
-
-    msg.textContent = r.message || "";
-    msg.className = r.success ? "success" : "error";
-
-    if(r.success){
-      el("opName").value="";
-      el("opUsername").value="";
-      el("opPassword").value="";
-    }
-  }catch(err){
-    msg.textContent = "ऑपरेटर नहीं बन पाया";
-    msg.className = "error";
-  }
+try{
+const r=await api("addOp",{data});
+msg.textContent=r.message||(r.success?"ऑपरेटर बन गया":"ऑपरेटर नहीं बन पाया");
+msg.className=r.success?"success":"error";
+if(r.success){
+el("opName").value="";
+el("opUsername").value="";
+el("opPassword").value="";
+}
+}catch(err){
+msg.textContent="ऑपरेटर त्रुटि: "+errorMessage(err);
+msg.className="error";
+}
 }
 
 function filterTable(tableId,searchId){
-  const query = el(searchId).value.toLowerCase();
-  const rows = el(tableId).querySelectorAll("tr");
-
-  rows.forEach(row=>{
-    row.style.display =
-      row.textContent.toLowerCase().includes(query) ? "" : "none";
-  });
+const query=el(searchId).value.toLowerCase();
+el(tableId).querySelectorAll("tr").forEach(row=>{
+row.style.display=row.textContent.toLowerCase().includes(query)?"":"none";
+});
 }
 
-// पेज खुलते ही सार्वजनिक डैशबोर्ड
 showPublicHome();
 
-// पहले से लॉगिन सत्र उपलब्ध हो तो ऐप खोलें
-if(token && currentRole && currentName){
-  openApp();
+if(token&&currentRole&&currentName){
+openApp();
 }
 </script>
 </body>
