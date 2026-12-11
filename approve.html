@@ -4,25 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Panchayat Suchi Dashboard</title>
 
 <style>
 *{box-sizing:border-box}
 
 body{
- margin:0;
- padding:14px;
+ margin:0;padding:14px;
  font-family:system-ui,"Noto Sans Devanagari",sans-serif;
- background:#f1f5f9;
- color:#1e293b
+ background:#f1f5f9;color:#1e293b
 }
 
 header{
  background:linear-gradient(135deg,#123c75,#2479d5);
- color:white;
- padding:24px 15px;
- border-radius:16px;
- text-align:center;
+ color:white;padding:23px 15px;
+ border-radius:16px;text-align:center;
  margin-bottom:16px;
  box-shadow:0 4px 12px #0002
 }
@@ -31,88 +28,68 @@ header h2{margin:0 0 7px}
 header p{margin:0;font-size:13px}
 
 .panel{
- background:white;
- padding:16px;
- border-radius:13px;
- margin-bottom:14px;
+ background:white;padding:16px;
+ border-radius:13px;margin-bottom:14px;
  box-shadow:0 2px 9px #0001
 }
 
-label{
- display:block;
- font-weight:650;
- margin:10px 0 5px
-}
+label{display:block;font-weight:650;margin:10px 0 5px}
 
 select,input,button{
- width:100%;
- padding:12px;
- border:1px solid #cbd5e1;
- border-radius:9px;
- font-size:15px;
- margin:5px 0;
- font-family:inherit
+ width:100%;padding:12px;
+ border:1px solid #cbd5e1;border-radius:9px;
+ font-size:15px;margin:5px 0;font-family:inherit
 }
 
 button{
- background:#1769c2;
- color:white;
- border:0;
- font-weight:bold;
- cursor:pointer
+ background:#1769c2;color:white;
+ border:0;font-weight:bold;cursor:pointer
 }
 
-button:disabled{opacity:.6}
+button:disabled{opacity:.6;cursor:not-allowed}
 
 .stats{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin-bottom:14px
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin-bottom:14px
 }
 
 .stat{
- background:white;
- padding:15px;
- border-radius:12px;
- text-align:center;
+ background:white;padding:15px;
+ border-radius:12px;text-align:center;
  box-shadow:0 2px 8px #0001
 }
 
 .stat strong{
- display:block;
- font-size:25px;
- color:#1769c2
+ display:block;font-size:25px;color:#1769c2
 }
 
 .card{
- background:white;
- border-radius:13px;
- padding:15px;
- margin:12px 0;
+ background:white;border-radius:13px;
+ padding:15px;margin:12px 0;
  box-shadow:0 2px 8px #0001;
  border-left:4px solid #1769c2
 }
 
 .name{font-size:17px;font-weight:bold}
-.info{font-size:13px;color:#64748b;margin-top:5px}
+.info{font-size:13px;color:#64748b;margin-top:6px}
+.info b{color:#334155}
+
+.tag{
+ display:inline-block;background:#e0edff;
+ color:#1754a0;padding:4px 8px;
+ border-radius:6px;font-size:12px;margin-top:8px
+}
 
 .hidden{display:none!important}
 .msg{color:#c2410c;font-weight:bold;font-size:13px}
 .success{color:#15803d;font-weight:bold}
 .error{color:#dc2626;font-weight:bold}
 
-.status{
- text-align:center;
- padding:12px;
- font-size:14px
-}
+.status{text-align:center;padding:12px;font-size:14px}
 
 footer{
- text-align:center;
- color:#64748b;
- font-size:12px;
- padding:18px
+ text-align:center;color:#64748b;
+ font-size:12px;padding:18px
 }
 </style>
 </head>
@@ -144,14 +121,11 @@ footer{
 
  <div class="stat">
   <strong id="shown">0</strong>
-  <small>चुनी पंचायत के रिकॉर्ड</small>
+  <small>पंचायत के रिकॉर्ड</small>
  </div>
 </div>
 
-<div id="status" class="status">
- डेटा लोड हो रहा है...
-</div>
-
+<div id="status" class="status">डेटा लोड हो रहा है...</div>
 <div id="list"></div>
 
 <footer>
@@ -160,7 +134,7 @@ footer{
 
 <script>
 
-// अपना Web App URL
+// आपका नया Web App URL
 const SHEET_URL =
 "https://script.google.com/macros/s/AKfycbyX-bD_FisdmiuQ0nU2Qy57OoA-ikzkuApjpUBZ1h27lPtTa1vV9IVxiu9hsBam1RwCyQ/exec";
 
@@ -171,18 +145,13 @@ function $(id){
  return document.getElementById(id);
 }
 
-// HTML security
 function escapeHTML(value){
  return String(value ?? "").replace(/[&<>"']/g,ch=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
  })[ch]);
 }
 
-// Multiple header names support
 function getValue(obj,keys){
  for(const key of keys){
   if(obj[key]!==undefined &&
@@ -194,17 +163,14 @@ function getValue(obj,keys){
  return "";
 }
 
-// JSONP connection
+// JSONP CONNECTION
 function jsonp(params){
-
  return new Promise((resolve,reject)=>{
 
-  const callback =
-   "panchayatCB_"+Date.now()+"_"+
-   Math.floor(Math.random()*100000);
+  const callback="panchayatCB_"+Date.now()+"_"+
+    Math.floor(Math.random()*100000);
 
   const script=document.createElement("script");
-
   let completed=false;
 
   const timer=setTimeout(()=>{
@@ -238,7 +204,6 @@ function jsonp(params){
   };
 
   document.body.appendChild(script);
-
  });
 }
 
@@ -253,16 +218,17 @@ async function loadData(){
   const data=await jsonp({});
 
   if(!Array.isArray(data)){
-   throw new Error(data.message||"Invalid data");
+   throw new Error(data.message||"गलत डेटा");
   }
 
   allData=data;
 
+  // ACTUAL SHEET COLUMN: GRAM PANCHAYAT
   const panchayats=[...new Set(
    allData.map(r=>
-    getValue(r,["Panchayat","panchayat"])
+    getValue(r,["GRAM PANCHAYAT"])
    ).filter(Boolean)
-  )].sort();
+  )].sort((a,b)=>a.localeCompare(b));
 
   $("panchayat").innerHTML=
    '<option value="">-- पंचायत चुनें --</option>'+
@@ -275,7 +241,8 @@ async function loadData(){
   $("list").innerHTML="";
 
   $("status").innerText=
-   "✅ डेटा सफलतापूर्वक लोड हुआ। पंचायत चुनें।";
+   "✅ "+panchayats.length+" पंचायत और "+
+   allData.length+" रिकॉर्ड लोड हुए।";
 
  }catch(error){
 
@@ -284,13 +251,11 @@ async function loadData(){
    escapeHTML(error.message)+'</span>';
 
  }finally{
-
   $("reload").disabled=false;
-
  }
 }
 
-// SHOW PANCHAYAT DATA
+// SHOW LIST
 function showList(){
 
  const selected=$("panchayat").value;
@@ -302,7 +267,7 @@ function showList(){
  }
 
  const rows=allData.filter(r=>
-  getValue(r,["Panchayat","panchayat"])===selected
+  getValue(r,["GRAM PANCHAYAT"])===selected
  );
 
  $("shown").innerText=rows.length;
@@ -315,32 +280,53 @@ function showList(){
 
  $("list").innerHTML=rows.map(r=>{
 
-  const name=getValue(r,["Name","NAME"]);
-  const village=getValue(r,["Village","VILLAGE"]);
-  const reg=getValue(r,[
-   "Registration No.",
-   "Registration No",
-   "Reg No"
-  ]);
-
   const row=Number(r.row);
-
   if(!Number.isInteger(row)||row<2)return "";
+
+  const sno=getValue(r,["S.No."]);
+  const year=getValue(r,["Year"]);
+  const reg=getValue(r,["Registration No."]);
+  const name=getValue(r,["Name"]);
+  const father=getValue(r,["Father's Name"]);
+  const jobcard=getValue(r,["Job Card No."]);
+  const workcode=getValue(r,["Work Code No."]);
+  const days=getValue(r,["No of Days"]);
+  const wage=getValue(r,["Wage Paid"]);
+  const oldReason=getValue(r,["Reason"]);
+  const workStatus=getValue(r,["work status"]);
 
   return `
   <div class="card" data-row="${row}">
 
-   <div class="name">
-    ${escapeHTML(name||"नाम उपलब्ध नहीं")}
+   <div class="name">${escapeHTML(name)}</div>
+
+   <div class="info">
+    <b>क्रमांक:</b> ${escapeHTML(sno)}
+    &nbsp; | &nbsp; <b>Year:</b> ${escapeHTML(year)}
    </div>
 
    <div class="info">
-    ग्राम: ${escapeHTML(village)}
+    <b>पिता का नाम:</b> ${escapeHTML(father)}
    </div>
 
    <div class="info">
-    Registration No: ${escapeHTML(reg)}
+    <b>Registration No.:</b> ${escapeHTML(reg)}
    </div>
+
+   <div class="info">
+    <b>Job Card No.:</b> ${escapeHTML(jobcard)}
+   </div>
+
+   <div class="info">
+    <b>Work Code No.:</b> ${escapeHTML(workcode)}
+   </div>
+
+   <div class="info">
+    <b>No. of Days:</b> ${escapeHTML(days)}
+    &nbsp; | &nbsp; <b>Wage Paid:</b> ${escapeHTML(wage)}
+   </div>
+
+   <div class="tag">Work Status: ${escapeHTML(workStatus)}</div>
 
    <label>Reason (K) चुनें</label>
 
@@ -351,6 +337,8 @@ function showList(){
     <option>3. Anya Madhyam se Bhugtan kiya ja chuka hai</option>
     <option>4. Demand daal di gayi hai</option>
    </select>
+
+   ${oldReason ? `<div class="info">पुराना Reason: ${escapeHTML(oldReason)}</div>` : ""}
 
    <div class="jobcard-box hidden">
     <p class="msg">👉 अब सही Job Card Number डालें</p>
@@ -364,11 +352,9 @@ function showList(){
 
    <div class="result"></div>
 
-  </div>
-  `;
+  </div>`;
 
  }).join("");
-
 }
 
 // REASON CHANGE
@@ -387,14 +373,12 @@ function checkReason(sel){
  if(!needsJobcard)input.value="";
 
  card.querySelector(".result").innerHTML="";
-
 }
 
-// SAVE DATA
+// SAVE
 async function saveData(btn){
 
  const card=btn.closest(".card");
-
  const row=Number(card.dataset.row);
  const reason=card.querySelector(".reason").value;
  const jobcard=card.querySelector(".jobcard").value.trim();
@@ -417,7 +401,6 @@ async function saveData(btn){
  }
 
  savingRows.add(row);
-
  btn.disabled=true;
  btn.innerText="Saving...";
 
@@ -441,7 +424,7 @@ async function saveData(btn){
   card.querySelector(".jobcard").disabled=true;
 
   result.innerHTML=
-   '<p class="success">डेटा Google Sheet में Save हो गया।</p>';
+   '<p class="success">Google Sheet में डेटा Save हो गया।</p>';
 
  }catch(error){
 
@@ -453,11 +436,8 @@ async function saveData(btn){
    escapeHTML(error.message)+'</p>';
 
  }finally{
-
   savingRows.delete(row);
-
  }
-
 }
 
 // EVENT
