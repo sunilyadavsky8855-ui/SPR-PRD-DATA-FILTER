@@ -1,85 +1,313 @@
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panchayat Suchi</title>
-<style>
-body{font-family:system-ui;padding:12px;background:#f6f6f6}
-select,input,button{padding:12px;width:100%;margin:6px 0;font-size:16px;border-radius:8px;border:1px solid #ccc}
-.card{background:#fff;padding:14px;margin:10px 0;border-radius:12px;box-shadow:0 1px 5px #0002}
-.hidden{display:none}
-.msg{color:#d00;font-weight:bold}
-button{background:#1a73e8;color:#fff;border:0}
-small{color:#555}
-</style></head><body>
 
-<h2>Panchayat Suchi</h2>
-<label>Panchayat Chuno</label>
-<select id="panchayat" onchange="showList()"><option value="">-- Loading... --</option></select>
-<div id="list"><p>Sheet se Data aa raha hai...</p></div>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panchayat Suchi Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:15px;
+  font-family:system-ui,"Noto Sans Devanagari",sans-serif;
+  background:#f1f5f9;color:#1e293b
+}
+header{
+  background:linear-gradient(135deg,#123c75,#1d75d2);
+  color:white;padding:22px;border-radius:16px;
+  text-align:center;margin-bottom:18px
+}
+header h2{margin:0 0 6px}
+header p{margin:0;font-size:13px}
+.panel{
+  background:white;padding:16px;border-radius:14px;
+  box-shadow:0 2px 10px #00000010;margin-bottom:15px
+}
+label{font-weight:650;display:block;margin:10px 0 5px}
+select,input,button{
+  width:100%;padding:12px;border:1px solid #cbd5e1;
+  border-radius:9px;font-size:15px;margin:5px 0;
+  font-family:inherit
+}
+button{
+  background:#1769c2;color:white;border:0;
+  font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.6;cursor:not-allowed}
+.stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-bottom:15px
+}
+.stat{
+  background:white;padding:14px;border-radius:12px;
+  text-align:center;box-shadow:0 2px 8px #0001
+}
+.stat strong{display:block;font-size:24px;color:#1769c2}
+.card{
+  background:white;border-radius:13px;padding:15px;
+  margin:12px 0;box-shadow:0 2px 8px #0001;
+  border-left:4px solid #1769c2
+}
+.name{font-size:17px;font-weight:bold}
+.info{font-size:13px;color:#64748b;margin-top:5px}
+.reason-box,.jobcard-box{margin-top:12px}
+.hidden{display:none!important}
+.msg{color:#c2410c;font-weight:bold;font-size:13px}
+.success{color:#15803d;font-weight:bold}
+.error{color:#dc2626;font-weight:bold}
+.status{text-align:center;padding:12px;font-size:14px}
+footer{text-align:center;color:#64748b;font-size:12px;padding:15px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🏛️ Panchayat Suchi</h2>
+  <p>Job Card Verification & Reason Update System</p>
+</header>
+
+<div class="panel">
+  <label>ग्राम पंचायत चुनें</label>
+  <select id="panchayat">
+    <option value="">डेटा लोड हो रहा है...</option>
+  </select>
+  <button id="reload" onclick="loadData()">🔄 Refresh Data</button>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong id="total">0</strong>
+    <small>कुल रिकॉर्ड</small>
+  </div>
+  <div class="stat">
+    <strong id="shown">0</strong>
+    <small>चुनी पंचायत के रिकॉर्ड</small>
+  </div>
+</div>
+
+<div id="status" class="status">Sheet से डेटा प्राप्त हो रहा है...</div>
+<div id="list"></div>
+
+<footer>
+  Panchayat Suchi | Data Management System
+</footer>
 
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbw_ioikQOjv6GdDpQ9trD1XkXEKG5S5fePuCrd1vKoJJsEgtdmhaUkeamsYPASZc3AZhg/exec";
-let allData = [];
+const SHEET_URL =
+"https://script.google.com/macros/s/AKfycbw_ioikQOjv6GdDpQ9trD1XkXEKG5S5fePuCrd1vKoJJsEgtdmhaUkeamsYPASZc3AZhg/exec";
 
-async function loadData(){
-  try{
-    let res = await fetch(SHEET_URL);
-    allData = await res.json();
-    // Panchayat ki list banao - C ya D koi bhi ho, naam se dhoondhega
-    let pans = [...new Set(allData.map(r => r["Panchayat"] || r["panchayat"] || "").filter(Boolean))];
-    let sel = document.getElementById("panchayat");
-    sel.innerHTML = '<option value="">-- Panchayat Chuno --</option>' + pans.map(p=>`<option>${p}</option>`).join("");
-    document.getElementById("list").innerHTML = "<p>Panchayat chuno, uski Suchi khul jayegi.</p>";
-  }catch(e){ document.getElementById("list").innerHTML = "Sheet se Data nahi aaya. Apps Script me Deploy > New version kiya ya nahi, check karo."; }
+let allData = [];
+let savingRows = new Set();
+
+const $ = id => document.getElementById(id);
+
+function getValue(obj, keys) {
+  for (const key of keys) {
+    if (obj[key] !== undefined && obj[key] !== null &&
+        String(obj[key]).trim() !== "") return String(obj[key]);
+  }
+  return "";
 }
 
-function showList(){
-  let p = document.getElementById("panchayat").value;
-  if(!p) return;
-  let rows = allData.filter(r => (r["Panchayat"]||"") == p);
-  if(rows.length==0){ document.getElementById("list").innerHTML="Is Panchayat me koi Data nahi hai."; return; }
-  document.getElementById("list").innerHTML = rows.map(r=>{
-    let name = r["Name"] || r["NAME"] || "";
-    let reg = r["Registration No."] || r["Registration No"] || r["Reg No"] || "";
-    let village = r["Village"] || "";
-    return `<div class="card">
-      <b>${name}</b> <small>(${village})</small><br><small>Reg: ${reg}</small><br><br>
-      <label>Reason (K) Chuno</label>
-      <select onchange="checkReason(this)">
-        <option value="">-- Chuno --</option>
-        <option>1. Galat Jobcard se Workcode khul gaya hai</option>
-        <option>2. EKYC na hone ke karan</option>
-        <option>3. Anya Madhyam se Bhugtan kiya ja chuka hai</option>
-        <option>4. Demand daal di gayi hai</option>
-      </select>
-      <div class="hidden jobcard-box">
-        <p class="msg">👉 Ab Sahi job card number dalo</p>
-        <input placeholder="MP-26-004-001-001/449-A">
-        <button onclick="saveData(this, ${r.row})">SAVE - Sheet me bhejo</button>
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+
+async function loadData() {
+  $("status").innerText = "डेटा लोड हो रहा है...";
+  $("reload").disabled = true;
+
+  try {
+    const response = await fetch(SHEET_URL + "?t=" + Date.now());
+    if (!response.ok) throw new Error("Server Error");
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error(data.message || "गलत डेटा प्राप्त हुआ");
+    }
+
+    allData = data;
+
+    const panchayats = [...new Set(
+      allData.map(r => getValue(r, ["Panchayat","panchayat"]))
+        .filter(Boolean)
+    )].sort();
+
+    $("panchayat").innerHTML =
+      '<option value="">-- पंचायत चुनें --</option>' +
+      panchayats.map(p =>
+        `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`
+      ).join("");
+
+    $("total").innerText = allData.length;
+    $("shown").innerText = 0;
+    $("list").innerHTML = "";
+    $("status").innerText =
+      "✅ डेटा सफलतापूर्वक लोड हुआ। पंचायत चुनें।";
+
+  } catch(error) {
+    $("status").innerHTML =
+      '<span class="error">डेटा लोड नहीं हुआ: ' +
+      escapeHTML(error.message) +
+      '</span>';
+  } finally {
+    $("reload").disabled = false;
+  }
+}
+
+$("panchayat").addEventListener("change", showList);
+
+function showList() {
+  const selected = $("panchayat").value;
+
+  if (!selected) {
+    $("list").innerHTML = "";
+    $("shown").innerText = 0;
+    return;
+  }
+
+  const rows = allData.filter(r =>
+    getValue(r, ["Panchayat","panchayat"]) === selected
+  );
+
+  $("shown").innerText = rows.length;
+
+  if (!rows.length) {
+    $("list").innerHTML =
+      '<div class="panel">इस पंचायत में कोई रिकॉर्ड नहीं है।</div>';
+    return;
+  }
+
+  $("list").innerHTML = rows.map(r => {
+    const name = getValue(r, ["Name","NAME"]);
+    const village = getValue(r, ["Village","VILLAGE"]);
+    const reg = getValue(r, [
+      "Registration No.","Registration No","Reg No"
+    ]);
+    const row = Number(r.row);
+
+    if (!Number.isInteger(row) || row < 2) return "";
+
+    return `
+    <div class="card" data-row="${row}">
+      <div class="name">${escapeHTML(name || "नाम उपलब्ध नहीं")}</div>
+      <div class="info">ग्राम: ${escapeHTML(village)}</div>
+      <div class="info">Registration No: ${escapeHTML(reg)}</div>
+
+      <div class="reason-box">
+        <label>Reason (K) चुनें</label>
+        <select class="reason" onchange="checkReason(this)">
+          <option value="">-- Reason चुनें --</option>
+          <option>1. Galat Jobcard se Workcode khul gaya hai</option>
+          <option>2. EKYC na hone ke karan</option>
+          <option>3. Anya Madhyam se Bhugtan kiya ja chuka hai</option>
+          <option>4. Demand daal di gayi hai</option>
+        </select>
       </div>
-      <div class="hidden save-only"><button onclick="saveData(this, ${r.row})">SAVE - Sheet me bhejo</button></div>
+
+      <div class="jobcard-box hidden">
+        <p class="msg">👉 अब सही Job Card Number डालें</p>
+        <input class="jobcard" placeholder="MP-26-004-001-001/449-A">
+      </div>
+
+      <button class="save-btn hidden" onclick="saveData(this)">
+        💾 SAVE - Sheet में भेजें
+      </button>
+
+      <div class="result"></div>
     </div>`;
   }).join("");
 }
 
-function checkReason(sel){
-  let card = sel.closest(".card");
-  let box = card.querySelector(".jobcard-box");
-  let saveOnly = card.querySelector(".save-only");
-  if(sel.value.startsWith("1.")){ box.classList.remove("hidden"); saveOnly.classList.add("hidden"); }
-  else if(sel.value){ box.classList.add("hidden"); saveOnly.classList.remove("hidden"); }
-  else { box.classList.add("hidden"); saveOnly.classList.add("hidden"); }
+function checkReason(sel) {
+  const card = sel.closest(".card");
+  const box = card.querySelector(".jobcard-box");
+  const input = card.querySelector(".jobcard");
+  const btn = card.querySelector(".save-btn");
+
+  const selected = sel.value;
+  const needsJobcard = selected.startsWith("1.");
+
+  box.classList.toggle("hidden", !needsJobcard);
+  btn.classList.toggle("hidden", !selected);
+
+  if (!needsJobcard) input.value = "";
+  card.querySelector(".result").innerHTML = "";
 }
 
-async function saveData(btn, row){
-  let card = btn.closest(".card");
-  let reason = card.querySelector("select").value;
-  let jobcard = card.querySelector(".jobcard-box input") ? card.querySelector(".jobcard-box input").value : "";
-  if(!reason){ alert("Pehle Reason chuno"); return; }
-  if(reason.startsWith("1.") && !jobcard){ alert("Sahi Job Card dalo"); return; }
+async function saveData(btn) {
+  const card = btn.closest(".card");
+  const row = Number(card.dataset.row);
+  const reason = card.querySelector(".reason").value;
+  const jobcard = card.querySelector(".jobcard").value.trim();
+  const result = card.querySelector(".result");
+
+  if (!reason) {
+    alert("पहले Reason चुनें");
+    return;
+  }
+
+  if (reason.startsWith("1.") && !jobcard) {
+    alert("सही Job Card Number डालें");
+    return;
+  }
+
+  if (savingRows.has(row)) return;
+
+  if (!confirm("क्या आप इस रिकॉर्ड को Google Sheet में Save करना चाहते हैं?")) {
+    return;
+  }
+
+  savingRows.add(row);
+  btn.disabled = true;
   btn.innerText = "Saving...";
-  await fetch(SHEET_URL, {method:"POST", body: JSON.stringify({row: row, reason: reason, jobcard: jobcard})});
-  btn.innerText = "✅ Sheet me Save ho gaya!";
-  btn.style.background = "green";
+  result.innerHTML = "";
+
+  try {
+    const response = await fetch(SHEET_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        row: row,
+        reason: reason,
+        jobcard: jobcard
+      })
+    });
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error(data.message || "Save नहीं हुआ");
+    }
+
+    btn.innerText = "✅ Saved Successfully";
+    btn.style.background = "#15803d";
+    result.innerHTML =
+      '<p class="success">डेटा Google Sheet में Save हो गया।</p>';
+
+    card.querySelector(".reason").disabled = true;
+    card.querySelector(".jobcard").disabled = true;
+
+  } catch(error) {
+    btn.disabled = false;
+    btn.innerText = "🔄 फिर से Save करें";
+    result.innerHTML =
+      '<p class="error">Save Error: ' +
+      escapeHTML(error.message) + '</p>';
+  } finally {
+    savingRows.delete(row);
+  }
 }
+
 loadData();
-</script></body></html>
+</script>
+</body>
+</html>
