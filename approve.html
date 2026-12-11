@@ -8,42 +8,78 @@ select,input,button{padding:12px;width:100%;margin:6px 0;font-size:16px;border-r
 .hidden{display:none}
 .msg{color:#d00;font-weight:bold}
 button{background:#1a73e8;color:#fff;border:0}
+small{color:#555}
 </style></head><body>
 
 <h2>Panchayat Suchi</h2>
 <label>Panchayat Chuno</label>
-<select id="panchayat" onchange="loadList()">
-<option>Thikri</option><option>Balkhad</option><option>Anjad</option>
-</select>
-<div id="list"></div>
+<select id="panchayat" onchange="showList()"><option value="">-- Loading... --</option></select>
+<div id="list"><p>Sheet se Data aa raha hai...</p></div>
 
 <script>
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbw_ioikQOjv6GdDpQ9trD1XkXEKG5S5fePuCrd1vKoJJsEgtdmhaUkeamsYPASZc3AZhg/exec";
+let allData = [];
 
-function loadList(){
-  document.getElementById("list").innerHTML = `
-  <div class="card">
-    <b>Ramesh - MP149076307</b><br><br>
-    <label>Reason (K) Chuno</label>
-    <select onchange="checkReason(this)">
-      <option value="">-- Chuno --</option>
-      <option>1. Galat Jobcard se Workcode khul gaya hai</option>
-      <option>2. EKYC na hone ke karan</option>
-      <option>3. Anya Madhyam se Bhugtan kiya ja chuka hai</option>
-      <option>4. Demand daal di gayi hai</option>
-    </select>
-    <div class="hidden jobcard-box">
-      <p class="msg">👉 Ab Sahi job card number dalo</p>
-      <input placeholder="MP-26-004-001-001/449-A">
-      <button onclick="saveData(this)">SAVE - Sheet me bhejo</button>
-    </div>
-  </div>`;
+async function loadData(){
+  try{
+    let res = await fetch(SHEET_URL);
+    allData = await res.json();
+    // Panchayat ki list banao - C ya D koi bhi ho, naam se dhoondhega
+    let pans = [...new Set(allData.map(r => r["Panchayat"] || r["panchayat"] || "").filter(Boolean))];
+    let sel = document.getElementById("panchayat");
+    sel.innerHTML = '<option value="">-- Panchayat Chuno --</option>' + pans.map(p=>`<option>${p}</option>`).join("");
+    document.getElementById("list").innerHTML = "<p>Panchayat chuno, uski Suchi khul jayegi.</p>";
+  }catch(e){ document.getElementById("list").innerHTML = "Sheet se Data nahi aaya. Apps Script me Deploy > New version kiya ya nahi, check karo."; }
 }
+
+function showList(){
+  let p = document.getElementById("panchayat").value;
+  if(!p) return;
+  let rows = allData.filter(r => (r["Panchayat"]||"") == p);
+  if(rows.length==0){ document.getElementById("list").innerHTML="Is Panchayat me koi Data nahi hai."; return; }
+  document.getElementById("list").innerHTML = rows.map(r=>{
+    let name = r["Name"] || r["NAME"] || "";
+    let reg = r["Registration No."] || r["Registration No"] || r["Reg No"] || "";
+    let village = r["Village"] || "";
+    return `<div class="card">
+      <b>${name}</b> <small>(${village})</small><br><small>Reg: ${reg}</small><br><br>
+      <label>Reason (K) Chuno</label>
+      <select onchange="checkReason(this)">
+        <option value="">-- Chuno --</option>
+        <option>1. Galat Jobcard se Workcode khul gaya hai</option>
+        <option>2. EKYC na hone ke karan</option>
+        <option>3. Anya Madhyam se Bhugtan kiya ja chuka hai</option>
+        <option>4. Demand daal di gayi hai</option>
+      </select>
+      <div class="hidden jobcard-box">
+        <p class="msg">👉 Ab Sahi job card number dalo</p>
+        <input placeholder="MP-26-004-001-001/449-A">
+        <button onclick="saveData(this, ${r.row})">SAVE - Sheet me bhejo</button>
+      </div>
+      <div class="hidden save-only"><button onclick="saveData(this, ${r.row})">SAVE - Sheet me bhejo</button></div>
+    </div>`;
+  }).join("");
+}
+
 function checkReason(sel){
-  let box = sel.parentElement.querySelector(".jobcard-box");
-  if(sel.value.startsWith("1.")){ box.classList.remove("hidden"); }
-  else { box.classList.add("hidden"); }
+  let card = sel.closest(".card");
+  let box = card.querySelector(".jobcard-box");
+  let saveOnly = card.querySelector(".save-only");
+  if(sel.value.startsWith("1.")){ box.classList.remove("hidden"); saveOnly.classList.add("hidden"); }
+  else if(sel.value){ box.classList.add("hidden"); saveOnly.classList.remove("hidden"); }
+  else { box.classList.add("hidden"); saveOnly.classList.add("hidden"); }
 }
-function saveData(btn){ alert("Sheet me Save ho gaya!"); }
-loadList();
+
+async function saveData(btn, row){
+  let card = btn.closest(".card");
+  let reason = card.querySelector("select").value;
+  let jobcard = card.querySelector(".jobcard-box input") ? card.querySelector(".jobcard-box input").value : "";
+  if(!reason){ alert("Pehle Reason chuno"); return; }
+  if(reason.startsWith("1.") && !jobcard){ alert("Sahi Job Card dalo"); return; }
+  btn.innerText = "Saving...";
+  await fetch(SHEET_URL, {method:"POST", body: JSON.stringify({row: row, reason: reason, jobcard: jobcard})});
+  btn.innerText = "✅ Sheet me Save ho gaya!";
+  btn.style.background = "green";
+}
+loadData();
 </script></body></html>
