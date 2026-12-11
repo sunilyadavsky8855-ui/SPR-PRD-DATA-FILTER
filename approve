@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panchayat Suchi</title>
+<style>
+body{font-family:system-ui;padding:12px;background:#f6f6f6}
+select,input,button{padding:12px;width:100%;margin:6px 0;font-size:16px;border-radius:8px;border:1px solid #ccc}
+.card{background:#fff;padding:14px;margin:10px 0;border-radius:12px;box-shadow:0 1px 5px #0002}
+.hidden{display:none}
+.msg{color:#d00;font-weight:bold}
+button{background:#1a73e8;color:#fff;border:0}
+</style></head><body>
+
+<h2>Panchayat Suchi</h2>
+<label>Panchayat Chuno</label>
+<select id="panchayat" onchange="loadList()">
+<option>Thikri</option><option>Balkhad</option><option>Anjad</option>
+</select>
+<div id="list"></div>
+
+<script>
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbw_ioikQOjv6GdDpQ9trD1XkXEKG5S5fePuCrd1vKoJJsEgtdmhaUkeamsYPASZc3AZhg/exec";
+
+function loadList(){
+  document.getElementById("list").innerHTML = `
+  <div class="card">
+    <b>Ramesh - MP149076307</b><br><br>
+    <label>Reason (K) Chuno</label>
+    <select onchange="checkReason(this)">
+      <option value="">-- Chuno --</option>
+      <option>1. Galat Jobcard se Workcode khul gaya hai</option>
+      <option>2. EKYC na hone ke karan</option>
+      <option>3. Anya Madhyam se Bhugtan kiya ja chuka hai</option>
+      <option>4. Demand daal di gayi hai</option>
+    </select>
+    <div class="hidden jobcard-box">
+      <p class="msg">👉 Ab Sahi job card number dalo</p>
+      <input placeholder="MP-26-004-001-001/449-A">
+      <button onclick="saveData(this)">SAVE - Sheet me bhejo</button>
+    </div>
+  </div>`;
+}
+function checkReason(sel){
+  let box = sel.parentElement.querySelector(".jobcard-box");
+  if(sel.value.startsWith("1.")){ box.classList.remove("hidden"); }
+  else { box.classList.add("hidden"); }
+}
+function saveData(btn){ alert("Sheet me Save ho gaya!"); }
+loadList();
+</script></body></html>
