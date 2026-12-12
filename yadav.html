@@ -1,308 +1,501 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>यादव समाज सामूहिक विवाह सम्मेलन</title>
-<style>
-:root{--orange:#b45309;--dark:#292524;--muted:#78716c;--bg:#fffaf3;--line:#eadfd2;--green:#15803d}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--dark)}
-header{background:linear-gradient(120deg,#7c2d12,#c2410c);color:white;padding:26px 16px;text-align:center}
-header h1{font-size:clamp(22px,4vw,34px);margin:0 0 8px}
-header p{margin:0;opacity:.9}
-main{max-width:1000px;margin:22px auto;padding:0 14px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 5px 18px #00000008}
-.hidden{display:none!important}
-h2{font-size:21px;margin:0 0 16px;color:#7c2d12}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:16px;text-align:center}
-.stat b{display:block;font-size:28px;color:#9a3412}
-.stat span{font-size:14px;color:var(--muted)}
-.opgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.op{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.op strong{font-size:14px}
-.counts{white-space:nowrap;font-size:13px;color:#57534e}
-input,select{width:100%;padding:12px;border:1px solid #d6c8b8;border-radius:9px;font:inherit;margin:6px 0 13px;background:white}
-label{font-size:14px;font-weight:650}
-button{border:0;border-radius:9px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;background:#9a3412;color:white}
-button.secondary{background:#57534e}
-button.light{background:#ffedd5;color:#9a3412}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px}
-.full{grid-column:1/-1}
-.msg{margin:12px 0;padding:11px;border-radius:9px;background:#f0fdf4;color:#166534}
-.error{background:#fef2f2;color:#b91c1c}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.tabs button{flex:1;min-width:130px}
-.tablewrap{overflow:auto}
-table{border-collapse:collapse;width:100%;min-width:650px}
-th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
-th{background:#fff7ed}
-.welcome{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.small{color:var(--muted);font-size:13px}
-footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
-@media(max-width:600px){
-.stats{grid-template-columns:1fr 1fr}
-.formgrid{grid-template-columns:1fr}
-.full{grid-column:auto}
-.card{padding:15px}
-.stat b{font-size:24px}
-}
-</style>
-</head>
-<body>
 
-<header>
-<h1>यादव समाज सामूहिक विवाह सम्मेलन</h1>
-<p>पंजीयन एवं सम्मेलन प्रबंधन प्रणाली</p>
-</header>
+/****************************************************
+ * यादव समाज सामूहिक विवाह सम्मेलन
+ * OPERATOR LOGIN + GROOM / BRIDE REGISTRATION
+ ****************************************************/
 
-<main>
-<section id="publicSection" class="card">
-<h2>सम्मेलन पंजीयन डैशबोर्ड</h2>
-<div class="stats">
-<div class="stat"><b id="totalG">0</b><span>कुल वर पंजीयन</span></div>
-<div class="stat"><b id="totalB">0</b><span>कुल वधू पंजीयन</span></div>
-<div class="stat"><b id="totalAll">0</b><span>कुल पंजीयन</span></div>
-</div>
-<h2 style="margin-top:22px">ऑपरेटरवार पंजीयन</h2>
-<div id="operatorList" class="opgrid">
-<p>डैशबोर्ड लोड हो रहा है...</p>
-</div>
-</section>
+const SPREADSHEET_ID = "1gixoGfKTs3dr0gelDGfQ23oKbwyUgw7mfgU_gsPjMXY";
+const SESSION_SECONDS = 21600;
 
-<section id="loginSection" class="card">
-<h2>ऑपरेटर लॉगिन</h2>
-<form id="loginForm">
-<label>मोबाइल नंबर (Login ID)</label>
-<input id="loginMobile" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required>
-<label>3 अंकों का पासवर्ड</label>
-<input id="loginPin" inputmode="numeric" maxlength="3" type="password" placeholder="तीन अंकों का PIN" required>
-<button type="submit">लॉगिन करें</button>
-</form>
-<div id="loginMsg"></div>
-</section>
+const OPERATORS = [
+  ["9425425511", "381", "श्री लक्ष्मीनारायण जी यादव"],
+  ["9406555055", "624", "श्री सुरेषचंद्र जी यादव"],
+  ["9425444179", "157", "श्री गोकुल प्रसाद जी यादव"],
+  ["6263892689", "903", "श्री रामप्रसाद जी यादव"],
+  ["9425038520", "472", "श्री रमेष जी यादव"],
+  ["7000256102", "815", "श्री पुरूषोत्तम जी यादव"],
+  ["9755440540", "236", "श्री बद्रीलाल जी यादव"],
+  ["9977711286", "749", "श्री गुलाबसिंह जी यादव"],
+  ["7898470172", "508", "श्री राधेष्याम जी यादव"],
+  ["6264415916", "193", "श्री कमल जी यादव"],
+  ["9754001577", "867", "श्री लखन जी यादव"],
+  ["9425095299", "315", "डाॅ. संजय यादव"],
+  ["8120861890", "692", "श्री प्रेमनारायण जी यादव"],
+  ["9926985784", "451", "श्री इंदरसिंह जी यादव / रामेष्वर जी यादव"],
+  ["9993163709", "728", "श्री रतनसिंह जी यादव"],
+  ["9406982382", "564", "श्री उंकारसिंह जी यादव"],
+  ["9425444804", "109", "श्री रामभरोसे जी यादव"],
+  ["9752213951", "836", "श्री पूनमचंद जी यादव"],
+  ["9893983768", "275", "डाॅ. दिनेष यादव"]
+];
 
-<section id="panel" class="card hidden">
-<div class="welcome">
-<div>
-<strong id="operatorName"></strong>
-<div class="small">ऑपरेटर पैनल</div>
-</div>
-<button class="secondary" onclick="doLogout()">लॉगआउट</button>
-</div>
+const HEADERS = {
+  Users: ["Mobile", "PasswordHash", "Name", "Active"],
+  Groom: ["Date", "RegistrationID", "Name", "Father", "Grandfather", "Gotra", "Village", "Mobile", "Operator"],
+  Bride: ["Date", "RegistrationID", "Name", "Father", "Grandfather", "Gotra", "Village", "Mobile", "Operator"]
+};
 
-<div class="stats" style="margin:18px 0">
-<div class="stat"><b id="myG">0</b><span>मेरे वर पंजीयन</span></div>
-<div class="stat"><b id="myB">0</b><span>मेरे वधू पंजीयन</span></div>
-<div class="stat"><b id="myAll">0</b><span>मेरे कुल पंजीयन</span></div>
-</div>
-
-<div class="tabs">
-<button onclick="showForm('Groom')">वर पंजीयन</button>
-<button onclick="showForm('Bride')">वधू पंजीयन</button>
-<button class="light" onclick="loadEntries('Groom')">वर सूची</button>
-<button class="light" onclick="loadEntries('Bride')">वधू सूची</button>
-</div>
-
-<div id="entryArea" class="hidden">
-<h2 id="formTitle">पंजीयन फॉर्म</h2>
-<form id="entryForm">
-<div class="formgrid">
-<div><label>नाम *</label><input name="name" required></div>
-<div><label>पिता का नाम *</label><input name="father" required></div>
-<div><label>दादाजी का नाम *</label><input name="grandfather" required></div>
-<div><label>गोत्र *</label><input name="gotra" required></div>
-<div><label>गांव *</label><input name="village" required></div>
-<div><label>मोबाइल नंबर *</label><input name="mobile" inputmode="numeric" maxlength="10" required></div>
-</div>
-<button type="submit">सुरक्षित करें</button>
-</form>
-<div id="saveMsg"></div>
-</div>
-
-<div id="entriesArea" class="hidden">
-<h2 id="entriesTitle">मेरी पंजीयन सूची</h2>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>क्रमांक</th><th>नाम</th><th>पिता</th><th>दादाजी</th>
-<th>गोत्र</th><th>गांव</th><th>मोबाइल</th><th>दिनांक</th>
-</tr>
-</thead>
-<tbody id="entriesBody"></tbody>
-</table>
-</div>
-</div>
-</section>
-</main>
-
-<footer>यादव समाज सामूहिक विवाह सम्मेलन</footer>
-
-<script>
-const API_URL='https://script.google.com/macros/s/AKfycbw9GQqaXOgJk5STqeNLEZOVNGM-XWj8VLgSwudUf_Czaqe6_ygBWgjNV2Ns1sj3KRdMIA/exec';
-
-let token='',currentType='Groom';
-
-async function api(action,data={}){
- const res=await fetch(API_URL,{
-  method:'POST',
-  headers:{'Content-Type':'text/plain;charset=utf-8'},
-  body:JSON.stringify({action,...data})
- });
- return await res.json();
+function getSS_() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
 
-function msg(id,text,error=false){
- const el=document.getElementById(id);
- el.className='msg'+(error?' error':'');
- el.textContent=text;
+function hashPassword_(password) {
+  const bytes = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    String(password),
+    Utilities.Charset.UTF_8
+  );
+
+  return bytes.map(b =>
+    ("0" + ((b + 256) % 256).toString(16)).slice(-2)
+  ).join("");
 }
 
-async function loadPublic(){
- try{
-  const r=await api('publicDashboard');
-  if(!r.success)throw Error(r.message||'डैशबोर्ड उपलब्ध नहीं');
+/****************************************************
+ * SETUP - एक बार RUN करें
+ ****************************************************/
 
-  document.getElementById('totalG').textContent=r.totalGroom||0;
-  document.getElementById('totalB').textContent=r.totalBride||0;
-  document.getElementById('totalAll').textContent=r.total||0;
+function setup() {
+  const ss = getSS_();
 
-  document.getElementById('operatorList').innerHTML=
-   (r.operators||[]).map(o=>
-    `<div class="op"><strong>${esc(o.name)}</strong>
-    <span class="counts">वर ${o.groom} | वधू ${o.bride} | कुल ${o.total}</span></div>`
-   ).join('')||'<p>अभी कोई पंजीयन नहीं है।</p>';
+  Object.keys(HEADERS).forEach(name => {
+    let sh = ss.getSheetByName(name);
 
- }catch(e){
-  document.getElementById('operatorList').textContent='डैशबोर्ड लोड नहीं हुआ: '+e.message;
- }
-}
+    if (!sh) {
+      sh = ss.insertSheet(name);
+    }
 
-function esc(s){
- return String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-document.getElementById('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const b=e.submitter;
- b.disabled=true;
- b.textContent='लॉगिन हो रहा है...';
-
- try{
-  const r=await api('login',{
-   mobile:document.getElementById('loginMobile').value.trim(),
-   password:document.getElementById('loginPin').value.trim()
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(HEADERS[name]);
+    }
   });
 
-  if(!r.success)throw Error(r.message||'लॉगिन असफल');
+  const users = ss.getSheetByName("Users");
 
-  token=r.token;
-  document.getElementById('operatorName').textContent=r.name;
-  document.getElementById('loginSection').classList.add('hidden');
-  document.getElementById('panel').classList.remove('hidden');
-  await loadMyDashboard();
+  const existing = users.getLastRow() >= 2
+    ? users.getRange(2, 1, users.getLastRow() - 1, 1)
+        .getDisplayValues().flat()
+    : [];
 
- }catch(err){
-  msg('loginMsg',err.message,true);
- }finally{
-  b.disabled=false;
-  b.textContent='लॉगिन करें';
- }
-});
+  OPERATORS.forEach(op => {
+    if (!existing.includes(op[0])) {
+      users.appendRow([
+        op[0],
+        hashPassword_(op[1]),
+        op[2],
+        true
+      ]);
+    }
+  });
 
-async function loadMyDashboard(){
- const r=await api('myDashboard',{token});
- if(!r.success){doLogout();return}
- document.getElementById('myG').textContent=r.groom;
- document.getElementById('myB').textContent=r.bride;
- document.getElementById('myAll').textContent=r.total;
+  return "सिस्टम तैयार है। 19 ऑपरेटर उपलब्ध हैं।";
 }
 
-function showForm(type){
- currentType=type;
- document.getElementById('entriesArea').classList.add('hidden');
- document.getElementById('entryArea').classList.remove('hidden');
- document.getElementById('formTitle').textContent=
-  type==='Groom'?'वर पंजीयन फॉर्म':'वधू पंजीयन फॉर्म';
- document.getElementById('entryForm').reset();
- document.getElementById('saveMsg').textContent='';
+/****************************************************
+ * SESSION
+ ****************************************************/
+
+function getUser_(token) {
+  if (!token) return null;
+
+  const value = CacheService.getScriptCache()
+    .get("session_" + token);
+
+  return value ? JSON.parse(value) : null;
 }
 
-document.getElementById('entryForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const b=e.submitter;
- b.disabled=true;
- b.textContent='सुरक्षित हो रहा है...';
+/****************************************************
+ * SHEET DATA
+ ****************************************************/
 
- const data=Object.fromEntries(new FormData(e.target).entries());
+function readSheet_(name) {
+  const sh = getSS_().getSheetByName(name);
 
- try{
-  const r=await api(currentType==='Groom'?'saveGroom':'saveBride',{token,data});
-  if(!r.success)throw Error(r.message||'सेव नहीं हुआ');
+  if (!sh || sh.getLastRow() < 2) return [];
 
-  msg('saveMsg','✓ '+r.message+' पंजीयन ID: '+r.registrationID);
-  e.target.reset();
-  await loadMyDashboard();
-  loadPublic();
-
- }catch(err){
-  msg('saveMsg',err.message,true);
- }finally{
-  b.disabled=false;
-  b.textContent='सुरक्षित करें';
- }
-});
-
-async function loadEntries(type){
- currentType=type;
- document.getElementById('entryArea').classList.add('hidden');
- document.getElementById('entriesArea').classList.remove('hidden');
- document.getElementById('entriesTitle').textContent=
-  type==='Groom'?'मेरे वर पंजीयन':'मेरे वधू पंजीयन';
-
- const body=document.getElementById('entriesBody');
- body.innerHTML='<tr><td colspan="8">लोड हो रहा है...</td></tr>';
-
- try{
-  const r=await api('myEntries',{token,type});
-  if(!r.success)throw Error(r.message);
-
-  body.innerHTML=(r.data||[]).map(x=>
-   `<tr>
-    <td>${esc(x.registrationID)}</td>
-    <td>${esc(x.name)}</td>
-    <td>${esc(x.father)}</td>
-    <td>${esc(x.grandfather)}</td>
-    <td>${esc(x.gotra)}</td>
-    <td>${esc(x.village)}</td>
-    <td>${esc(x.mobile)}</td>
-    <td>${esc(x.date)}</td>
-   </tr>`
-  ).join('')||'<tr><td colspan="8">कोई एंट्री नहीं मिली।</td></tr>';
-
- }catch(e){
-  body.innerHTML=`<tr><td colspan="8">${esc(e.message)}</td></tr>`;
- }
+  return sh.getRange(
+    2, 1, sh.getLastRow() - 1, 9
+  ).getValues();
 }
 
-async function doLogout(){
- if(token){
-  try{await api('logout',{token})}catch(e){}
- }
- token='';
- document.getElementById('panel').classList.add('hidden');
- document.getElementById('loginSection').classList.remove('hidden');
- document.getElementById('entryArea').classList.add('hidden');
- document.getElementById('entriesArea').classList.add('hidden');
- document.getElementById('loginForm').reset();
+function nextID_(sheetName, prefix) {
+  const sh = getSS_().getSheetByName(sheetName);
+  let max = 0;
+
+  if (sh.getLastRow() >= 2) {
+    const ids = sh.getRange(
+      2, 2, sh.getLastRow() - 1, 1
+    ).getDisplayValues();
+
+    ids.forEach(r => {
+      const m = String(r[0]).match(
+        new RegExp("^" + prefix + "(\\d+)$")
+      );
+
+      if (m) {
+        max = Math.max(max, Number(m[1]));
+      }
+    });
+  }
+
+  return prefix + String(max + 1).padStart(5, "0");
 }
 
-loadPublic();
-</script>
-</body>
-</html>
+function clean_(v) {
+  return String(v == null ? "" : v).trim();
+}
+
+/****************************************************
+ * FORM VALIDATION
+ ****************************************************/
+
+function validateForm_(d) {
+  const required = [
+    ["name", "नाम"],
+    ["father", "पिता का नाम"],
+    ["grandfather", "दादाजी का नाम"],
+    ["gotra", "गोत्र"],
+    ["village", "गांव"]
+  ];
+
+  for (const item of required) {
+    if (!clean_(d[item[0]])) {
+      throw new Error(item[1] + " भरें।");
+    }
+  }
+
+  const mobile = clean_(d.mobile);
+
+  if (!/^[6-9]\d{9}$/.test(mobile)) {
+    throw new Error("10 अंकों का सही मोबाइल नंबर भरें।");
+  }
+}
+
+/****************************************************
+ * OPERATOR LOGIN
+ ****************************************************/
+
+function login(mobile, password) {
+  setup();
+
+  mobile = clean_(mobile);
+  password = String(password || "");
+
+  if (!/^\d{10}$/.test(mobile) ||
+      !/^\d{3}$/.test(password)) {
+    return {
+      success: false,
+      message: "मोबाइल नंबर या 3 अंकों का PIN सही भरें।"
+    };
+  }
+
+  const users = getSS_().getSheetByName("Users");
+
+  const rows = users.getLastRow() >= 2
+    ? users.getRange(
+        2, 1, users.getLastRow() - 1, 4
+      ).getValues()
+    : [];
+
+  const user = rows.find(r =>
+    String(r[0]) === mobile &&
+    String(r[1]) === hashPassword_(password) &&
+    r[3] === true
+  );
+
+  if (!user) {
+    return {
+      success: false,
+      message: "गलत मोबाइल नंबर या PIN।"
+    };
+  }
+
+  const token = Utilities.getUuid();
+
+  const session = {
+    mobile: String(user[0]),
+    name: String(user[2])
+  };
+
+  CacheService.getScriptCache().put(
+    "session_" + token,
+    JSON.stringify(session),
+    SESSION_SECONDS
+  );
+
+  return {
+    success: true,
+    token: token,
+    name: session.name
+  };
+}
+
+/****************************************************
+ * PUBLIC DASHBOARD
+ ****************************************************/
+
+function getPublicDashboard() {
+  setup();
+
+  const users = getSS_().getSheetByName("Users");
+
+  const userRows = users.getLastRow() >= 2
+    ? users.getRange(
+        2, 1, users.getLastRow() - 1, 4
+      ).getValues()
+    : [];
+
+  const groom = readSheet_("Groom");
+  const bride = readSheet_("Bride");
+
+  const operators = userRows
+    .filter(r => r[3] === true)
+    .map(r => {
+      const mobile = String(r[0]);
+
+      const g = groom.filter(
+        x => String(x[8]) === mobile
+      ).length;
+
+      const b = bride.filter(
+        x => String(x[8]) === mobile
+      ).length;
+
+      return {
+        name: String(r[2]),
+        groom: g,
+        bride: b,
+        total: g + b
+      };
+    });
+
+  return {
+    success: true,
+    operators: operators,
+    totalGroom: groom.length,
+    totalBride: bride.length,
+    total: groom.length + bride.length
+  };
+}
+
+/****************************************************
+ * SAVE GROOM / BRIDE
+ ****************************************************/
+
+function saveGroom(token, data) {
+  return saveEntry_(token, data, "Groom", "G");
+}
+
+function saveBride(token, data) {
+  return saveEntry_(token, data, "Bride", "B");
+}
+
+function saveEntry_(token, data, sheetName, prefix) {
+  const user = getUser_(token);
+
+  if (!user) {
+    return {
+      success: false,
+      message: "लॉगिन समाप्त हो गया। दोबारा लॉगिन करें।"
+    };
+  }
+
+  try {
+    validateForm_(data || {});
+
+    const lock = LockService.getScriptLock();
+    lock.waitLock(15000);
+
+    try {
+      const sh = getSS_().getSheetByName(sheetName);
+
+      if (!sh) {
+        throw new Error(sheetName + " शीट उपलब्ध नहीं है।");
+      }
+
+      const id = nextID_(sheetName, prefix);
+
+      sh.appendRow([
+        new Date(),
+        id,
+        clean_(data.name),
+        clean_(data.father),
+        clean_(data.grandfather),
+        clean_(data.gotra),
+        clean_(data.village),
+        clean_(data.mobile),
+        user.mobile
+      ]);
+
+      return {
+        success: true,
+        registrationID: id,
+        message: "पंजीयन सफलतापूर्वक सुरक्षित हो गया।"
+      };
+
+    } finally {
+      lock.releaseLock();
+    }
+
+  } catch (err) {
+    return {
+      success: false,
+      message: err.message || String(err)
+    };
+  }
+}
+
+/****************************************************
+ * OPERATOR OWN ENTRIES
+ ****************************************************/
+
+function getMyEntries(token, type) {
+  const user = getUser_(token);
+
+  if (!user) {
+    return {
+      success: false,
+      message: "कृपया दोबारा लॉगिन करें।"
+    };
+  }
+
+  const sheetName = type === "Bride" ? "Bride" : "Groom";
+  const rows = readSheet_(sheetName);
+
+  const entries = rows
+    .filter(r => String(r[8]) === user.mobile)
+    .reverse()
+    .map(r => ({
+      date: r[0] instanceof Date
+        ? Utilities.formatDate(
+            r[0],
+            Session.getScriptTimeZone(),
+            "dd-MM-yyyy"
+          )
+        : String(r[0]),
+
+      registrationID: r[1],
+      name: r[2],
+      father: r[3],
+      grandfather: r[4],
+      gotra: r[5],
+      village: r[6],
+      mobile: r[7]
+    }));
+
+  return {
+    success: true,
+    data: entries
+  };
+}
+
+/****************************************************
+ * OPERATOR DASHBOARD
+ ****************************************************/
+
+function getMyDashboard(token) {
+  const user = getUser_(token);
+
+  if (!user) {
+    return {
+      success: false,
+      message: "कृपया दोबारा लॉगिन करें।"
+    };
+  }
+
+  const groom = readSheet_("Groom")
+    .filter(r => String(r[8]) === user.mobile).length;
+
+  const bride = readSheet_("Bride")
+    .filter(r => String(r[8]) === user.mobile).length;
+
+  return {
+    success: true,
+    name: user.name,
+    groom: groom,
+    bride: bride,
+    total: groom + bride
+  };
+}
+
+/****************************************************
+ * LOGOUT
+ ****************************************************/
+
+function logout(token) {
+  if (token) {
+    CacheService.getScriptCache()
+      .remove("session_" + token);
+  }
+
+  return {
+    success: true,
+    message: "लॉगआउट सफल।"
+  };
+}
+
+/****************************************************
+ * WEBSITE API ROUTER
+ ****************************************************/
+
+function doPost(e) {
+  try {
+    if (!e || !e.postData || !e.postData.contents) {
+      throw new Error("कोई डेटा प्राप्त नहीं हुआ।");
+    }
+
+    const req = JSON.parse(e.postData.contents);
+    const action = clean_(req.action);
+
+    let result;
+
+    switch (action) {
+
+      case "login":
+        result = login(req.mobile, req.password);
+        break;
+
+      case "publicDashboard":
+        result = getPublicDashboard();
+        break;
+
+      case "saveGroom":
+        result = saveGroom(req.token, req.data);
+        break;
+
+      case "saveBride":
+        result = saveBride(req.token, req.data);
+        break;
+
+      case "myDashboard":
+        result = getMyDashboard(req.token);
+        break;
+
+      case "myEntries":
+        result = getMyEntries(req.token, req.type);
+        break;
+
+      case "logout":
+        result = logout(req.token);
+        break;
+
+      default:
+        result = {
+          success: false,
+          message: "गलत API अनुरोध: " + action
+        };
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify(result))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        success: false,
+        message: err.message || String(err)
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
