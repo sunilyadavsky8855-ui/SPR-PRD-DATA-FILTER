@@ -4,575 +4,680 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MASIK BAITHAK | Work Progress Reports</title>
+<title>MASIK BAITHAK - Biaora Work Report</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-:root{--navy:#14243a;--blue:#2457a7;--bg:#f3f6fb;--line:#dce3ee;--green:#16845b;--red:#c33b3b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#1e293b}
-header{background:linear-gradient(120deg,#14243a,#2457a7);color:white;padding:22px max(16px,calc((100% - 1200px)/2))}
-header h1{margin:0 0 5px;font-size:25px}
-header p{margin:0;color:#dbeafe}
-.wrap{max-width:1200px;margin:20px auto;padding:0 14px}
-.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 3px 12px #1725540a}
-.panel h2{font-size:18px;margin:0 0 13px}
+body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{background:#142b4a;color:white;padding:22px}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#dbeafe}
+main{max-width:1400px;margin:20px auto;padding:0 14px}
+.card{background:white;border:1px solid #dce3ed;border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
-.field input,.field select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white}
-.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
-.btn.secondary{background:#475569}
-.btn.green{background:var(--green)}
-.btn.red{background:var(--red)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.hint{font-size:12px;color:#64748b;line-height:1.5}
-.status{padding:10px;border-radius:8px;background:#eff6ff;margin-top:10px;font-size:13px;white-space:pre-wrap}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
-.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:13px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;background:white}
+button{border:0;border-radius:8px;padding:10px 14px;margin:4px 3px 4px 0;background:#2457a7;color:white;font-weight:bold;cursor:pointer}
+button.green{background:#16845b}
+button.gray{background:#475569}
+button.red{background:#b91c1c}
+button:disabled{opacity:.5}
+.status{background:#eff6ff;border-radius:8px;padding:11px;margin-top:10px;white-space:pre-wrap;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{padding:13px;border:1px solid #dce3ed;border-radius:9px;background:#f8fafc}
 .kpi small{display:block;color:#64748b;margin-bottom:7px}
-.kpi strong{font-size:21px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tab{padding:9px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
-.tab.active{background:var(--navy);color:white}
-.tablewrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
-th,td{padding:9px 10px;border-bottom:1px solid #e8edf4;text-align:left}
-th{position:sticky;top:0;background:#edf2f8;z-index:1}
-tr:hover td{background:#f8fbff}
-.right{text-align:right}
-.empty{padding:22px;text-align:center;color:#64748b}
-.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#e0f2fe;color:#075985;font-size:11px}
-.danger{color:var(--red)}
-footer{text-align:center;color:#64748b;padding:18px;font-size:12px}
-@media(max-width:600px){header h1{font-size:21px}.panel{padding:12px}}
+.kpi strong{font-size:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{background:#e2e8f0;color:#1e293b}
+.tab.active{background:#142b4a;color:white}
+.tablewrap{overflow:auto;max-height:600px;border:1px solid #dce3ed;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
+th{background:#eaf0f7;position:sticky;top:0;z-index:1}
+tr:hover td{background:#f8fafc}
+.note{font-size:12px;color:#64748b;line-height:1.6}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+@media(max-width:600px){header h1{font-size:21px}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>MASIK BAITHAK</h1>
-<p>मासिक कार्य प्रगति रिपोर्ट एवं तुलना प्रणाली</p>
+<p>जनपद पंचायत ब्यावरा - मासिक कार्य प्रगति रिपोर्ट</p>
 </header>
 
-<div class="wrap">
+<main>
 
-<section class="panel">
+<section class="card">
 <h2>1. Excel डेटा अपलोड</h2>
 <div class="grid">
-<div class="field">
-<label>NREGA Excel (FIXED DATA)</label>
-<input id="nregaFile" type="file" accept=".xlsx,.xls,.csv">
+<div>
+<label>NREGA Excel</label>
+<input type="file" id="nregaFile" accept=".xlsx,.xls,.csv">
 </div>
-<div class="field">
-<label>VBGRAMG Excel (MONTHLY DATA)</label>
-<input id="vbFile" type="file" accept=".xlsx,.xls,.csv">
+<div>
+<label>VBGRAMG Excel</label>
+<input type="file" id="vbFile" accept=".xlsx,.xls,.csv">
 </div>
-<div class="field">
-<label>रिपोर्ट की तारीख</label>
-<input id="reportDate" type="date">
+<div>
+<label>रिपोर्ट दिनांक</label>
+<input type="date" id="reportDate">
 </div>
 </div>
-<button class="btn" id="makeReport">मर्ज करके रिपोर्ट बनाएँ</button>
-<button class="btn secondary" id="clearInputs">फाइल चयन हटाएँ</button>
-<div class="hint">NREGA डेटा को अगली बार नई फाइल देने तक ब्राउज़र में सुरक्षित रखा जाएगा। VBGRAMG डेटा हर माह अपडेट किया जा सकता है। एक ही Work Code की स्वीकृत राशि एक बार ही गिनी जाएगी।</div>
-<div id="uploadStatus" class="status">अभी कोई नई रिपोर्ट नहीं बनाई गई है।</div>
+<button id="makeBtn">मर्ज करके रिपोर्ट बनाएँ और सेव करें</button>
+<button class="gray" id="loadBtn">पिछली रिपोर्ट खोलें</button>
+<div id="status" class="status">Excel फाइल चुनें।</div>
+<p class="note">
+NREGA का डेटा FIXED रहेगा और VBGRAMG का डेटा हर माह अपडेट किया जा सकेगा।
+एक ही Work Code की स्वीकृत राशि एक बार गिनी जाएगी। Booked, Paid और Mandays दोनों स्रोतों से जोड़े जाएँगे।
+</p>
 </section>
 
-<section class="panel">
-<h2>2. रिपोर्ट हिस्ट्री और तुलना</h2>
+<section class="card">
+<h2>2. रिपोर्ट सारांश</h2>
+<div class="kpis" id="kpis">
+<div class="kpi"><small>कुल कार्य</small><strong>0</strong></div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. रिपोर्ट देखें</h2>
+<div class="tabs">
+<button class="tab active" data-view="main">Main Suchi</button>
+<button class="tab" data-view="cluster">Cluster / Sub Eng</button>
+<button class="tab" data-view="panchayat">Panchayat Report</button>
+<button class="tab" data-view="compare">Report Comparison</button>
+</div>
+
+<div class="grid" style="margin-bottom:12px">
+<div>
+<label>रिपोर्ट में खोजें</label>
+<input id="search" placeholder="Cluster / Sub Eng / पंचायत / Work Code">
+</div>
+<div>
+<label>Excel डाउनलोड</label>
+<button class="green" id="excelBtn">सभी रिपोर्ट Excel में डाउनलोड करें</button>
+</div>
+</div>
+
+<div id="reportTable" class="tablewrap">
+<div style="padding:20px">पहले रिपोर्ट बनाएँ।</div>
+</div>
+</section>
+
+<section class="card">
+<h2>4. पुरानी रिपोर्ट से तुलना</h2>
 <div class="grid">
-<div class="field">
-<label>तुलना के लिए पुरानी रिपोर्ट चुनें</label>
-<select id="historySelect">
-<option value="">कोई पुरानी रिपोर्ट नहीं</option>
+<div>
+<label>पुरानी रिपोर्ट चुनें</label>
+<select id="oldReport">
+<option value="">रिपोर्ट चुनें</option>
 </select>
 </div>
-<div class="field">
-<label>वर्तमान रिपोर्ट</label>
-<input id="currentReportLabel" readonly placeholder="रिपोर्ट बनने पर तारीख दिखेगी">
+<div>
+<label>तुलना करें</label>
+<button id="compareBtn">तुलना रिपोर्ट बनाएँ</button>
 </div>
 </div>
-<button class="btn secondary" id="compareBtn">चयनित रिपोर्ट से तुलना</button>
-<button class="btn red" id="deleteHistoryBtn">चयनित हिस्ट्री हटाएँ</button>
-<div id="compareArea" class="hint">तुलना देखने के लिए पहले कम से कम दो रिपोर्ट सेव करें।</div>
+<div id="comparison" style="margin-top:12px"></div>
 </section>
 
-<section class="panel">
-<h2>3. मुख्य रिपोर्ट</h2>
-<div class="cards" id="kpis">
-<div class="empty">पहले Excel फाइल अपलोड करके रिपोर्ट बनाएँ।</div>
-</div>
-<div class="tabs" style="margin-top:15px">
-<button class="tab active" data-tab="works">Work Code रिपोर्ट</button>
-<button class="tab" data-tab="panchayat">ग्राम पंचायत सारांश</button>
-<button class="tab" data-tab="sector">सेक्टर सारांश</button>
-<button class="tab" data-tab="engineer">उपयंत्री सारांश</button>
-</div>
-<div class="grid" style="margin-bottom:10px">
-<div class="field">
-<label>खोजें (Work Code / नाम / पंचायत)</label>
-<input id="searchBox" placeholder="खोजने के लिए लिखें">
-</div>
-<div class="field">
-<label>रिपोर्ट एक्सपोर्ट</label>
-<button class="btn green" id="downloadExcel">वर्तमान रिपोर्ट Excel में डाउनलोड करें</button>
-</div>
-</div>
-<div id="reportTable" class="tablewrap">
-<div class="empty">डेटा उपलब्ध नहीं है।</div>
-</div>
-</section>
-
-<section class="panel">
-<h2>4. डेटा मैपिंग की जानकारी</h2>
-<p class="hint">प्रोग्राम कॉलम के नाम को पहचानने की कोशिश करता है। प्रमुख नाम: Work Code / कार्य कोड, Work Name / कार्य का नाम, Gram Panchayat / ग्राम पंचायत, Sanction Amount / स्वीकृत राशि, Booked / व्यय, Paid / भुगतान, Mandays / मानव दिवस, Sector / सेक्टर, Sub Engineer / उपयंत्री।</p>
-<p class="hint">सेक्टर और उपयंत्री रिपोर्ट तभी सही समूह बनाएँगी जब ये कॉलम Excel डेटा में मौजूद हों। किसी अन्य मैपिंग शीट/अलग सूची को अभी स्वतः नहीं जोड़ा गया है।</p>
-</section>
-
-</div>
-
-<footer>MASIK BAITHAK • डेटा आपके ब्राउज़र में स्थानीय रूप से रखा जाता है</footer>
+</main>
+<footer>MASIK BAITHAK | GitHub Pages Version</footer>
 
 <script>
-const DB_NAME='MASIK_BAITHAK_DB',DB_VERSION=1;
-let db=null,currentRows=[],currentMeta=null,activeTab='works',lastSnapshotId=null;
-const $=id=>document.getElementById(id);
+const DBNAME="MASIK_BAITHAK_REPORTS";
+const VERSION=1;
+let db;
+let currentRows=[];
+let currentDate="";
+let currentView="main";
+let comparisonRows=[];
 
-const aliases={
-code:['work code','workcode','कार्य कोड','कार्यकोड','work code no','work code number'],
-name:['work name','name of work','कार्य का नाम','कार्य नाम','काम का नाम'],
-gp:['gram panchayat','gram panchayat name','panchayat','panchayat name','ग्राम पंचायत','ग्राम पंचायत का नाम','पंचायत'],
-sector:['sector','cluster','सेक्टर','क्लस्टर'],
-engineer:['sub engineer','sub-engineer','उपयंत्री','उप अभियंता'],
-sanction:['sanction amount','approved amount','स्वीकृत राशि','स्वीकृत लागत','कुल स्वीकृत राशि'],
-bookFy:['amount booked in current fin year','booked current fy','booked current financial year','current fy booked','वर्तमान वित्तीय वर्ष में बुक राशि','चालू वित्तीय वर्ष में बुक राशि','बुक राशि वर्तमान वर्ष'],
-paidFy:['amount paid in current fin year','paid current fy','paid current financial year','current fy paid','वर्तमान वित्तीय वर्ष में भुगतान','चालू वित्तीय वर्ष में भुगतान','भुगतान वर्तमान वर्ष'],
-bookSince:['amount booked since inception','booked since start','booked since inception','since start booked','प्रारंभ से बुक राशि','अब तक बुक राशि'],
-paidSince:['amount paid since inception','paid since start','paid since inception','since start paid','प्रारंभ से भुगतान','अब तक भुगतान'],
-mandays:['total mandays','total mandays generated','mandays','मानव दिवस','कुल मानव दिवस','कुल मानवदिवस']
+const CATEGORIES=[
+"Rural Connectivity",
+"Water Conservation and Water Harvesting",
+"Works on Individuals Land (Category IV)"
+];
+
+const COLS=[
+["SNo","sno"],
+["CLUSTER","cluster"],
+["SUB ENG","engineer"],
+["Panchayat Name","panchayat"],
+["Work Start Fin Year","year"],
+["Work Code","code"],
+["Work Category","category"],
+["Work Name","name"],
+["Agency Name","agency"],
+["Sanction Wages","sanctionWages"],
+["Sanction Material","sanctionMaterial"],
+["Sanction Total","sanctionTotal"],
+["Current FY Booked Wages","bookFyWages"],
+["Current FY Booked Material","bookFyMaterial"],
+["Current FY Paid Wages","paidFyWages"],
+["Current FY Paid Material","paidFyMaterial"],
+["Since Inception Booked Wages","bookSinceWages"],
+["Since Inception Booked Material","bookSinceMaterial"],
+["Since Inception Paid Wages","paidSinceWages"],
+["Since Inception Paid Material","paidSinceMaterial"],
+["Total Mandays","mandays"],
+["Current FY Mandays","fyMandays"],
+["Work Started Date","startDate"],
+["Work Status","status"],
+["VBGRAMG Work","vbWork"],
+["Individual Beneficiary JCN","jcn"]
+];
+
+const ALIASES={
+code:["Work Code","Work Code No","कार्य कोड"],
+name:["Work Name","Name of Work","कार्य का नाम"],
+cluster:["CLUSTER","Cluster","Sector"],
+engineer:["SUB ENG","Sub Engineer","Sub-Engineer","उपयंत्री"],
+panchayat:["Panchayat Name","Gram Panchayat","Panchayat","ग्राम पंचायत"],
+year:["Work Start Fin Year","Financial Year","वित्तीय वर्ष"],
+category:["Work Category","Category","कार्य श्रेणी"],
+agency:["Agency Name","Agency"],
+sanctionWages:["Sanction Wages","स्वीकृत मजदूरी"],
+sanctionMaterial:["Sanction Material","स्वीकृत सामग्री"],
+sanctionTotal:["Sanction Total","Total Sanction","कुल स्वीकृत राशि"],
+bookFyWages:["Current FY Booked Wages","Current Financial Year Booked Wages"],
+bookFyMaterial:["Current FY Booked Material","Current Financial Year Booked Material"],
+paidFyWages:["Current FY Paid Wages","Current Financial Year Paid Wages"],
+paidFyMaterial:["Current FY Paid Material","Current Financial Year Paid Material"],
+bookSinceWages:["Since Inception Booked Wages","Since Start Booked Wages"],
+bookSinceMaterial:["Since Inception Booked Material","Since Start Booked Material"],
+paidSinceWages:["Since Inception Paid Wages","Since Start Paid Wages"],
+paidSinceMaterial:["Since Inception Paid Material","Since Start Paid Material"],
+mandays:["Total Mandays","Total Man Days","मानव दिवस"],
+fyMandays:["Current FY Mandays","Current Financial Year Mandays"],
+startDate:["Work Started Date","Start Date"],
+status:["Work Status","Status"],
+vbWork:["VBGRAMG Work","Is VBGRAMG Work"],
+jcn:["Individual Beneficiary JCN","Job Card No","JCN"]
 };
 
-function norm(s){
-return String(s??'').toLowerCase().replace(/[\s_\-./()]/g,'').replace(/[ः:]/g,'').trim();
+function normalize(s){
+return String(s??"").toLowerCase().replace(/[\s_\-./()ः:]/g,"").trim();
 }
 
-function findCol(headers,key){
-let a=aliases[key].map(norm);
+function findIndex(headers,key){
+let names=(ALIASES[key]||[]).map(normalize);
 for(let i=0;i<headers.length;i++){
-let h=norm(headers[i]);
-if(a.includes(h))return i;
+if(names.includes(normalize(headers[i])))return i;
 }
 for(let i=0;i<headers.length;i++){
-let h=norm(headers[i]);
-if(a.some(x=>x.length>4&&(h.includes(x)||x.includes(h))))return i;
+let h=normalize(headers[i]);
+if(names.some(n=>n.length>4&&(h.includes(n)||n.includes(h))))return i;
 }
 return -1;
 }
 
-function num(v){
-if(typeof v==='number')return Number.isFinite(v)?v:0;
-let s=String(v??'').replace(/[,₹\s]/g,'').replace(/[^0-9.-]/g,'');
-let n=Number(s);
+function number(v){
+if(typeof v==="number")return Number.isFinite(v)?v:0;
+let n=Number(String(v??"").replace(/[,₹\s]/g,"").replace(/[^0-9.-]/g,""));
 return Number.isFinite(n)?n:0;
 }
 
-function val(row,idx){
-return idx<0?'':row[idx]??'';
+function text(v){
+return String(v??"").trim();
+}
+
+function readValue(row,idx){
+return idx<0?"":row[idx]??"";
 }
 
 function openDB(){
 return new Promise((resolve,reject)=>{
-let r=indexedDB.open(DB_NAME,DB_VERSION);
-r.onupgradeneeded=()=>{
-let d=r.result;
-if(!d.objectStoreNames.contains('files'))d.createObjectStore('files',{keyPath:'key'});
-if(!d.objectStoreNames.contains('reports')){
-let s=d.createObjectStore('reports',{keyPath:'id'});
-s.createIndex('date','date');
-}
+let req=indexedDB.open(DBNAME,VERSION);
+req.onupgradeneeded=()=>{
+let d=req.result;
+if(!d.objectStoreNames.contains("files"))d.createObjectStore("files",{keyPath:"key"});
+if(!d.objectStoreNames.contains("reports"))d.createObjectStore("reports",{keyPath:"id"});
 };
-r.onsuccess=()=>{db=r.result;resolve(db)};
+req.onsuccess=()=>{db=req.result;resolve()};
+req.onerror=()=>reject(req.error);
+});
+}
+
+function get(storeName,key){
+return new Promise((resolve,reject)=>{
+let r=db.transaction(storeName).objectStore(storeName).get(key);
+r.onsuccess=()=>resolve(r.result);
 r.onerror=()=>reject(r.error);
 });
 }
 
-function store(name,mode='readonly'){
-return db.transaction(name,mode).objectStore(name);
-}
-
-function getItem(name,key){
-return new Promise((res,rej)=>{
-let r=store(name).get(key);
-r.onsuccess=()=>res(r.result);
-r.onerror=()=>rej(r.error);
+function put(storeName,obj){
+return new Promise((resolve,reject)=>{
+let r=db.transaction(storeName,"readwrite").objectStore(storeName).put(obj);
+r.onsuccess=()=>resolve();
+r.onerror=()=>reject(r.error);
 });
 }
 
-function putItem(name,obj){
-return new Promise((res,rej)=>{
-let r=store(name,'readwrite').put(obj);
-r.onsuccess=()=>res(r.result);
-r.onerror=()=>rej(r.error);
-});
-}
-
-function getAll(name){
-return new Promise((res,rej)=>{
-let r=store(name).getAll();
-r.onsuccess=()=>res(r.result);
-r.onerror=()=>rej(r.error);
-});
-}
-
-function deleteItem(name,key){
-return new Promise((res,rej)=>{
-let r=store(name,'readwrite').delete(key);
-r.onsuccess=()=>res();
-r.onerror=()=>rej(r.error);
+function all(storeName){
+return new Promise((resolve,reject)=>{
+let r=db.transaction(storeName).objectStore(storeName).getAll();
+r.onsuccess=()=>resolve(r.result);
+r.onerror=()=>reject(r.error);
 });
 }
 
 async function readExcel(file){
-let buf=await file.arrayBuffer();
-let wb=XLSX.read(buf,{type:'array',cellDates:false});
-let ws=wb.Sheets[wb.SheetNames[0]];
-let arr=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});
-let hi=-1,headers=[];
-for(let i=0;i<Math.min(arr.length,40);i++){
-let h=arr[i].map(x=>String(x??'').trim());
-if(findCol(h,'code')>=0){hi=i;headers=h;break;}
+const buffer=await file.arrayBuffer();
+const wb=XLSX.read(buffer,{type:"array"});
+const sheet=wb.Sheets[wb.SheetNames[0]];
+const arr=XLSX.utils.sheet_to_json(sheet,{header:1,defval:""});
+let headerRow=-1,headers=[];
+
+for(let i=0;i<Math.min(arr.length,50);i++){
+let h=arr[i].map(text);
+if(findIndex(h,"code")>=0){
+headerRow=i;
+headers=h;
+break;
 }
-if(hi<0)throw new Error(file.name+': पहली 40 पंक्तियों में Work Code / कार्य कोड कॉलम नहीं मिला।');
-return{
+}
+if(headerRow<0)throw Error(file.name+" में Work Code कॉलम नहीं मिला।");
+
+return {
 headers,
-rows:arr.slice(hi+1).filter(r=>r.some(x=>String(x??'').trim()!=='')),
+rows:arr.slice(headerRow+1).filter(r=>r.some(x=>text(x)!=="")),
 fileName:file.name
 };
 }
 
-function mapRows(data,source){
-let h=data.headers,ix={};
-Object.keys(aliases).forEach(k=>ix[k]=findCol(h,k));
-return data.rows.map(r=>({
-code:String(val(r,ix.code)).trim(),
-name:String(val(r,ix.name)).trim(),
-gp:String(val(r,ix.gp)).trim(),
-sector:String(val(r,ix.sector)).trim(),
-engineer:String(val(r,ix.engineer)).trim(),
-sanction:num(val(r,ix.sanction)),
-bookFy:num(val(r,ix.bookFy)),
-paidFy:num(val(r,ix.paidFy)),
-bookSince:num(val(r,ix.bookSince)),
-paidSince:num(val(r,ix.paidSince)),
-mandays:num(val(r,ix.mandays)),
-source
-})).filter(x=>x.code);
+function mapFile(data,source){
+let indexes={};
+Object.keys(ALIASES).forEach(k=>indexes[k]=findIndex(data.headers,k));
+
+return data.rows.map(row=>{
+let o={source};
+Object.keys(ALIASES).forEach(k=>o[k]=readValue(row,indexes[k]));
+
+o.code=text(o.code);
+if(!o.code)return null;
+
+["sanctionWages","sanctionMaterial","sanctionTotal",
+"bookFyWages","bookFyMaterial","paidFyWages","paidFyMaterial",
+"bookSinceWages","bookSinceMaterial","paidSinceWages","paidSinceMaterial",
+"mandays","fyMandays"].forEach(k=>o[k]=number(o[k]));
+
+return o;
+}).filter(Boolean);
 }
 
-function mergeData(nRows,vRows){
-let m=new Map();
-for(let x of [...nRows,...vRows]){
-let k=x.code.trim().toUpperCase();
-if(!m.has(k)){
-m.set(k,{
-code:x.code,name:x.name,gp:x.gp,sector:x.sector,engineer:x.engineer,
-sanction:0,bookFy:0,paidFy:0,bookSince:0,paidSince:0,mandays:0,sources:[]
-});
+function mergeRows(nrega,vb){
+let map=new Map();
+
+for(let x of [...nrega,...vb]){
+let key=text(x.code).toUpperCase();
+if(!map.has(key)){
+let obj={};
+COLS.forEach(c=>obj[c[1]]="");
+obj.code=x.code;
+obj.cluster=x.cluster;
+obj.engineer=x.engineer;
+obj.panchayat=x.panchayat;
+obj.year=x.year;
+obj.name=x.name;
+obj.category=x.category;
+obj.agency=x.agency;
+obj.sanctionWages=0;
+obj.sanctionMaterial=0;
+obj.sanctionTotal=0;
+obj.bookFyWages=0;
+obj.bookFyMaterial=0;
+obj.paidFyWages=0;
+obj.paidFyMaterial=0;
+obj.bookSinceWages=0;
+obj.bookSinceMaterial=0;
+obj.paidSinceWages=0;
+obj.paidSinceMaterial=0;
+obj.mandays=0;
+obj.fyMandays=0;
+obj.startDate=x.startDate;
+obj.status=x.status;
+obj.vbWork="";
+obj.jcn=x.jcn;
+obj.sources=[];
+map.set(key,obj);
 }
-let o=m.get(k);
-if(!o.name&&x.name)o.name=x.name;
-if(!o.gp&&x.gp)o.gp=x.gp;
-if(!o.sector&&x.sector)o.sector=x.sector;
-if(!o.engineer&&x.engineer)o.engineer=x.engineer;
-o.sanction=Math.max(o.sanction,x.sanction);
-o.bookFy+=x.bookFy;
-o.paidFy+=x.paidFy;
-o.bookSince+=x.bookSince;
-o.paidSince+=x.paidSince;
-o.mandays+=x.mandays;
+
+let o=map.get(key);
+
+["cluster","engineer","panchayat","year","name","category","agency","startDate","status","jcn"].forEach(k=>{
+if(!o[k]&&x[k])o[k]=x[k];
+});
+
+// Sanction राशि एक बार: दोनों स्रोतों में उपलब्ध राशि में से अधिक राशि
+["sanctionWages","sanctionMaterial","sanctionTotal"].forEach(k=>{
+o[k]=Math.max(o[k]||0,x[k]||0);
+});
+
+// बुकिंग, भुगतान और मानव दिवस दोनों स्रोतों से जोड़े जाएँगे
+["bookFyWages","bookFyMaterial","paidFyWages","paidFyMaterial",
+"bookSinceWages","bookSinceMaterial","paidSinceWages","paidSinceMaterial",
+"mandays","fyMandays"].forEach(k=>{
+o[k]+=x[k]||0;
+});
+
+if(text(x.vbWork).toUpperCase()==="YES"||x.source==="VBGRAMG")o.vbWork="Yes";
 if(!o.sources.includes(x.source))o.sources.push(x.source);
 }
-return [...m.values()].sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));
+
+let rows=[...map.values()];
+rows.forEach((x,i)=>x.sno=i+1);
+return rows;
 }
 
-function fmt(n){
-return Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+function sum(rows,key){
+return rows.reduce((a,x)=>a+number(x[key]),0);
 }
 
-function sum(rows,k){
-return rows.reduce((a,x)=>a+(Number(x[k])||0),0);
+function money(v){
+return number(v).toLocaleString("en-IN",{maximumFractionDigits:2});
 }
 
-function aggregate(rows,key){
-let m=new Map();
+function totalSanction(x){
+return number(x.sanctionTotal)||number(x.sanctionWages)+number(x.sanctionMaterial);
+}
+
+function totalBooked(x){
+return number(x.bookSinceWages)+number(x.bookSinceMaterial);
+}
+
+function totalPaid(x){
+return number(x.paidSinceWages)+number(x.paidSinceMaterial);
+}
+
+function groupRows(rows,keys){
+let map=new Map();
 rows.forEach(x=>{
-let k=x[key]||'माहिती उपलब्ध नहीं';
-if(!m.has(k)){
-m.set(k,{group:k,works:0,sanction:0,bookFy:0,paidFy:0,bookSince:0,paidSince:0,mandays:0});
+let id=keys.map(k=>text(x[k])).join("||");
+if(!map.has(id)){
+let o={};
+keys.forEach(k=>o[k]=x[k]);
+o.works=0;
+o.mandays=0;
+o.sanction=0;
+o.paid=0;
+o.categories={};
+CATEGORIES.forEach(c=>o.categories[c]=0);
+map.set(id,o);
 }
-let o=m.get(k);
+let o=map.get(id);
 o.works++;
-['sanction','bookFy','paidFy','bookSince','paidSince','mandays'].forEach(f=>o[f]+=x[f]);
+o.mandays+=number(x.mandays);
+o.sanction+=totalSanction(x);
+o.paid+=totalPaid(x);
+if(Object.prototype.hasOwnProperty.call(o.categories,x.category))o.categories[x.category]++;
 });
-return [...m.values()].sort((a,b)=>a.group.localeCompare(b.group,'hi'));
+return [...map.values()].sort((a,b)=>{
+let ka=keys.map(k=>a[k]).join(" ");
+let kb=keys.map(k=>b[k]).join(" ");
+return ka.localeCompare(kb,"en");
+});
+}
+
+function summaryColumns(){
+return [
+"कुल कार्य",
+...CATEGORIES,
+"कुल मानव दिवस",
+"कुल स्वीकृत राशि",
+"कुल भुगतान (Since Inception)"
+];
+}
+
+function renderSummary(rows,keys){
+let data=groupRows(rows,keys);
+let headers=[...keys.map(k=>({key:k,label:k==="cluster"?"CLUSTER":k==="engineer"?"SUB ENG":"Panchayat"})),
+{key:"works",label:"कुल कार्य"},
+...CATEGORIES.map(c=>({key:"cat:"+c,label:c})),
+{key:"mandays",label:"कुल मानव दिवस"},
+{key:"sanction",label:"कुल स्वीकृत राशि"},
+{key:"paid",label:"कुल भुगतान (Since Inception)"}
+];
+
+let html="<table><thead><tr>"+headers.map(h=>"<th>"+h.label+"</th>").join("")+"</tr></thead><tbody>";
+data.forEach(x=>{
+html+="<tr>"+headers.map(h=>{
+let v=h.key.startsWith("cat:")?x.categories[h.key.slice(4)]:x[h.key];
+return "<td>"+(typeof v==="number"?money(v):text(v))+"</td>";
+}).join("")+"</tr>";
+});
+html+="</tbody></table>";
+return html;
+}
+
+function renderMain(rows){
+let html="<table><thead><tr>"+COLS.map(c=>"<th>"+c[0]+"</th>").join("")+"</tr></thead><tbody>";
+rows.forEach(x=>{
+html+="<tr>"+COLS.map(c=>{
+let k=c[1],v=x[k];
+if(["sanctionWages","sanctionMaterial","sanctionTotal","bookFyWages","bookFyMaterial","paidFyWages","paidFyMaterial","bookSinceWages","bookSinceMaterial","paidSinceWages","paidSinceMaterial"].includes(k))v=money(v);
+return "<td>"+text(v)+"</td>";
+}).join("")+"</tr>";
+});
+html+="</tbody></table>";
+return html;
 }
 
 function render(){
-let rows=currentRows;
-let q=$('searchBox').value.trim().toLowerCase();
-if(q)rows=rows.filter(x=>[x.code,x.name,x.gp,x.sector,x.engineer].join(' ').toLowerCase().includes(q));
-
-let kpis=[
-['कुल कार्य',currentRows.length],
-['कुल स्वीकृत राशि',fmt(sum(currentRows,'sanction'))],
-['चालू वर्ष बुक',fmt(sum(currentRows,'bookFy'))],
-['चालू वर्ष भुगतान',fmt(sum(currentRows,'paidFy'))],
-['प्रारंभ से बुक',fmt(sum(currentRows,'bookSince'))],
-['प्रारंभ से भुगतान',fmt(sum(currentRows,'paidSince'))],
-['कुल मानव दिवस',fmt(sum(currentRows,'mandays'))]
-];
-
-$('kpis').innerHTML=kpis.map(([a,b])=>`<div class="kpi"><small>${a}</small><strong>${b}</strong></div>`).join('');
-
-let data=activeTab==='works'?rows:aggregate(rows,activeTab==='panchayat'?'gp':activeTab==='sector'?'sector':'engineer');
-
-let cols=activeTab==='works'
-?[
-['Work Code','code'],['कार्य का नाम','name'],['ग्राम पंचायत','gp'],
-['सेक्टर','sector'],['उपयंत्री','engineer'],['स्वीकृत राशि','sanction'],
-['चालू वर्ष बुक','bookFy'],['चालू वर्ष भुगतान','paidFy'],
-['प्रारंभ से बुक','bookSince'],['प्रारंभ से भुगतान','paidSince'],
-['मानव दिवस','mandays'],['स्रोत','sources']
-]
-:[
-['समूह','group'],['कुल कार्य','works'],['स्वीकृत राशि','sanction'],
-['चालू वर्ष बुक','bookFy'],['चालू वर्ष भुगतान','paidFy'],
-['प्रारंभ से बुक','bookSince'],['प्रारंभ से भुगतान','paidSince'],
-['मानव दिवस','mandays']
-];
-
-let html='<table><thead><tr>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr></thead><tbody>';
-
-if(!data.length){
-html+='<tr><td colspan="'+cols.length+'" class="empty">कोई रिकॉर्ड नहीं मिला</td></tr>';
-}else{
-data.forEach(x=>{
-html+='<tr>'+cols.map(c=>`<td>${c[1]==='sanction'||['bookFy','paidFy','bookSince','paidSince','mandays'].includes(c[1])?fmt(x[c[1]]):c[1]==='sources'?(x.sources||[]).join(' + '):(x[c[1]]??'')}</td>`).join('')+'</tr>';
+let q=$("search").value.trim().toLowerCase();
+let rows=currentRows.filter(x=>{
+if(!q)return true;
+return [x.code,x.name,x.cluster,x.engineer,x.panchayat,x.category].join(" ").toLowerCase().includes(q);
 });
-}
-html+='</tbody></table>';
-$('reportTable').innerHTML=html;
+
+let html="";
+if(currentView==="main")html=renderMain(rows);
+if(currentView==="cluster")html=renderSummary(rows,["cluster","engineer"]);
+if(currentView==="panchayat")html=renderSummary(rows,["cluster","engineer","panchayat"]);
+if(currentView==="compare")html=$("comparison").innerHTML||"तुलना रिपोर्ट बनाएँ।";
+
+$("reportTable").innerHTML=html||"<div style='padding:20px'>डेटा उपलब्ध नहीं है।</div>";
+
+let k=[
+["कुल कार्य",currentRows.length],
+["कुल मानव दिवस",money(sum(currentRows,"mandays"))],
+["Current FY Mandays",money(sum(currentRows,"fyMandays"))],
+["कुल स्वीकृत राशि",money(currentRows.reduce((a,x)=>a+totalSanction(x),0))],
+["Booked Since Inception",money(currentRows.reduce((a,x)=>a+totalBooked(x),0))],
+["Paid Since Inception",money(currentRows.reduce((a,x)=>a+totalPaid(x),0))]
+];
+$("kpis").innerHTML=k.map(x=>"<div class='kpi'><small>"+x[0]+"</small><strong>"+x[1]+"</strong></div>").join("");
 }
 
-function makeSnapshotId(){
-return 'r_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+function downloadExcel(){
+if(!currentRows.length)return alert("पहले रिपोर्ट बनाएँ।");
+let wb=XLSX.utils.book_new();
+
+let main=currentRows.map(x=>{
+let o={};
+COLS.forEach(c=>o[c[0]]=x[c[1]]);
+return o;
+});
+XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(main),"Main Suchi");
+
+let cluster=groupRows(currentRows,["cluster","engineer"]).map(x=>{
+let o={CLUSTER:x.cluster,"SUB ENG":x.engineer,"कुल कार्य":x.works};
+CATEGORIES.forEach(c=>o[c]=x.categories[c]);
+o["कुल मानव दिवस"]=x.mandays;
+o["कुल स्वीकृत राशि"]=x.sanction;
+o["कुल भुगतान (Since Inception)"]=x.paid;
+return o;
+});
+XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(cluster),"CLUSTER SUMMARY");
+
+let gp=groupRows(currentRows,["cluster","engineer","panchayat"]).map(x=>{
+let o={CLUSTER:x.cluster,"SUB ENG":x.engineer,"Panchayat":x.panchayat,"कुल कार्य":x.works};
+o["कुल मानव दिवस"]=x.mandays;
+o["कुल स्वीकृत राशि"]=x.sanction;
+o["कुल भुगतान"]=x.paid;
+CATEGORIES.forEach(c=>o[c]=x.categories[c]);
+return o;
+});
+XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(gp),"PANCHAYAT SUMMARY");
+
+let cat=groupRows(currentRows,["category"]).map(x=>({
+"Work Category":x.category,"कुल कार्य":x.works,
+"कुल मानव दिवस":x.mandays,"कुल स्वीकृत राशि":x.sanction,
+"कुल भुगतान":x.paid
+}));
+XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(cat),"CATEGORY SUMMARY");
+
+if(comparisonRows.length){
+XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(comparisonRows),"COMPARISON");
+}
+XLSX.writeFile(wb,"MASIK_BAITHAK_"+(currentDate||"REPORT")+".xlsx");
 }
 
 async function refreshHistory(){
-let all=await getAll('reports');
-all.sort((a,b)=>b.createdAt-a.createdAt);
-$('historySelect').innerHTML='<option value="">कोई पुरानी रिपोर्ट नहीं</option>'+all.map(x=>`<option value="${x.id}">${x.date} — ${x.rows.length} कार्य</option>`).join('');
+let reports=await all("reports");
+reports.sort((a,b)=>b.createdAt-a.createdAt);
+$("oldReport").innerHTML='<option value="">रिपोर्ट चुनें</option>'+
+reports.map(x=>'<option value="'+x.id+'">'+x.date+' ('+x.rows.length+' कार्य)</option>').join("");
 }
 
-async function createReport(){
-let nf=$('nregaFile').files[0],vf=$('vbFile').files[0];
-if(!nf&&!vf){
-$('uploadStatus').textContent='कृपया NREGA या VBGRAMG की Excel फाइल चुनें।';
-return;
-}
+async function makeReport(){
 try{
-$('makeReport').disabled=true;
-$('uploadStatus').textContent='Excel पढ़ी जा रही है...';
-let nData=null,vData=null;
+$("makeBtn").disabled=true;
+let nf=$("nregaFile").files[0],vf=$("vbFile").files[0];
 
-if(nf)nData=await readExcel(nf);
+let nd=nf?await readExcel(nf):null;
+let vd=vf?await readExcel(vf):null;
+
+if(nd)await put("files",{key:"nrega",data:nd});
 else{
-let saved=await getItem('files','nrega');
-if(saved)nData=saved.data;
+let old=await get("files","nrega");
+nd=old?.data||null;
 }
 
-if(vf)vData=await readExcel(vf);
+if(vd)await put("files",{key:"vb",data:vd});
 else{
-let saved=await getItem('files','vbgramg');
-if(saved)vData=saved.data;
+let old=await get("files","vb");
+vd=old?.data||null;
 }
 
-if(!nData&&!vData)throw new Error('कोई डेटा उपलब्ध नहीं।');
+if(!nd&&!vd)throw Error("कम से कम एक Excel फाइल अपलोड करें।");
 
-let nr=nData?mapRows(nData,'NREGA'):[];
-let vr=vData?mapRows(vData,'VBGRAMG'):[];
-currentRows=mergeData(nr,vr);
+let nr=nd?mapFile(nd,"NREGA"):[];
+let vr=vd?mapFile(vd,"VBGRAMG"):[];
+currentRows=mergeRows(nr,vr);
+if(!currentRows.length)throw Error("कोई Work Code रिकॉर्ड नहीं मिला।");
 
-if(!currentRows.length)throw new Error('Work Code वाला कोई डेटा रिकॉर्ड नहीं मिला।');
-
-if(nData&&nf)await putItem('files',{key:'nrega',data:nData,fileName:nf.name,savedAt:Date.now()});
-if(vData&&vf)await putItem('files',{key:'vbgramg',data:vData,fileName:vf.name,savedAt:Date.now()});
-
-let date=$('reportDate').value||new Date().toISOString().slice(0,10);
-currentMeta={
-date,
-nrega:nData?.fileName||nf?.name||'पहले से सुरक्षित NREGA',
-vbgramg:vData?.fileName||vf?.name||'पहले से सुरक्षित VBGRAMG'
+currentDate=$("reportDate").value||new Date().toISOString().slice(0,10);
+let report={
+id:"R"+Date.now(),
+date:currentDate,
+createdAt:Date.now(),
+rows:currentRows,
+nregaCount:nr.length,
+vbCount:vr.length
 };
-
-let snap={
-id:makeSnapshotId(),date,createdAt:Date.now(),
-meta:currentMeta,rows:currentRows
-};
-
-await putItem('reports',snap);
-lastSnapshotId=snap.id;
-$('currentReportLabel').value=date+' | '+currentRows.length+' कार्य';
-
-$('uploadStatus').textContent=
-`रिपोर्ट सफलतापूर्वक बनाई और हिस्ट्री में सेव की गई।
-NREGA रिकॉर्ड: ${nr.length}
-VBGRAMG रिकॉर्ड: ${vr.length}
-मर्ज के बाद कुल Work Code: ${currentRows.length}
-NREGA फाइल अगली बार न देने पर सुरक्षित डेटा उपयोग होगा।`;
-
-await refreshHistory();
+await put("reports",report);
+comparisonRows=[];
+$("comparison").innerHTML="";
 render();
+await refreshHistory();
+
+$("status").textContent=
+"रिपोर्ट सफलतापूर्वक सेव हुई।\n"+
+"NREGA रिकॉर्ड: "+nr.length+
+"\nVBGRAMG रिकॉर्ड: "+vr.length+
+"\nमर्ज के बाद कुल Work Code: "+currentRows.length+
+"\nरिपोर्ट दिनांक: "+currentDate+
+"\n\nध्यान दें: Cluster और Sub Engineer के लिए Excel में CLUSTER और SUB ENG कॉलम होने चाहिए।";
 
 }catch(e){
-$('uploadStatus').textContent='त्रुटि: '+e.message;
+$("status").textContent="त्रुटि: "+e.message;
 }finally{
-$('makeReport').disabled=false;
+$("makeBtn").disabled=false;
 }
 }
 
-function compareSnapshots(oldSnap,newRows){
-let old=oldSnap.rows;
-let oldMap=new Map(old.map(x=>[x.code.toUpperCase(),x]));
-let newMap=new Map(newRows.map(x=>[x.code.toUpperCase(),x]));
-let newWorks=0,completed=0;
+async function loadLatest(){
+let reports=await all("reports");
+reports.sort((a,b)=>b.createdAt-a.createdAt);
+if(!reports.length)return alert("कोई सेव रिपोर्ट नहीं है।");
+let r=reports[0];
+currentRows=r.rows;
+currentDate=r.date;
+render();
+$("status").textContent="रिपोर्ट खोली गई: "+r.date;
+}
 
-newMap.forEach((v,k)=>{if(!oldMap.has(k))newWorks++;});
-oldMap.forEach((v,k)=>{if(!newMap.has(k))completed++;});
+async function compareReport(){
+let id=$("oldReport").value;
+if(!id)return alert("पुरानी रिपोर्ट चुनें।");
+let old=await get("reports",id);
+if(!old)return alert("रिपोर्ट नहीं मिली।");
+if(!currentRows.length)return alert("पहले वर्तमान रिपोर्ट बनाएँ या खोलें।");
 
-let fields=['sanction','bookFy','paidFy','bookSince','paidSince','mandays'];
-let labels={
-sanction:'स्वीकृत राशि',
-bookFy:'चालू वर्ष बुक',
-paidFy:'चालू वर्ष भुगतान',
-bookSince:'प्रारंभ से बुक',
-paidSince:'प्रारंभ से भुगतान',
-mandays:'मानव दिवस'
-};
+let oldMap=new Map(old.rows.map(x=>[x.code.toUpperCase(),x]));
+let newMap=new Map(currentRows.map(x=>[x.code.toUpperCase(),x]));
+let newCount=0,removed=0;
+newMap.forEach((v,k)=>{if(!oldMap.has(k))newCount++;});
+oldMap.forEach((v,k)=>{if(!newMap.has(k))removed++;});
 
-let html=`
-<div class="cards">
-<div class="kpi"><small>पुराने कुल कार्य</small><strong>${old.length}</strong></div>
-<div class="kpi"><small>नए कुल कार्य</small><strong>${newRows.length}</strong></div>
-<div class="kpi"><small>नए कार्य</small><strong>${newWorks}</strong></div>
-<div class="kpi"><small>वर्तमान सूची से हटे कार्य</small><strong>${completed}</strong></div>
-</div>
-<div class="tablewrap" style="margin-top:12px">
-<table>
-<thead><tr><th>मापदंड</th><th>पुरानी रिपोर्ट</th><th>नई रिपोर्ट</th><th>अंतर</th></tr></thead>
-<tbody>`;
+let metrics=[
+["कुल कार्य",x=>1],
+["कुल मानव दिवस",x=>number(x.mandays)],
+["कुल स्वीकृत राशि",x=>totalSanction(x)],
+["Booked Since Inception",x=>totalBooked(x)],
+["Paid Since Inception",x=>totalPaid(x)]
+];
 
-fields.forEach(f=>{
-let a=sum(old,f),b=sum(newRows,f);
-html+=`<tr><td>${labels[f]}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td class="${b-a<0?'danger':''}">${fmt(b-a)}</td></tr>`;
+let html="<div class='kpis'>"+
+"<div class='kpi'><small>पुराने कार्य</small><strong>"+old.rows.length+"</strong></div>"+
+"<div class='kpi'><small>वर्तमान कार्य</small><strong>"+currentRows.length+"</strong></div>"+
+"<div class='kpi'><small>नए Work Code</small><strong>"+newCount+"</strong></div>"+
+"<div class='kpi'><small>नई सूची में अनुपस्थित</small><strong>"+removed+"</strong></div></div>";
+
+html+="<div class='tablewrap' style='margin-top:12px'><table><thead><tr><th>मापदंड</th><th>पुरानी रिपोर्ट</th><th>नई रिपोर्ट</th><th>अंतर</th></tr></thead><tbody>";
+
+comparisonRows=[];
+metrics.forEach(([label,fn])=>{
+let a=old.rows.reduce((s,x)=>s+fn(x),0);
+let b=currentRows.reduce((s,x)=>s+fn(x),0);
+let diff=b-a;
+comparisonRows.push({मापदंड:label,"पुरानी रिपोर्ट":a,"नई रिपोर्ट":b,"अंतर":diff});
+html+="<tr><td>"+label+"</td><td>"+money(a)+"</td><td>"+money(b)+"</td><td>"+money(diff)+"</td></tr>";
 });
+html+="</tbody></table></div><p class='note'>नई सूची में अनुपस्थित Work Code को स्वतः पूर्ण कार्य नहीं माना गया है।</p>";
 
-html+='</tbody></table></div><p class="hint">ध्यान दें: सूची से हटे कार्य को अपने आप पूर्ण घोषित नहीं किया गया है। यह केवल पुरानी सूची में मौजूद और नई सूची में अनुपस्थित Work Code की संख्या है।</p>';
-$('compareArea').innerHTML=html;
+$("comparison").innerHTML=html;
+currentView="compare";
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view==="compare"));
+render();
 }
 
-async function compare(){
-let id=$('historySelect').value;
-if(!id){
-$('compareArea').textContent='तुलना के लिए पुरानी रिपोर्ट चुनें।';
-return;
-}
-let old=await getItem('reports',id);
-if(!currentRows.length){
-$('compareArea').textContent='पहले नई रिपोर्ट बनाएँ।';
-return;
-}
-compareSnapshots(old,currentRows);
-}
-
-function download(){
-if(!currentRows.length){
-alert('पहले रिपोर्ट बनाएँ।');
-return;
-}
-
-let ws=XLSX.utils.json_to_sheet(currentRows.map(x=>({
-'Work Code':x.code,
-'कार्य का नाम':x.name,
-'ग्राम पंचायत':x.gp,
-'सेक्टर':x.sector,
-'उपयंत्री':x.engineer,
-'स्वीकृत राशि':x.sanction,
-'चालू वर्ष बुक':x.bookFy,
-'चालू वर्ष भुगतान':x.paidFy,
-'प्रारंभ से बुक':x.bookSince,
-'प्रारंभ से भुगतान':x.paidSince,
-'मानव दिवस':x.mandays,
-'डेटा स्रोत':x.sources.join(' + ')
-})));
-
-let wb=XLSX.utils.book_new();
-XLSX.utils.book_append_sheet(wb,ws,'Work Report');
-
-let summary=XLSX.utils.json_to_sheet(aggregate(currentRows,'gp').map(x=>({
-'ग्राम पंचायत':x.group,
-'कुल कार्य':x.works,
-'स्वीकृत राशि':x.sanction,
-'चालू वर्ष बुक':x.bookFy,
-'चालू वर्ष भुगतान':x.paidFy,
-'प्रारंभ से बुक':x.bookSince,
-'प्रारंभ से भुगतान':x.paidSince,
-'मानव दिवस':x.mandays
-})));
-
-XLSX.utils.book_append_sheet(wb,summary,'Panchayat Summary');
-XLSX.writeFile(wb,`MASIK_BAITHAK_${currentMeta?.date||'Report'}.xlsx`);
-}
-
-async function deleteHistory(){
-let id=$('historySelect').value;
-if(!id)return alert('पहले हिस्ट्री चुनें।');
-if(!confirm('क्या चुनी हुई रिपोर्ट हिस्ट्री हटानी है?'))return;
-await deleteItem('reports',id);
-await refreshHistory();
-$('compareArea').textContent='चयनित रिपोर्ट हटा दी गई।';
-}
-
-$('makeReport').addEventListener('click',createReport);
-$('compareBtn').addEventListener('click',compare);
-$('downloadExcel').addEventListener('click',download);
-$('deleteHistoryBtn').addEventListener('click',deleteHistory);
-$('searchBox').addEventListener('input',render);
-$('clearInputs').addEventListener('click',()=>{
-$('nregaFile').value='';
-$('vbFile').value='';
-});
-
-document.querySelectorAll('.tab').forEach(b=>{
-b.addEventListener('click',()=>{
-document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-b.classList.add('active');
-activeTab=b.dataset.tab;
+document.querySelectorAll(".tab").forEach(b=>{
+b.addEventListener("click",()=>{
+currentView=b.dataset.view;
+document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
 render();
 });
 });
+
+$("makeBtn").onclick=makeReport;
+$("loadBtn").onclick=loadLatest;
+$("excelBtn").onclick=downloadExcel;
+$("compareBtn").onclick=compareReport;
+$("search").oninput=render;
 
 (async()=>{
 try{
 await openDB();
 await refreshHistory();
-let n=await getItem('files','nrega');
-let v=await getItem('files','vbgramg');
-$('uploadStatus').textContent=
-'प्रोग्राम तैयार है।\nसुरक्षित NREGA: '+(n?n.fileName:'नहीं')+
-'\nसुरक्षित VBGRAMG: '+(v?v.fileName:'नहीं')+
-'\nनई रिपोर्ट बनाने के लिए फाइल चुनें।';
+$("status").textContent="प्रोग्राम तैयार है। NREGA और VBGRAMG Excel चुनें।";
 }catch(e){
-$('uploadStatus').textContent='ब्राउज़र में IndexedDB उपलब्ध नहीं है: '+e.message;
+$("status").textContent="ब्राउज़र डेटाबेस त्रुटि: "+e.message;
 }
 })();
 </script>
