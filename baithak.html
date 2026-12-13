@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MASIK BAITHAK - Biaora Work Report</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Arial,"Noto Sans Devanagari",sans-serif}
@@ -22,7 +23,7 @@ button{border:0;border-radius:8px;padding:10px 14px;margin:4px 3px 4px 0;backgro
 button.green{background:#16845b}
 button.gray{background:#475569}
 button.red{background:#b91c1c}
-button:disabled{opacity:.5}
+button:disabled{opacity:.5;cursor:not-allowed}
 .status{background:#eff6ff;border-radius:8px;padding:11px;margin-top:10px;white-space:pre-wrap;font-size:13px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .kpi{padding:13px;border:1px solid #dce3ed;border-radius:9px;background:#f8fafc}
@@ -41,6 +42,7 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 @media(max-width:600px){header h1{font-size:21px}}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -52,26 +54,33 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 
 <section class="card">
 <h2>1. Excel डेटा अपलोड</h2>
+
 <div class="grid">
 <div>
-<label>NREGA Excel</label>
+<label>NREGA Excel (FIXED)</label>
 <input type="file" id="nregaFile" accept=".xlsx,.xls,.csv">
 </div>
+
 <div>
-<label>VBGRAMG Excel</label>
+<label>VBGRAMG Excel (मासिक अपडेट)</label>
 <input type="file" id="vbFile" accept=".xlsx,.xls,.csv">
 </div>
+
 <div>
 <label>रिपोर्ट दिनांक</label>
 <input type="date" id="reportDate">
 </div>
 </div>
+
 <button id="makeBtn">मर्ज करके रिपोर्ट बनाएँ और सेव करें</button>
 <button class="gray" id="loadBtn">पिछली रिपोर्ट खोलें</button>
+
 <div id="status" class="status">Excel फाइल चुनें।</div>
+
 <p class="note">
 NREGA का डेटा FIXED रहेगा और VBGRAMG का डेटा हर माह अपडेट किया जा सकेगा।
-एक ही Work Code की स्वीकृत राशि एक बार गिनी जाएगी। Booked, Paid और Mandays दोनों स्रोतों से जोड़े जाएँगे।
+एक ही Work Code की स्वीकृत राशि एक बार गिनी जाएगी।
+Booked, Paid और Mandays दोनों स्रोतों से जोड़े जाएँगे।
 </p>
 </section>
 
@@ -84,6 +93,7 @@ NREGA का डेटा FIXED रहेगा और VBGRAMG का डेट�
 
 <section class="card">
 <h2>3. रिपोर्ट देखें</h2>
+
 <div class="tabs">
 <button class="tab active" data-view="main">Main Suchi</button>
 <button class="tab" data-view="cluster">Cluster / Sub Eng</button>
@@ -96,6 +106,7 @@ NREGA का डेटा FIXED रहेगा और VBGRAMG का डेट�
 <label>रिपोर्ट में खोजें</label>
 <input id="search" placeholder="Cluster / Sub Eng / पंचायत / Work Code">
 </div>
+
 <div>
 <label>Excel डाउनलोड</label>
 <button class="green" id="excelBtn">सभी रिपोर्ट Excel में डाउनलोड करें</button>
@@ -109,6 +120,7 @@ NREGA का डेटा FIXED रहेगा और VBGRAMG का डेट�
 
 <section class="card">
 <h2>4. पुरानी रिपोर्ट से तुलना</h2>
+
 <div class="grid">
 <div>
 <label>पुरानी रिपोर्ट चुनें</label>
@@ -116,25 +128,37 @@ NREGA का डेटा FIXED रहेगा और VBGRAMG का डेट�
 <option value="">रिपोर्ट चुनें</option>
 </select>
 </div>
+
 <div>
 <label>तुलना करें</label>
 <button id="compareBtn">तुलना रिपोर्ट बनाएँ</button>
 </div>
 </div>
+
 <div id="comparison" style="margin-top:12px"></div>
 </section>
 
 </main>
+
 <footer>MASIK BAITHAK | GitHub Pages Version</footer>
 
 <script>
+
+// ==================================================
+// 1. GLOBAL VARIABLES
+// ==================================================
+
 const DBNAME="MASIK_BAITHAK_REPORTS";
 const VERSION=1;
+
 let db;
 let currentRows=[];
 let currentDate="";
 let currentView="main";
 let comparisonRows=[];
+
+// मुख्य सुधार: सभी HTML ID को आसानी से प्राप्त करने का फंक्शन
+const $ = id => document.getElementById(id);
 
 const CATEGORIES=[
 "Rural Connectivity",
@@ -171,6 +195,10 @@ const COLS=[
 ["Individual Beneficiary JCN","jcn"]
 ];
 
+// ==================================================
+// 2. COLUMN ALIASES
+// ==================================================
+
 const ALIASES={
 code:["Work Code","Work Code No","कार्य कोड"],
 name:["Work Name","Name of Work","कार्य का नाम"],
@@ -205,19 +233,28 @@ return String(s??"").toLowerCase().replace(/[\s_\-./()ः:]/g,"").trim();
 
 function findIndex(headers,key){
 let names=(ALIASES[key]||[]).map(normalize);
+
 for(let i=0;i<headers.length;i++){
 if(names.includes(normalize(headers[i])))return i;
 }
+
 for(let i=0;i<headers.length;i++){
 let h=normalize(headers[i]);
 if(names.some(n=>n.length>4&&(h.includes(n)||n.includes(h))))return i;
 }
+
 return -1;
 }
 
 function number(v){
 if(typeof v==="number")return Number.isFinite(v)?v:0;
-let n=Number(String(v??"").replace(/[,₹\s]/g,"").replace(/[^0-9.-]/g,""));
+
+let n=Number(
+String(v??"")
+.replace(/[,₹\s]/g,"")
+.replace(/[^0-9.-]/g,"")
+);
+
 return Number.isFinite(n)?n:0;
 }
 
@@ -229,95 +266,188 @@ function readValue(row,idx){
 return idx<0?"":row[idx]??"";
 }
 
+// ==================================================
+// 3. INDEXED DB
+// ==================================================
+
 function openDB(){
 return new Promise((resolve,reject)=>{
+
 let req=indexedDB.open(DBNAME,VERSION);
+
 req.onupgradeneeded=()=>{
 let d=req.result;
-if(!d.objectStoreNames.contains("files"))d.createObjectStore("files",{keyPath:"key"});
-if(!d.objectStoreNames.contains("reports"))d.createObjectStore("reports",{keyPath:"id"});
+
+if(!d.objectStoreNames.contains("files")){
+d.createObjectStore("files",{keyPath:"key"});
+}
+
+if(!d.objectStoreNames.contains("reports")){
+d.createObjectStore("reports",{keyPath:"id"});
+}
 };
-req.onsuccess=()=>{db=req.result;resolve()};
+
+req.onsuccess=()=>{
+db=req.result;
+resolve();
+};
+
 req.onerror=()=>reject(req.error);
+
 });
 }
 
 function get(storeName,key){
 return new Promise((resolve,reject)=>{
+
 let r=db.transaction(storeName).objectStore(storeName).get(key);
+
 r.onsuccess=()=>resolve(r.result);
 r.onerror=()=>reject(r.error);
+
 });
 }
 
 function put(storeName,obj){
 return new Promise((resolve,reject)=>{
+
 let r=db.transaction(storeName,"readwrite").objectStore(storeName).put(obj);
+
 r.onsuccess=()=>resolve();
 r.onerror=()=>reject(r.error);
+
 });
 }
 
 function all(storeName){
 return new Promise((resolve,reject)=>{
+
 let r=db.transaction(storeName).objectStore(storeName).getAll();
+
 r.onsuccess=()=>resolve(r.result);
 r.onerror=()=>reject(r.error);
+
 });
 }
 
+// ==================================================
+// 4. EXCEL READING
+// ==================================================
+
 async function readExcel(file){
+
+if(!window.XLSX){
+throw Error("Excel लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें।");
+}
+
 const buffer=await file.arrayBuffer();
+
 const wb=XLSX.read(buffer,{type:"array"});
+
+if(!wb.SheetNames.length){
+throw Error("Excel में कोई Sheet नहीं मिली।");
+}
+
 const sheet=wb.Sheets[wb.SheetNames[0]];
-const arr=XLSX.utils.sheet_to_json(sheet,{header:1,defval:""});
-let headerRow=-1,headers=[];
+
+const arr=XLSX.utils.sheet_to_json(sheet,{
+header:1,
+defval:""
+});
+
+let headerRow=-1;
+let headers=[];
 
 for(let i=0;i<Math.min(arr.length,50);i++){
+
 let h=arr[i].map(text);
+
 if(findIndex(h,"code")>=0){
 headerRow=i;
 headers=h;
 break;
 }
+
 }
-if(headerRow<0)throw Error(file.name+" में Work Code कॉलम नहीं मिला।");
+
+if(headerRow<0){
+throw Error(file.name+" में Work Code कॉलम नहीं मिला।");
+}
 
 return {
 headers,
 rows:arr.slice(headerRow+1).filter(r=>r.some(x=>text(x)!=="")),
 fileName:file.name
 };
+
 }
+
+// ==================================================
+// 5. EXCEL DATA MAPPING
+// ==================================================
 
 function mapFile(data,source){
+
 let indexes={};
-Object.keys(ALIASES).forEach(k=>indexes[k]=findIndex(data.headers,k));
+
+Object.keys(ALIASES).forEach(k=>{
+indexes[k]=findIndex(data.headers,k);
+});
 
 return data.rows.map(row=>{
+
 let o={source};
-Object.keys(ALIASES).forEach(k=>o[k]=readValue(row,indexes[k]));
+
+Object.keys(ALIASES).forEach(k=>{
+o[k]=readValue(row,indexes[k]);
+});
 
 o.code=text(o.code);
+
 if(!o.code)return null;
 
-["sanctionWages","sanctionMaterial","sanctionTotal",
-"bookFyWages","bookFyMaterial","paidFyWages","paidFyMaterial",
-"bookSinceWages","bookSinceMaterial","paidSinceWages","paidSinceMaterial",
-"mandays","fyMandays"].forEach(k=>o[k]=number(o[k]));
+[
+"sanctionWages",
+"sanctionMaterial",
+"sanctionTotal",
+"bookFyWages",
+"bookFyMaterial",
+"paidFyWages",
+"paidFyMaterial",
+"bookSinceWages",
+"bookSinceMaterial",
+"paidSinceWages",
+"paidSinceMaterial",
+"mandays",
+"fyMandays"
+].forEach(k=>{
+o[k]=number(o[k]);
+});
 
 return o;
+
 }).filter(Boolean);
+
 }
 
+// ==================================================
+// 6. MERGE NREGA + VBGRAMG
+// ==================================================
+
 function mergeRows(nrega,vb){
+
 let map=new Map();
 
 for(let x of [...nrega,...vb]){
+
 let key=text(x.code).toUpperCase();
+
 if(!map.has(key)){
+
 let obj={};
+
 COLS.forEach(c=>obj[c[1]]="");
+
 obj.code=x.code;
 obj.cluster=x.cluster;
 obj.engineer=x.engineer;
@@ -326,64 +456,114 @@ obj.year=x.year;
 obj.name=x.name;
 obj.category=x.category;
 obj.agency=x.agency;
+
 obj.sanctionWages=0;
 obj.sanctionMaterial=0;
 obj.sanctionTotal=0;
+
 obj.bookFyWages=0;
 obj.bookFyMaterial=0;
 obj.paidFyWages=0;
 obj.paidFyMaterial=0;
+
 obj.bookSinceWages=0;
 obj.bookSinceMaterial=0;
 obj.paidSinceWages=0;
 obj.paidSinceMaterial=0;
+
 obj.mandays=0;
 obj.fyMandays=0;
+
 obj.startDate=x.startDate;
 obj.status=x.status;
 obj.vbWork="";
 obj.jcn=x.jcn;
 obj.sources=[];
+
 map.set(key,obj);
+
 }
 
 let o=map.get(key);
 
-["cluster","engineer","panchayat","year","name","category","agency","startDate","status","jcn"].forEach(k=>{
-if(!o[k]&&x[k])o[k]=x[k];
+// खाली जानकारी को दूसरी फाइल से भरना
+[
+"cluster","engineer","panchayat","year",
+"name","category","agency","startDate","status","jcn"
+].forEach(k=>{
+
+if(!o[k]&&x[k]){
+o[k]=x[k];
+}
+
 });
 
-// Sanction राशि एक बार: दोनों स्रोतों में उपलब्ध राशि में से अधिक राशि
-["sanctionWages","sanctionMaterial","sanctionTotal"].forEach(k=>{
+// स्वीकृत राशि दोनों में से अधिक राशि एक बार
+[
+"sanctionWages",
+"sanctionMaterial",
+"sanctionTotal"
+].forEach(k=>{
+
 o[k]=Math.max(o[k]||0,x[k]||0);
+
 });
 
-// बुकिंग, भुगतान और मानव दिवस दोनों स्रोतों से जोड़े जाएँगे
-["bookFyWages","bookFyMaterial","paidFyWages","paidFyMaterial",
-"bookSinceWages","bookSinceMaterial","paidSinceWages","paidSinceMaterial",
-"mandays","fyMandays"].forEach(k=>{
+// Booked, Paid और Mandays दोनों फाइलों से जोड़ना
+[
+"bookFyWages",
+"bookFyMaterial",
+"paidFyWages",
+"paidFyMaterial",
+"bookSinceWages",
+"bookSinceMaterial",
+"paidSinceWages",
+"paidSinceMaterial",
+"mandays",
+"fyMandays"
+].forEach(k=>{
+
 o[k]+=x[k]||0;
+
 });
 
-if(text(x.vbWork).toUpperCase()==="YES"||x.source==="VBGRAMG")o.vbWork="Yes";
-if(!o.sources.includes(x.source))o.sources.push(x.source);
+if(text(x.vbWork).toUpperCase()==="YES"||x.source==="VBGRAMG"){
+o.vbWork="Yes";
+}
+
+if(!o.sources.includes(x.source)){
+o.sources.push(x.source);
+}
+
 }
 
 let rows=[...map.values()];
-rows.forEach((x,i)=>x.sno=i+1);
+
+rows.forEach((x,i)=>{
+x.sno=i+1;
+});
+
 return rows;
+
 }
+
+// ==================================================
+// 7. SUMMARY FUNCTIONS
+// ==================================================
 
 function sum(rows,key){
 return rows.reduce((a,x)=>a+number(x[key]),0);
 }
 
 function money(v){
-return number(v).toLocaleString("en-IN",{maximumFractionDigits:2});
+return number(v).toLocaleString("en-IN",{
+maximumFractionDigits:2
+});
 }
 
 function totalSanction(x){
-return number(x.sanctionTotal)||number(x.sanctionWages)+number(x.sanctionMaterial);
+return number(x.sanctionTotal)||
+(number(x.sanctionWages)+number(x.sanctionMaterial));
 }
 
 function totalBooked(x){
@@ -395,92 +575,185 @@ return number(x.paidSinceWages)+number(x.paidSinceMaterial);
 }
 
 function groupRows(rows,keys){
+
 let map=new Map();
+
 rows.forEach(x=>{
+
 let id=keys.map(k=>text(x[k])).join("||");
+
 if(!map.has(id)){
+
 let o={};
+
 keys.forEach(k=>o[k]=x[k]);
+
 o.works=0;
 o.mandays=0;
 o.sanction=0;
 o.paid=0;
 o.categories={};
-CATEGORIES.forEach(c=>o.categories[c]=0);
+
+CATEGORIES.forEach(c=>{
+o.categories[c]=0;
+});
+
 map.set(id,o);
+
 }
+
 let o=map.get(id);
+
 o.works++;
 o.mandays+=number(x.mandays);
 o.sanction+=totalSanction(x);
 o.paid+=totalPaid(x);
-if(Object.prototype.hasOwnProperty.call(o.categories,x.category))o.categories[x.category]++;
+
+if(Object.prototype.hasOwnProperty.call(o.categories,x.category)){
+o.categories[x.category]++;
+}
+
 });
+
 return [...map.values()].sort((a,b)=>{
+
 let ka=keys.map(k=>a[k]).join(" ");
 let kb=keys.map(k=>b[k]).join(" ");
+
 return ka.localeCompare(kb,"en");
+
 });
+
 }
 
-function summaryColumns(){
-return [
-"कुल कार्य",
-...CATEGORIES,
-"कुल मानव दिवस",
-"कुल स्वीकृत राशि",
-"कुल भुगतान (Since Inception)"
-];
-}
+// ==================================================
+// 8. REPORT DISPLAY
+// ==================================================
 
 function renderSummary(rows,keys){
+
 let data=groupRows(rows,keys);
-let headers=[...keys.map(k=>({key:k,label:k==="cluster"?"CLUSTER":k==="engineer"?"SUB ENG":"Panchayat"})),
+
+let headers=[
+...keys.map(k=>({
+key:k,
+label:k==="cluster"?"CLUSTER":
+k==="engineer"?"SUB ENG":"Panchayat"
+})),
 {key:"works",label:"कुल कार्य"},
-...CATEGORIES.map(c=>({key:"cat:"+c,label:c})),
+...CATEGORIES.map(c=>({
+key:"cat:"+c,
+label:c
+})),
 {key:"mandays",label:"कुल मानव दिवस"},
 {key:"sanction",label:"कुल स्वीकृत राशि"},
 {key:"paid",label:"कुल भुगतान (Since Inception)"}
 ];
 
-let html="<table><thead><tr>"+headers.map(h=>"<th>"+h.label+"</th>").join("")+"</tr></thead><tbody>";
+let html="<table><thead><tr>";
+
+html+=headers.map(h=>"<th>"+h.label+"</th>").join("");
+
+html+="</tr></thead><tbody>";
+
 data.forEach(x=>{
-html+="<tr>"+headers.map(h=>{
-let v=h.key.startsWith("cat:")?x.categories[h.key.slice(4)]:x[h.key];
-return "<td>"+(typeof v==="number"?money(v):text(v))+"</td>";
-}).join("")+"</tr>";
+
+html+="<tr>";
+
+headers.forEach(h=>{
+
+let v=h.key.startsWith("cat:")
+?x.categories[h.key.slice(4)]
+:x[h.key];
+
+html+="<td>"+(typeof v==="number"?money(v):text(v))+"</td>";
+
 });
+
+html+="</tr>";
+
+});
+
 html+="</tbody></table>";
+
 return html;
+
 }
 
 function renderMain(rows){
-let html="<table><thead><tr>"+COLS.map(c=>"<th>"+c[0]+"</th>").join("")+"</tr></thead><tbody>";
+
+let html="<table><thead><tr>";
+
+html+=COLS.map(c=>"<th>"+c[0]+"</th>").join("");
+
+html+="</tr></thead><tbody>";
+
 rows.forEach(x=>{
-html+="<tr>"+COLS.map(c=>{
-let k=c[1],v=x[k];
-if(["sanctionWages","sanctionMaterial","sanctionTotal","bookFyWages","bookFyMaterial","paidFyWages","paidFyMaterial","bookSinceWages","bookSinceMaterial","paidSinceWages","paidSinceMaterial"].includes(k))v=money(v);
-return "<td>"+text(v)+"</td>";
-}).join("")+"</tr>";
+
+html+="<tr>";
+
+COLS.forEach(c=>{
+
+let k=c[1];
+let v=x[k];
+
+if([
+"sanctionWages","sanctionMaterial","sanctionTotal",
+"bookFyWages","bookFyMaterial","paidFyWages","paidFyMaterial",
+"bookSinceWages","bookSinceMaterial",
+"paidSinceWages","paidSinceMaterial"
+].includes(k)){
+v=money(v);
+}
+
+html+="<td>"+text(v)+"</td>";
+
 });
+
+html+="</tr>";
+
+});
+
 html+="</tbody></table>";
+
 return html;
+
 }
 
 function render(){
+
 let q=$("search").value.trim().toLowerCase();
+
 let rows=currentRows.filter(x=>{
+
 if(!q)return true;
-return [x.code,x.name,x.cluster,x.engineer,x.panchayat,x.category].join(" ").toLowerCase().includes(q);
+
+return [
+x.code,x.name,x.cluster,x.engineer,x.panchayat,x.category
+].join(" ").toLowerCase().includes(q);
+
 });
 
 let html="";
-if(currentView==="main")html=renderMain(rows);
-if(currentView==="cluster")html=renderSummary(rows,["cluster","engineer"]);
-if(currentView==="panchayat")html=renderSummary(rows,["cluster","engineer","panchayat"]);
-if(currentView==="compare")html=$("comparison").innerHTML||"तुलना रिपोर्ट बनाएँ।";
 
-$("reportTable").innerHTML=html||"<div style='padding:20px'>डेटा उपलब्ध नहीं है।</div>";
+if(currentView==="main"){
+html=renderMain(rows);
+}
+
+if(currentView==="cluster"){
+html=renderSummary(rows,["cluster","engineer"]);
+}
+
+if(currentView==="panchayat"){
+html=renderSummary(rows,["cluster","engineer","panchayat"]);
+}
+
+if(currentView==="compare"){
+html=$("comparison").innerHTML||"तुलना रिपोर्ट बनाएँ।";
+}
+
+$("reportTable").innerHTML=html||
+"<div style='padding:20px'>डेटा उपलब्ध नहीं है।</div>";
 
 let k=[
 ["कुल कार्य",currentRows.length],
@@ -490,88 +763,205 @@ let k=[
 ["Booked Since Inception",money(currentRows.reduce((a,x)=>a+totalBooked(x),0))],
 ["Paid Since Inception",money(currentRows.reduce((a,x)=>a+totalPaid(x),0))]
 ];
-$("kpis").innerHTML=k.map(x=>"<div class='kpi'><small>"+x[0]+"</small><strong>"+x[1]+"</strong></div>").join("");
+
+$("kpis").innerHTML=k.map(x=>
+"<div class='kpi'><small>"+x[0]+"</small><strong>"+x[1]+"</strong></div>"
+).join("");
+
 }
 
+// ==================================================
+// 9. DOWNLOAD EXCEL
+// ==================================================
+
 function downloadExcel(){
-if(!currentRows.length)return alert("पहले रिपोर्ट बनाएँ।");
+
+if(!currentRows.length){
+return alert("पहले रिपोर्ट बनाएँ।");
+}
+
 let wb=XLSX.utils.book_new();
 
 let main=currentRows.map(x=>{
+
 let o={};
-COLS.forEach(c=>o[c[0]]=x[c[1]]);
-return o;
+
+COLS.forEach(c=>{
+o[c[0]]=x[c[1]];
 });
-XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(main),"Main Suchi");
+
+return o;
+
+});
+
+XLSX.utils.book_append_sheet(
+wb,
+XLSX.utils.json_to_sheet(main),
+"Main Suchi"
+);
 
 let cluster=groupRows(currentRows,["cluster","engineer"]).map(x=>{
-let o={CLUSTER:x.cluster,"SUB ENG":x.engineer,"कुल कार्य":x.works};
-CATEGORIES.forEach(c=>o[c]=x.categories[c]);
+
+let o={
+CLUSTER:x.cluster,
+"SUB ENG":x.engineer,
+"कुल कार्य":x.works
+};
+
+CATEGORIES.forEach(c=>{
+o[c]=x.categories[c];
+});
+
 o["कुल मानव दिवस"]=x.mandays;
 o["कुल स्वीकृत राशि"]=x.sanction;
 o["कुल भुगतान (Since Inception)"]=x.paid;
+
 return o;
+
 });
-XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(cluster),"CLUSTER SUMMARY");
+
+XLSX.utils.book_append_sheet(
+wb,
+XLSX.utils.json_to_sheet(cluster),
+"CLUSTER SUMMARY"
+);
 
 let gp=groupRows(currentRows,["cluster","engineer","panchayat"]).map(x=>{
-let o={CLUSTER:x.cluster,"SUB ENG":x.engineer,"Panchayat":x.panchayat,"कुल कार्य":x.works};
+
+let o={
+CLUSTER:x.cluster,
+"SUB ENG":x.engineer,
+"Panchayat":x.panchayat,
+"कुल कार्य":x.works
+};
+
 o["कुल मानव दिवस"]=x.mandays;
 o["कुल स्वीकृत राशि"]=x.sanction;
 o["कुल भुगतान"]=x.paid;
-CATEGORIES.forEach(c=>o[c]=x.categories[c]);
-return o;
+
+CATEGORIES.forEach(c=>{
+o[c]=x.categories[c];
 });
-XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(gp),"PANCHAYAT SUMMARY");
+
+return o;
+
+});
+
+XLSX.utils.book_append_sheet(
+wb,
+XLSX.utils.json_to_sheet(gp),
+"PANCHAYAT SUMMARY"
+);
 
 let cat=groupRows(currentRows,["category"]).map(x=>({
-"Work Category":x.category,"कुल कार्य":x.works,
-"कुल मानव दिवस":x.mandays,"कुल स्वीकृत राशि":x.sanction,
+
+"Work Category":x.category,
+"कुल कार्य":x.works,
+"कुल मानव दिवस":x.mandays,
+"कुल स्वीकृत राशि":x.sanction,
 "कुल भुगतान":x.paid
+
 }));
-XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(cat),"CATEGORY SUMMARY");
+
+XLSX.utils.book_append_sheet(
+wb,
+XLSX.utils.json_to_sheet(cat),
+"CATEGORY SUMMARY"
+);
 
 if(comparisonRows.length){
-XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(comparisonRows),"COMPARISON");
+
+XLSX.utils.book_append_sheet(
+wb,
+XLSX.utils.json_to_sheet(comparisonRows),
+"COMPARISON"
+);
+
 }
-XLSX.writeFile(wb,"MASIK_BAITHAK_"+(currentDate||"REPORT")+".xlsx");
+
+XLSX.writeFile(
+wb,
+"MASIK_BAITHAK_"+(currentDate||"REPORT")+".xlsx"
+);
+
 }
+
+// ==================================================
+// 10. REPORT HISTORY
+// ==================================================
 
 async function refreshHistory(){
+
 let reports=await all("reports");
+
 reports.sort((a,b)=>b.createdAt-a.createdAt);
-$("oldReport").innerHTML='<option value="">रिपोर्ट चुनें</option>'+
-reports.map(x=>'<option value="'+x.id+'">'+x.date+' ('+x.rows.length+' कार्य)</option>').join("");
+
+$("oldReport").innerHTML=
+'<option value="">रिपोर्ट चुनें</option>'+
+reports.map(x=>
+'<option value="'+x.id+'">'+
+x.date+' ('+x.rows.length+' कार्य)</option>'
+).join("");
+
 }
 
+// ==================================================
+// 11. CREATE AND SAVE REPORT
+// ==================================================
+
 async function makeReport(){
+
 try{
+
 $("makeBtn").disabled=true;
-let nf=$("nregaFile").files[0],vf=$("vbFile").files[0];
+$("status").textContent="Excel डेटा पढ़ा जा रहा है...";
+
+let nf=$("nregaFile").files[0];
+let vf=$("vbFile").files[0];
 
 let nd=nf?await readExcel(nf):null;
 let vd=vf?await readExcel(vf):null;
 
-if(nd)await put("files",{key:"nrega",data:nd});
-else{
+// NREGA FIXED डेटा
+if(nd){
+await put("files",{
+key:"nrega",
+data:nd
+});
+}else{
 let old=await get("files","nrega");
 nd=old?.data||null;
 }
 
-if(vd)await put("files",{key:"vb",data:vd});
-else{
+// VBGRAMG मासिक डेटा
+if(vd){
+await put("files",{
+key:"vb",
+data:vd
+});
+}else{
 let old=await get("files","vb");
 vd=old?.data||null;
 }
 
-if(!nd&&!vd)throw Error("कम से कम एक Excel फाइल अपलोड करें।");
+if(!nd&&!vd){
+throw Error("कम से कम एक Excel फाइल अपलोड करें।");
+}
+
+$("status").textContent="डेटा मर्ज किया जा रहा है...";
 
 let nr=nd?mapFile(nd,"NREGA"):[];
 let vr=vd?mapFile(vd,"VBGRAMG"):[];
-currentRows=mergeRows(nr,vr);
-if(!currentRows.length)throw Error("कोई Work Code रिकॉर्ड नहीं मिला।");
 
-currentDate=$("reportDate").value||new Date().toISOString().slice(0,10);
+currentRows=mergeRows(nr,vr);
+
+if(!currentRows.length){
+throw Error("कोई Work Code रिकॉर्ड नहीं मिला।");
+}
+
+currentDate=$("reportDate").value||
+new Date().toISOString().slice(0,10);
+
 let report={
 id:"R"+Date.now(),
 date:currentDate,
@@ -580,9 +970,18 @@ rows:currentRows,
 nregaCount:nr.length,
 vbCount:vr.length
 };
+
 await put("reports",report);
+
 comparisonRows=[];
 $("comparison").innerHTML="";
+
+currentView="main";
+
+document.querySelectorAll(".tab").forEach(b=>{
+b.classList.toggle("active",b.dataset.view==="main");
+});
+
 render();
 await refreshHistory();
 
@@ -592,38 +991,94 @@ $("status").textContent=
 "\nVBGRAMG रिकॉर्ड: "+vr.length+
 "\nमर्ज के बाद कुल Work Code: "+currentRows.length+
 "\nरिपोर्ट दिनांक: "+currentDate+
-"\n\nध्यान दें: Cluster और Sub Engineer के लिए Excel में CLUSTER और SUB ENG कॉलम होने चाहिए।";
+"\n\nNREGA और VBGRAMG डेटा मर्ज हो गया।";
 
 }catch(e){
-$("status").textContent="त्रुटि: "+e.message;
+
+console.error(e);
+
+$("status").textContent="त्रुटि: "+(e.message||e);
+
 }finally{
+
 $("makeBtn").disabled=false;
+
 }
+
 }
+
+// ==================================================
+// 12. OPEN LATEST REPORT
+// ==================================================
 
 async function loadLatest(){
+
 let reports=await all("reports");
+
 reports.sort((a,b)=>b.createdAt-a.createdAt);
-if(!reports.length)return alert("कोई सेव रिपोर्ट नहीं है।");
-let r=reports[0];
-currentRows=r.rows;
-currentDate=r.date;
-render();
-$("status").textContent="रिपोर्ट खोली गई: "+r.date;
+
+if(!reports.length){
+return alert("कोई सेव रिपोर्ट नहीं है।");
 }
 
-async function compareReport(){
-let id=$("oldReport").value;
-if(!id)return alert("पुरानी रिपोर्ट चुनें।");
-let old=await get("reports",id);
-if(!old)return alert("रिपोर्ट नहीं मिली।");
-if(!currentRows.length)return alert("पहले वर्तमान रिपोर्ट बनाएँ या खोलें।");
+let r=reports[0];
 
-let oldMap=new Map(old.rows.map(x=>[x.code.toUpperCase(),x]));
-let newMap=new Map(currentRows.map(x=>[x.code.toUpperCase(),x]));
-let newCount=0,removed=0;
-newMap.forEach((v,k)=>{if(!oldMap.has(k))newCount++;});
-oldMap.forEach((v,k)=>{if(!newMap.has(k))removed++;});
+currentRows=r.rows;
+currentDate=r.date;
+currentView="main";
+
+$("comparison").innerHTML="";
+
+document.querySelectorAll(".tab").forEach(b=>{
+b.classList.toggle("active",b.dataset.view==="main");
+});
+
+render();
+
+$("status").textContent="रिपोर्ट खोली गई: "+r.date;
+
+}
+
+// ==================================================
+// 13. REPORT COMPARISON
+// ==================================================
+
+async function compareReport(){
+
+let id=$("oldReport").value;
+
+if(!id){
+return alert("पुरानी रिपोर्ट चुनें।");
+}
+
+let old=await get("reports",id);
+
+if(!old){
+return alert("रिपोर्ट नहीं मिली।");
+}
+
+if(!currentRows.length){
+return alert("पहले वर्तमान रिपोर्ट बनाएँ या खोलें।");
+}
+
+let oldMap=new Map(
+old.rows.map(x=>[String(x.code).toUpperCase(),x])
+);
+
+let newMap=new Map(
+currentRows.map(x=>[String(x.code).toUpperCase(),x])
+);
+
+let newCount=0;
+let removed=0;
+
+newMap.forEach((v,k)=>{
+if(!oldMap.has(k))newCount++;
+});
+
+oldMap.forEach((v,k)=>{
+if(!newMap.has(k))removed++;
+});
 
 let metrics=[
 ["कुल कार्य",x=>1],
@@ -633,36 +1088,79 @@ let metrics=[
 ["Paid Since Inception",x=>totalPaid(x)]
 ];
 
-let html="<div class='kpis'>"+
+let html="<div class='kpis'>";
+
+html+=
 "<div class='kpi'><small>पुराने कार्य</small><strong>"+old.rows.length+"</strong></div>"+
 "<div class='kpi'><small>वर्तमान कार्य</small><strong>"+currentRows.length+"</strong></div>"+
 "<div class='kpi'><small>नए Work Code</small><strong>"+newCount+"</strong></div>"+
-"<div class='kpi'><small>नई सूची में अनुपस्थित</small><strong>"+removed+"</strong></div></div>";
+"<div class='kpi'><small>नई सूची में अनुपस्थित</small><strong>"+removed+"</strong></div>";
 
-html+="<div class='tablewrap' style='margin-top:12px'><table><thead><tr><th>मापदंड</th><th>पुरानी रिपोर्ट</th><th>नई रिपोर्ट</th><th>अंतर</th></tr></thead><tbody>";
+html+="</div>";
+
+html+="<div class='tablewrap' style='margin-top:12px'>";
+html+="<table><thead><tr>";
+html+="<th>मापदंड</th><th>पुरानी रिपोर्ट</th><th>नई रिपोर्ट</th><th>अंतर</th>";
+html+="</tr></thead><tbody>";
 
 comparisonRows=[];
+
 metrics.forEach(([label,fn])=>{
+
 let a=old.rows.reduce((s,x)=>s+fn(x),0);
 let b=currentRows.reduce((s,x)=>s+fn(x),0);
 let diff=b-a;
-comparisonRows.push({मापदंड:label,"पुरानी रिपोर्ट":a,"नई रिपोर्ट":b,"अंतर":diff});
-html+="<tr><td>"+label+"</td><td>"+money(a)+"</td><td>"+money(b)+"</td><td>"+money(diff)+"</td></tr>";
+
+comparisonRows.push({
+मापदंड:label,
+"पुरानी रिपोर्ट":a,
+"नई रिपोर्ट":b,
+"अंतर":diff
 });
-html+="</tbody></table></div><p class='note'>नई सूची में अनुपस्थित Work Code को स्वतः पूर्ण कार्य नहीं माना गया है।</p>";
+
+html+="<tr>";
+html+="<td>"+label+"</td>";
+html+="<td>"+money(a)+"</td>";
+html+="<td>"+money(b)+"</td>";
+html+="<td>"+money(diff)+"</td>";
+html+="</tr>";
+
+});
+
+html+="</tbody></table></div>";
+
+html+="<p class='note'>नई सूची में अनुपस्थित Work Code को स्वतः पूर्ण कार्य नहीं माना गया है।</p>";
 
 $("comparison").innerHTML=html;
+
 currentView="compare";
-document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view==="compare"));
-render();
-}
 
 document.querySelectorAll(".tab").forEach(b=>{
-b.addEventListener("click",()=>{
-currentView=b.dataset.view;
-document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
-render();
+b.classList.toggle("active",b.dataset.view==="compare");
 });
+
+render();
+
+}
+
+// ==================================================
+// 14. BUTTON EVENTS
+// ==================================================
+
+document.querySelectorAll(".tab").forEach(b=>{
+
+b.addEventListener("click",()=>{
+
+currentView=b.dataset.view;
+
+document.querySelectorAll(".tab").forEach(x=>{
+x.classList.toggle("active",x===b);
+});
+
+render();
+
+});
+
 });
 
 $("makeBtn").onclick=makeReport;
@@ -671,15 +1169,31 @@ $("excelBtn").onclick=downloadExcel;
 $("compareBtn").onclick=compareReport;
 $("search").oninput=render;
 
+// ==================================================
+// 15. PROGRAM START
+// ==================================================
+
 (async()=>{
+
 try{
+
 await openDB();
 await refreshHistory();
-$("status").textContent="प्रोग्राम तैयार है। NREGA और VBGRAMG Excel चुनें।";
+
+$("status").textContent=
+"प्रोग्राम तैयार है। NREGA और VBGRAMG Excel चुनें।";
+
 }catch(e){
-$("status").textContent="ब्राउज़र डेटाबेस त्रुटि: "+e.message;
+
+$("status").textContent=
+"ब्राउज़र डेटाबेस त्रुटि: "+e.message;
+
+console.error(e);
+
 }
+
 })();
+
 </script>
 </body>
 </html>
