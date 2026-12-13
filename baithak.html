@@ -3,405 +3,578 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MASIK BAITHAK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASIK BAITHAK | Work Progress Reports</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
 <style>
+:root{--navy:#14243a;--blue:#2457a7;--bg:#f3f6fb;--line:#dce3ee;--green:#16845b;--red:#c33b3b}
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#17233b;font-family:Arial,"Noto Sans Devanagari",sans-serif}
-header{background:linear-gradient(120deg,#14213d,#2457a7);color:white;padding:25px 18px}
-header h1{margin:0 0 8px}
-main{max-width:1100px;margin:22px auto;padding:0 14px}
-.card{background:white;padding:20px;border-radius:13px;margin-bottom:16px;box-shadow:0 3px 15px #0000000c}
-h2{font-size:19px;margin-top:0}
-input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:7px 0 12px;font-size:15px}
-button{padding:11px 16px;border:0;border-radius:8px;background:#2457a7;color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
-button:disabled{opacity:.5;cursor:not-allowed}
-.green{background:#16845b}
-.gray{background:#e8eef7;color:#203b62}
-.red{background:#b83232}
-.status{white-space:pre-wrap;padding:12px;background:#edf2f8;border-radius:8px;margin-top:10px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-.success{background:#e7f7ed;color:#126b48}
-.error{background:#fff0ef;color:#a21d16}
-.note{font-size:13px;color:#64748b;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
-.table{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{padding:10px;border-bottom:1px solid #e5eaf1;text-align:left}
-th{background:#edf2fa}
-footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
-.stat{background:#edf2fa;border-radius:9px;padding:14px}
-.stat strong{display:block;font-size:23px;margin-top:5px}
+body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#1e293b}
+header{background:linear-gradient(120deg,#14243a,#2457a7);color:white;padding:22px max(16px,calc((100% - 1200px)/2))}
+header h1{margin:0 0 5px;font-size:25px}
+header p{margin:0;color:#dbeafe}
+.wrap{max-width:1200px;margin:20px auto;padding:0 14px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 3px 12px #1725540a}
+.panel h2{font-size:18px;margin:0 0 13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+.field input,.field select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white}
+.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+.btn.secondary{background:#475569}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hint{font-size:12px;color:#64748b;line-height:1.5}
+.status{padding:10px;border-radius:8px;background:#eff6ff;margin-top:10px;font-size:13px;white-space:pre-wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:13px}
+.kpi small{display:block;color:#64748b;margin-bottom:7px}
+.kpi strong{font-size:21px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{padding:9px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+.tab.active{background:var(--navy);color:white}
+.tablewrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:9px 10px;border-bottom:1px solid #e8edf4;text-align:left}
+th{position:sticky;top:0;background:#edf2f8;z-index:1}
+tr:hover td{background:#f8fbff}
+.right{text-align:right}
+.empty{padding:22px;text-align:center;color:#64748b}
+.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#e0f2fe;color:#075985;font-size:11px}
+.danger{color:var(--red)}
+footer{text-align:center;color:#64748b;padding:18px;font-size:12px}
+@media(max-width:600px){header h1{font-size:21px}.panel{padding:12px}}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>MASIK BAITHAK</h1>
-<div>मासिक बैठक | कार्यों की प्रगति एवं रिपोर्ट</div>
+<p>मासिक कार्य प्रगति रिपोर्ट एवं तुलना प्रणाली</p>
 </header>
 
-<main>
+<div class="wrap">
 
-<section class="card">
-<h2>Google Apps Script API सेटिंग</h2>
-<label>Apps Script Web App URL (/exec)</label>
-<input id="apiUrl" placeholder="Apps Script URL">
-<button onclick="saveApi()">URL सेव करें</button>
-<button class="gray" onclick="checkApi()">API जाँचें</button>
-<div id="apiStatus" class="status">API जाँचें।</div>
-</section>
-
-<section class="card">
-<h2>डेटाबेस स्थिति</h2>
-<button class="green" onclick="loadDatabaseStatus()">डेटाबेस स्थिति देखें</button>
-<div id="dbStatus" class="status">डेटाबेस की स्थिति देखने के लिए बटन दबाएँ।</div>
-<div id="dbStats" class="stat-grid"></div>
-</section>
-
+<section class="panel">
+<h2>1. Excel डेटा अपलोड</h2>
 <div class="grid">
-
-<section class="card">
-<h2>NREGA Excel (FIXED)</h2>
-<p class="note">NREGA की Excel फाइल चुनें। नया Upload करने पर केवल पुराना NREGA डेटा बदलेगा।</p>
-<input type="file" id="nregaFile" accept=".xlsx,.xls,.csv">
-<button id="nregaBtn" onclick="uploadExcel('NREGA')">NREGA Upload</button>
-<div id="nregaStatus" class="status">NREGA Excel अपलोड नहीं हुई।</div>
+<div class="field">
+<label>NREGA Excel (FIXED DATA)</label>
+<input id="nregaFile" type="file" accept=".xlsx,.xls,.csv">
+</div>
+<div class="field">
+<label>VBGRAMG Excel (MONTHLY DATA)</label>
+<input id="vbFile" type="file" accept=".xlsx,.xls,.csv">
+</div>
+<div class="field">
+<label>रिपोर्ट की तारीख</label>
+<input id="reportDate" type="date">
+</div>
+</div>
+<button class="btn" id="makeReport">मर्ज करके रिपोर्ट बनाएँ</button>
+<button class="btn secondary" id="clearInputs">फाइल चयन हटाएँ</button>
+<div class="hint">NREGA डेटा को अगली बार नई फाइल देने तक ब्राउज़र में सुरक्षित रखा जाएगा। VBGRAMG डेटा हर माह अपडेट किया जा सकता है। एक ही Work Code की स्वीकृत राशि एक बार ही गिनी जाएगी।</div>
+<div id="uploadStatus" class="status">अभी कोई नई रिपोर्ट नहीं बनाई गई है।</div>
 </section>
 
-<section class="card">
-<h2>VBGRAMG Excel (VARIABLE)</h2>
-<p class="note">VBGRAMG की नई Excel फाइल चुनें। नया Upload करने पर केवल पुराना VBGRAMG डेटा बदलेगा।</p>
-<input type="file" id="vbFile" accept=".xlsx,.xls,.csv">
-<button id="vbBtn" onclick="uploadExcel('VBGRAMG')">VBGRAMG Upload</button>
-<div id="vbStatus" class="status">VBGRAMG Excel अपलोड नहीं हुई।</div>
+<section class="panel">
+<h2>2. रिपोर्ट हिस्ट्री और तुलना</h2>
+<div class="grid">
+<div class="field">
+<label>तुलना के लिए पुरानी रिपोर्ट चुनें</label>
+<select id="historySelect">
+<option value="">कोई पुरानी रिपोर्ट नहीं</option>
+</select>
+</div>
+<div class="field">
+<label>वर्तमान रिपोर्ट</label>
+<input id="currentReportLabel" readonly placeholder="रिपोर्ट बनने पर तारीख दिखेगी">
+</div>
+</div>
+<button class="btn secondary" id="compareBtn">चयनित रिपोर्ट से तुलना</button>
+<button class="btn red" id="deleteHistoryBtn">चयनित हिस्ट्री हटाएँ</button>
+<div id="compareArea" class="hint">तुलना देखने के लिए पहले कम से कम दो रिपोर्ट सेव करें।</div>
+</section>
+
+<section class="panel">
+<h2>3. मुख्य रिपोर्ट</h2>
+<div class="cards" id="kpis">
+<div class="empty">पहले Excel फाइल अपलोड करके रिपोर्ट बनाएँ।</div>
+</div>
+<div class="tabs" style="margin-top:15px">
+<button class="tab active" data-tab="works">Work Code रिपोर्ट</button>
+<button class="tab" data-tab="panchayat">ग्राम पंचायत सारांश</button>
+<button class="tab" data-tab="sector">सेक्टर सारांश</button>
+<button class="tab" data-tab="engineer">उपयंत्री सारांश</button>
+</div>
+<div class="grid" style="margin-bottom:10px">
+<div class="field">
+<label>खोजें (Work Code / नाम / पंचायत)</label>
+<input id="searchBox" placeholder="खोजने के लिए लिखें">
+</div>
+<div class="field">
+<label>रिपोर्ट एक्सपोर्ट</label>
+<button class="btn green" id="downloadExcel">वर्तमान रिपोर्ट Excel में डाउनलोड करें</button>
+</div>
+</div>
+<div id="reportTable" class="tablewrap">
+<div class="empty">डेटा उपलब्ध नहीं है।</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>4. डेटा मैपिंग की जानकारी</h2>
+<p class="hint">प्रोग्राम कॉलम के नाम को पहचानने की कोशिश करता है। प्रमुख नाम: Work Code / कार्य कोड, Work Name / कार्य का नाम, Gram Panchayat / ग्राम पंचायत, Sanction Amount / स्वीकृत राशि, Booked / व्यय, Paid / भुगतान, Mandays / मानव दिवस, Sector / सेक्टर, Sub Engineer / उपयंत्री।</p>
+<p class="hint">सेक्टर और उपयंत्री रिपोर्ट तभी सही समूह बनाएँगी जब ये कॉलम Excel डेटा में मौजूद हों। किसी अन्य मैपिंग शीट/अलग सूची को अभी स्वतः नहीं जोड़ा गया है।</p>
 </section>
 
 </div>
 
-<section class="card">
-<h2>रिपोर्ट हिस्ट्री</h2>
-<button class="green" onclick="loadHistory()">रिपोर्ट हिस्ट्री देखें</button>
-<div id="historyStatus" class="status">रिपोर्ट हिस्ट्री देखने के लिए बटन दबाएँ।</div>
-<div id="historyTable" class="table"></div>
-</section>
-
-<section class="card">
-<h2>सरकारी रिपोर्ट वेबसाइट</h2>
-<button onclick="window.open(NREGA_URL,'_blank')">NREGA रिपोर्ट खोलें</button>
-<button class="gray" onclick="window.open(VB_URL,'_blank')">VBGRAMG रिपोर्ट खोलें</button>
-<p class="note">सरकारी वेबसाइट पर रिपोर्ट खोलकर Excel डाउनलोड करें और ऊपर Upload करें। सरकारी वेबसाइट से डेटा अपने आप नहीं निकाला जाता।</p>
-</section>
-
-</main>
-
-<footer>MASIK BAITHAK | Data Management System</footer>
-
-<iframe name="uploadFrame" id="uploadFrame" style="display:none"></iframe>
-
-<form id="uploadForm" method="POST" target="uploadFrame"
-      enctype="application/x-www-form-urlencoded" style="display:none">
-<input type="hidden" name="payload" id="payload">
-</form>
+<footer>MASIK BAITHAK • डेटा आपके ब्राउज़र में स्थानीय रूप से रखा जाता है</footer>
 
 <script>
-const API_DEFAULT =
-"https://script.google.com/macros/s/AKfycbxesRdtMCbbSfCUsgfPNzVA_sKPUlLmj9qkUl3QcdS62KPPWunwHlrTfFqhMivAoic7/exec";
+const DB_NAME='MASIK_BAITHAK_DB',DB_VERSION=1;
+let db=null,currentRows=[],currentMeta=null,activeTab='works',lastSnapshotId=null;
+const $=id=>document.getElementById(id);
 
-const NREGA_URL =
-"https://mnregaweb4.dord.gov.in/netnregarep/dynamic_work_details.aspx?payload=pn_0x3ZfmYnWd04a5iuSOljaNS5e2SbBah-dXYKIxAyFC7VDcASN9vkGBnNOMqvNfe00rPBD7VIEYvaQblT0CK27AjeeywbtHYiGGvkCPZ4ZSh4JLZTEFUiMhADpjt3zJiAb3OWtSxTxNs11rtEngnEv2NbHJvjnH1mW2u5WY7krc4za5B8FRDKwGARBD9v6";
+const aliases={
+code:['work code','workcode','कार्य कोड','कार्यकोड','work code no','work code number'],
+name:['work name','name of work','कार्य का नाम','कार्य नाम','काम का नाम'],
+gp:['gram panchayat','gram panchayat name','panchayat','panchayat name','ग्राम पंचायत','ग्राम पंचायत का नाम','पंचायत'],
+sector:['sector','cluster','सेक्टर','क्लस्टर'],
+engineer:['sub engineer','sub-engineer','उपयंत्री','उप अभियंता'],
+sanction:['sanction amount','approved amount','स्वीकृत राशि','स्वीकृत लागत','कुल स्वीकृत राशि'],
+bookFy:['amount booked in current fin year','booked current fy','booked current financial year','current fy booked','वर्तमान वित्तीय वर्ष में बुक राशि','चालू वित्तीय वर्ष में बुक राशि','बुक राशि वर्तमान वर्ष'],
+paidFy:['amount paid in current fin year','paid current fy','paid current financial year','current fy paid','वर्तमान वित्तीय वर्ष में भुगतान','चालू वित्तीय वर्ष में भुगतान','भुगतान वर्तमान वर्ष'],
+bookSince:['amount booked since inception','booked since start','booked since inception','since start booked','प्रारंभ से बुक राशि','अब तक बुक राशि'],
+paidSince:['amount paid since inception','paid since start','paid since inception','since start paid','प्रारंभ से भुगतान','अब तक भुगतान'],
+mandays:['total mandays','total mandays generated','mandays','मानव दिवस','कुल मानव दिवस','कुल मानवदिवस']
+};
 
-const VB_URL =
-"https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload=Od7bTbTZ-PtKjKRT6pLtub8wa0sxQvvM9-nbZsn_5rsNL7u0iHc93It3oqWfTmhq7YjiLIu2j5yICwwBkiopXr1Xi2MnROzjJPBs8QMSAlUMw1wmpBovErTabod7sBvdrn4peIJWStF5Q45gzlLpz7xAfOBWaaofVo08rUa51hHTmYQvnSQcoC0DYb38bE7t";
-
-const $ = id => document.getElementById(id);
-
-$("apiUrl").value =
-localStorage.getItem("MASIK_API_URL") || API_DEFAULT;
-
-function getApi(){
- const u=$("apiUrl").value.trim();
- if(!u) throw Error("पहले Apps Script URL डालें।");
- if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u))
-  throw Error("सही Google Apps Script /exec URL डालें।");
- return u;
+function norm(s){
+return String(s??'').toLowerCase().replace(/[\s_\-./()]/g,'').replace(/[ः:]/g,'').trim();
 }
 
-function show(id,message,type=""){
- $(id).textContent=message;
- $(id).className="status "+type;
+function findCol(headers,key){
+let a=aliases[key].map(norm);
+for(let i=0;i<headers.length;i++){
+let h=norm(headers[i]);
+if(a.includes(h))return i;
+}
+for(let i=0;i<headers.length;i++){
+let h=norm(headers[i]);
+if(a.some(x=>x.length>4&&(h.includes(x)||x.includes(h))))return i;
+}
+return -1;
 }
 
-function saveApi(){
- try{
-  const u=getApi();
-  localStorage.setItem("MASIK_API_URL",u);
-  show("apiStatus","API URL सेव हो गया।","success");
- }catch(e){
-  show("apiStatus",e.message,"error");
- }
+function num(v){
+if(typeof v==='number')return Number.isFinite(v)?v:0;
+let s=String(v??'').replace(/[,₹\s]/g,'').replace(/[^0-9.-]/g,'');
+let n=Number(s);
+return Number.isFinite(n)?n:0;
 }
 
-/* GET API TEST */
-async function checkApi(){
- try{
-  const response=await fetch(getApi(),{method:"GET",redirect:"follow"});
-  if(!response.ok) throw Error("Server Error: "+response.status);
-  const result=await response.json();
-  if(!result.success) throw Error(result.message||"API त्रुटि");
-  show("apiStatus",result.message||"API चालू है।","success");
- }catch(e){
-  show("apiStatus","API जाँच असफल: "+e.message,"error");
- }
+function val(row,idx){
+return idx<0?'':row[idx]??'';
 }
 
-/* POST FORM REQUEST WITH SERVER CONFIRMATION */
-let pendingRequest=null;
-
-function postRequest(data,timeoutMs=120000){
- return new Promise((resolve,reject)=>{
-  if(pendingRequest){
-   reject(Error("एक अनुरोध पहले से चल रहा है।"));
-   return;
-  }
-
-  const requestId =
-   "MB_"+Date.now()+"_"+Math.random().toString(36).slice(2);
-
-  const timer=setTimeout(()=>{
-   if(pendingRequest && pendingRequest.id===requestId){
-    pendingRequest=null;
-    reject(Error("सर्वर से समय पर जवाब नहीं मिला। Executions और Spreadsheet जाँचें।"));
-   }
-  },timeoutMs);
-
-  pendingRequest={
-   id:requestId,
-   resolve:resolve,
-   reject:reject,
-   timer:timer
-  };
-
-  const form=$("uploadForm");
-  form.action=getApi();
-  $("payload").value=JSON.stringify({
-   ...data,
-   requestId:requestId
-  });
-
-  try{
-   form.submit();
-  }catch(e){
-   clearTimeout(timer);
-   pendingRequest=null;
-   reject(e);
-  }
- });
+function openDB(){
+return new Promise((resolve,reject)=>{
+let r=indexedDB.open(DB_NAME,DB_VERSION);
+r.onupgradeneeded=()=>{
+let d=r.result;
+if(!d.objectStoreNames.contains('files'))d.createObjectStore('files',{keyPath:'key'});
+if(!d.objectStoreNames.contains('reports')){
+let s=d.createObjectStore('reports',{keyPath:'id'});
+s.createIndex('date','date');
+}
+};
+r.onsuccess=()=>{db=r.result;resolve(db)};
+r.onerror=()=>reject(r.error);
+});
 }
 
-/* Apps Script response message */
-window.addEventListener("message",function(event){
- const msg=event.data;
+function store(name,mode='readonly'){
+return db.transaction(name,mode).objectStore(name);
+}
 
- if(!msg || msg.type!=="MASIK_BAITHAK_RESPONSE") return;
- if(!pendingRequest || msg.requestId!==pendingRequest.id) return;
+function getItem(name,key){
+return new Promise((res,rej)=>{
+let r=store(name).get(key);
+r.onsuccess=()=>res(r.result);
+r.onerror=()=>rej(r.error);
+});
+}
 
- clearTimeout(pendingRequest.timer);
- const request=pendingRequest;
- pendingRequest=null;
+function putItem(name,obj){
+return new Promise((res,rej)=>{
+let r=store(name,'readwrite').put(obj);
+r.onsuccess=()=>res(r.result);
+r.onerror=()=>rej(r.error);
+});
+}
 
- if(msg.result && msg.result.success){
-  request.resolve(msg.result);
- }else{
-  request.reject(Error(
-   msg.result && msg.result.message
-    ? msg.result.message
-    : "सर्वर पर डेटा सेव नहीं हुआ।"
-  ));
- }
+function getAll(name){
+return new Promise((res,rej)=>{
+let r=store(name).getAll();
+r.onsuccess=()=>res(r.result);
+r.onerror=()=>rej(r.error);
+});
+}
+
+function deleteItem(name,key){
+return new Promise((res,rej)=>{
+let r=store(name,'readwrite').delete(key);
+r.onsuccess=()=>res();
+r.onerror=()=>rej(r.error);
+});
+}
+
+async function readExcel(file){
+let buf=await file.arrayBuffer();
+let wb=XLSX.read(buf,{type:'array',cellDates:false});
+let ws=wb.Sheets[wb.SheetNames[0]];
+let arr=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});
+let hi=-1,headers=[];
+for(let i=0;i<Math.min(arr.length,40);i++){
+let h=arr[i].map(x=>String(x??'').trim());
+if(findCol(h,'code')>=0){hi=i;headers=h;break;}
+}
+if(hi<0)throw new Error(file.name+': पहली 40 पंक्तियों में Work Code / कार्य कोड कॉलम नहीं मिला।');
+return{
+headers,
+rows:arr.slice(hi+1).filter(r=>r.some(x=>String(x??'').trim()!=='')),
+fileName:file.name
+};
+}
+
+function mapRows(data,source){
+let h=data.headers,ix={};
+Object.keys(aliases).forEach(k=>ix[k]=findCol(h,k));
+return data.rows.map(r=>({
+code:String(val(r,ix.code)).trim(),
+name:String(val(r,ix.name)).trim(),
+gp:String(val(r,ix.gp)).trim(),
+sector:String(val(r,ix.sector)).trim(),
+engineer:String(val(r,ix.engineer)).trim(),
+sanction:num(val(r,ix.sanction)),
+bookFy:num(val(r,ix.bookFy)),
+paidFy:num(val(r,ix.paidFy)),
+bookSince:num(val(r,ix.bookSince)),
+paidSince:num(val(r,ix.paidSince)),
+mandays:num(val(r,ix.mandays)),
+source
+})).filter(x=>x.code);
+}
+
+function mergeData(nRows,vRows){
+let m=new Map();
+for(let x of [...nRows,...vRows]){
+let k=x.code.trim().toUpperCase();
+if(!m.has(k)){
+m.set(k,{
+code:x.code,name:x.name,gp:x.gp,sector:x.sector,engineer:x.engineer,
+sanction:0,bookFy:0,paidFy:0,bookSince:0,paidSince:0,mandays:0,sources:[]
+});
+}
+let o=m.get(k);
+if(!o.name&&x.name)o.name=x.name;
+if(!o.gp&&x.gp)o.gp=x.gp;
+if(!o.sector&&x.sector)o.sector=x.sector;
+if(!o.engineer&&x.engineer)o.engineer=x.engineer;
+o.sanction=Math.max(o.sanction,x.sanction);
+o.bookFy+=x.bookFy;
+o.paidFy+=x.paidFy;
+o.bookSince+=x.bookSince;
+o.paidSince+=x.paidSince;
+o.mandays+=x.mandays;
+if(!o.sources.includes(x.source))o.sources.push(x.source);
+}
+return [...m.values()].sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));
+}
+
+function fmt(n){
+return Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+}
+
+function sum(rows,k){
+return rows.reduce((a,x)=>a+(Number(x[k])||0),0);
+}
+
+function aggregate(rows,key){
+let m=new Map();
+rows.forEach(x=>{
+let k=x[key]||'माहिती उपलब्ध नहीं';
+if(!m.has(k)){
+m.set(k,{group:k,works:0,sanction:0,bookFy:0,paidFy:0,bookSince:0,paidSince:0,mandays:0});
+}
+let o=m.get(k);
+o.works++;
+['sanction','bookFy','paidFy','bookSince','paidSince','mandays'].forEach(f=>o[f]+=x[f]);
+});
+return [...m.values()].sort((a,b)=>a.group.localeCompare(b.group,'hi'));
+}
+
+function render(){
+let rows=currentRows;
+let q=$('searchBox').value.trim().toLowerCase();
+if(q)rows=rows.filter(x=>[x.code,x.name,x.gp,x.sector,x.engineer].join(' ').toLowerCase().includes(q));
+
+let kpis=[
+['कुल कार्य',currentRows.length],
+['कुल स्वीकृत राशि',fmt(sum(currentRows,'sanction'))],
+['चालू वर्ष बुक',fmt(sum(currentRows,'bookFy'))],
+['चालू वर्ष भुगतान',fmt(sum(currentRows,'paidFy'))],
+['प्रारंभ से बुक',fmt(sum(currentRows,'bookSince'))],
+['प्रारंभ से भुगतान',fmt(sum(currentRows,'paidSince'))],
+['कुल मानव दिवस',fmt(sum(currentRows,'mandays'))]
+];
+
+$('kpis').innerHTML=kpis.map(([a,b])=>`<div class="kpi"><small>${a}</small><strong>${b}</strong></div>`).join('');
+
+let data=activeTab==='works'?rows:aggregate(rows,activeTab==='panchayat'?'gp':activeTab==='sector'?'sector':'engineer');
+
+let cols=activeTab==='works'
+?[
+['Work Code','code'],['कार्य का नाम','name'],['ग्राम पंचायत','gp'],
+['सेक्टर','sector'],['उपयंत्री','engineer'],['स्वीकृत राशि','sanction'],
+['चालू वर्ष बुक','bookFy'],['चालू वर्ष भुगतान','paidFy'],
+['प्रारंभ से बुक','bookSince'],['प्रारंभ से भुगतान','paidSince'],
+['मानव दिवस','mandays'],['स्रोत','sources']
+]
+:[
+['समूह','group'],['कुल कार्य','works'],['स्वीकृत राशि','sanction'],
+['चालू वर्ष बुक','bookFy'],['चालू वर्ष भुगतान','paidFy'],
+['प्रारंभ से बुक','bookSince'],['प्रारंभ से भुगतान','paidSince'],
+['मानव दिवस','mandays']
+];
+
+let html='<table><thead><tr>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr></thead><tbody>';
+
+if(!data.length){
+html+='<tr><td colspan="'+cols.length+'" class="empty">कोई रिकॉर्ड नहीं मिला</td></tr>';
+}else{
+data.forEach(x=>{
+html+='<tr>'+cols.map(c=>`<td>${c[1]==='sanction'||['bookFy','paidFy','bookSince','paidSince','mandays'].includes(c[1])?fmt(x[c[1]]):c[1]==='sources'?(x.sources||[]).join(' + '):(x[c[1]]??'')}</td>`).join('')+'</tr>';
+});
+}
+html+='</tbody></table>';
+$('reportTable').innerHTML=html;
+}
+
+function makeSnapshotId(){
+return 'r_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+}
+
+async function refreshHistory(){
+let all=await getAll('reports');
+all.sort((a,b)=>b.createdAt-a.createdAt);
+$('historySelect').innerHTML='<option value="">कोई पुरानी रिपोर्ट नहीं</option>'+all.map(x=>`<option value="${x.id}">${x.date} — ${x.rows.length} कार्य</option>`).join('');
+}
+
+async function createReport(){
+let nf=$('nregaFile').files[0],vf=$('vbFile').files[0];
+if(!nf&&!vf){
+$('uploadStatus').textContent='कृपया NREGA या VBGRAMG की Excel फाइल चुनें।';
+return;
+}
+try{
+$('makeReport').disabled=true;
+$('uploadStatus').textContent='Excel पढ़ी जा रही है...';
+let nData=null,vData=null;
+
+if(nf)nData=await readExcel(nf);
+else{
+let saved=await getItem('files','nrega');
+if(saved)nData=saved.data;
+}
+
+if(vf)vData=await readExcel(vf);
+else{
+let saved=await getItem('files','vbgramg');
+if(saved)vData=saved.data;
+}
+
+if(!nData&&!vData)throw new Error('कोई डेटा उपलब्ध नहीं।');
+
+let nr=nData?mapRows(nData,'NREGA'):[];
+let vr=vData?mapRows(vData,'VBGRAMG'):[];
+currentRows=mergeData(nr,vr);
+
+if(!currentRows.length)throw new Error('Work Code वाला कोई डेटा रिकॉर्ड नहीं मिला।');
+
+if(nData&&nf)await putItem('files',{key:'nrega',data:nData,fileName:nf.name,savedAt:Date.now()});
+if(vData&&vf)await putItem('files',{key:'vbgramg',data:vData,fileName:vf.name,savedAt:Date.now()});
+
+let date=$('reportDate').value||new Date().toISOString().slice(0,10);
+currentMeta={
+date,
+nrega:nData?.fileName||nf?.name||'पहले से सुरक्षित NREGA',
+vbgramg:vData?.fileName||vf?.name||'पहले से सुरक्षित VBGRAMG'
+};
+
+let snap={
+id:makeSnapshotId(),date,createdAt:Date.now(),
+meta:currentMeta,rows:currentRows
+};
+
+await putItem('reports',snap);
+lastSnapshotId=snap.id;
+$('currentReportLabel').value=date+' | '+currentRows.length+' कार्य';
+
+$('uploadStatus').textContent=
+`रिपोर्ट सफलतापूर्वक बनाई और हिस्ट्री में सेव की गई।
+NREGA रिकॉर्ड: ${nr.length}
+VBGRAMG रिकॉर्ड: ${vr.length}
+मर्ज के बाद कुल Work Code: ${currentRows.length}
+NREGA फाइल अगली बार न देने पर सुरक्षित डेटा उपयोग होगा।`;
+
+await refreshHistory();
+render();
+
+}catch(e){
+$('uploadStatus').textContent='त्रुटि: '+e.message;
+}finally{
+$('makeReport').disabled=false;
+}
+}
+
+function compareSnapshots(oldSnap,newRows){
+let old=oldSnap.rows;
+let oldMap=new Map(old.map(x=>[x.code.toUpperCase(),x]));
+let newMap=new Map(newRows.map(x=>[x.code.toUpperCase(),x]));
+let newWorks=0,completed=0;
+
+newMap.forEach((v,k)=>{if(!oldMap.has(k))newWorks++;});
+oldMap.forEach((v,k)=>{if(!newMap.has(k))completed++;});
+
+let fields=['sanction','bookFy','paidFy','bookSince','paidSince','mandays'];
+let labels={
+sanction:'स्वीकृत राशि',
+bookFy:'चालू वर्ष बुक',
+paidFy:'चालू वर्ष भुगतान',
+bookSince:'प्रारंभ से बुक',
+paidSince:'प्रारंभ से भुगतान',
+mandays:'मानव दिवस'
+};
+
+let html=`
+<div class="cards">
+<div class="kpi"><small>पुराने कुल कार्य</small><strong>${old.length}</strong></div>
+<div class="kpi"><small>नए कुल कार्य</small><strong>${newRows.length}</strong></div>
+<div class="kpi"><small>नए कार्य</small><strong>${newWorks}</strong></div>
+<div class="kpi"><small>वर्तमान सूची से हटे कार्य</small><strong>${completed}</strong></div>
+</div>
+<div class="tablewrap" style="margin-top:12px">
+<table>
+<thead><tr><th>मापदंड</th><th>पुरानी रिपोर्ट</th><th>नई रिपोर्ट</th><th>अंतर</th></tr></thead>
+<tbody>`;
+
+fields.forEach(f=>{
+let a=sum(old,f),b=sum(newRows,f);
+html+=`<tr><td>${labels[f]}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td class="${b-a<0?'danger':''}">${fmt(b-a)}</td></tr>`;
 });
 
-/* EXCEL HEADER DETECTION */
-function normalizeHeader(value){
- return String(value||"")
-  .toLowerCase()
-  .replace(/[\s\u00a0\-_.\/()ः:]/g,"");
+html+='</tbody></table></div><p class="hint">ध्यान दें: सूची से हटे कार्य को अपने आप पूर्ण घोषित नहीं किया गया है। यह केवल पुरानी सूची में मौजूद और नई सूची में अनुपस्थित Work Code की संख्या है।</p>';
+$('compareArea').innerHTML=html;
 }
 
-function findHeaderRow(data){
- for(let i=0;i<Math.min(data.length,40);i++){
-  const row=data[i].map(normalizeHeader);
-  if(row.some(x=>x.includes("workcode")||x.includes("कार्यकोड"))){
-   return i;
-  }
- }
- return -1;
+async function compare(){
+let id=$('historySelect').value;
+if(!id){
+$('compareArea').textContent='तुलना के लिए पुरानी रिपोर्ट चुनें।';
+return;
+}
+let old=await getItem('reports',id);
+if(!currentRows.length){
+$('compareArea').textContent='पहले नई रिपोर्ट बनाएँ।';
+return;
+}
+compareSnapshots(old,currentRows);
 }
 
-/* UPLOAD EXCEL */
-let uploadBusy=false;
-
-async function uploadExcel(type){
- if(uploadBusy){
-  alert("एक Upload पूरा होने के बाद दूसरा Upload करें।");
-  return;
- }
-
- const input=type==="NREGA"?$("nregaFile"):$("vbFile");
- const statusId=type==="NREGA"?"nregaStatus":"vbStatus";
- const buttonId=type==="NREGA"?"nregaBtn":"vbBtn";
- const file=input.files[0];
-
- if(!file){
-  show(statusId,"कृपया Excel फाइल चुनें।","error");
-  return;
- }
-
- if(!confirm(
-  type+" का नया डेटा Upload होगा।\n"+
-  "इससे पुराना "+type+" डेटा बदलेगा।\n\nक्या आगे बढ़ें?"
- )) return;
-
- uploadBusy=true;
- $(buttonId).disabled=true;
-
- try{
-  if(!window.XLSX) throw Error("Excel Library लोड नहीं हुई।");
-  getApi();
-
-  show(statusId,"Excel फाइल पढ़ी जा रही है...");
-
-  const buffer=await file.arrayBuffer();
-  const workbook=XLSX.read(buffer,{type:"array"});
-  const sheet=workbook.Sheets[workbook.SheetNames[0]];
-
-  const data=XLSX.utils.sheet_to_json(sheet,{
-   header:1,
-   defval:"",
-   raw:false
-  });
-
-  const headerIndex=findHeaderRow(data);
-  if(headerIndex===-1)
-   throw Error("Excel में Work Code वाला Header नहीं मिला।");
-
-  const headers=data[headerIndex].map(x=>String(x||"").trim());
-
-  const rows=data.slice(headerIndex+1)
-   .filter(row=>row.some(v=>String(v).trim()))
-   .map(row=>headers.map((h,i)=>row[i]??""));
-
-  if(!rows.length) throw Error("Excel में कोई रिकॉर्ड नहीं मिला।");
-
-  show(statusId,
-   "कुल "+rows.length+" रिकॉर्ड मिले।\nGoogle Server पर भेजे जा रहे हैं..."
-  );
-
-  const result=await postRequest({
-   action:"saveData",
-   type:type,
-   headers:headers,
-   rows:rows
-  });
-
-  const saved=result.data ? result.data.records : result.records;
-
-  if(saved===undefined) throw Error("Server ने रिकॉर्ड संख्या नहीं भेजी।");
-
-  show(statusId,
-   "सफलतापूर्वक सेव हो गया!\n"+
-   "डेटा प्रकार: "+type+
-   "\nसेव रिकॉर्ड: "+saved+
-   "\nशीट: "+type+"_DATA"+
-   "\nReport ID: "+(result.data?.reportId||result.reportId||"-"),
-   "success"
-  );
-
-  input.value="";
-  loadDatabaseStatus();
-
- }catch(e){
-  show(statusId,"UPLOAD असफल!\n"+e.message,"error");
- }finally{
-  uploadBusy=false;
-  $(buttonId).disabled=false;
- }
+function download(){
+if(!currentRows.length){
+alert('पहले रिपोर्ट बनाएँ।');
+return;
 }
 
-/* REPORT HISTORY */
-async function loadHistory(){
- try{
-  show("historyStatus","रिपोर्ट हिस्ट्री लोड हो रही है...");
+let ws=XLSX.utils.json_to_sheet(currentRows.map(x=>({
+'Work Code':x.code,
+'कार्य का नाम':x.name,
+'ग्राम पंचायत':x.gp,
+'सेक्टर':x.sector,
+'उपयंत्री':x.engineer,
+'स्वीकृत राशि':x.sanction,
+'चालू वर्ष बुक':x.bookFy,
+'चालू वर्ष भुगतान':x.paidFy,
+'प्रारंभ से बुक':x.bookSince,
+'प्रारंभ से भुगतान':x.paidSince,
+'मानव दिवस':x.mandays,
+'डेटा स्रोत':x.sources.join(' + ')
+})));
 
-  const result=await postRequest({action:"getHistory"});
-  const records=result.data;
+let wb=XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(wb,ws,'Work Report');
 
-  if(!Array.isArray(records)||records.length===0){
-   show("historyStatus","अभी कोई रिपोर्ट हिस्ट्री उपलब्ध नहीं है।");
-   $("historyTable").innerHTML="";
-   return;
-  }
+let summary=XLSX.utils.json_to_sheet(aggregate(currentRows,'gp').map(x=>({
+'ग्राम पंचायत':x.group,
+'कुल कार्य':x.works,
+'स्वीकृत राशि':x.sanction,
+'चालू वर्ष बुक':x.bookFy,
+'चालू वर्ष भुगतान':x.paidFy,
+'प्रारंभ से बुक':x.bookSince,
+'प्रारंभ से भुगतान':x.paidSince,
+'मानव दिवस':x.mandays
+})));
 
-  show("historyStatus","कुल रिपोर्ट: "+records.length,"success");
-
-  $("historyTable").innerHTML=`
-  <table>
-   <thead>
-    <tr>
-     <th>Report ID</th>
-     <th>Report Date</th>
-     <th>Source</th>
-     <th>Records</th>
-    </tr>
-   </thead>
-   <tbody>
-   ${records.map(r=>`
-    <tr>
-     <td>${escapeHTML(r.reportId)}</td>
-     <td>${escapeHTML(r.reportDate)}</td>
-     <td>${escapeHTML(r.source)}</td>
-     <td>${escapeHTML(r.records)}</td>
-    </tr>
-   `).join("")}
-   </tbody>
-  </table>`;
- }catch(e){
-  show("historyStatus","हिस्ट्री लोड नहीं हुई: "+e.message,"error");
- }
+XLSX.utils.book_append_sheet(wb,summary,'Panchayat Summary');
+XLSX.writeFile(wb,`MASIK_BAITHAK_${currentMeta?.date||'Report'}.xlsx`);
 }
 
-/* DATABASE STATUS */
-async function loadDatabaseStatus(){
- try{
-  show("dbStatus","डेटाबेस जाँच हो रही है...");
-
-  const result=await postRequest({action:"getDatabaseStatus"});
-  const d=result.data;
-
-  $("dbStats").innerHTML=`
-   <div class="stat">NREGA रिकॉर्ड<strong>${Number(d.nregaRecords)||0}</strong></div>
-   <div class="stat">VBGRAMG रिकॉर्ड<strong>${Number(d.vbgramgRecords)||0}</strong></div>
-   <div class="stat">Merged रिकॉर्ड<strong>${Number(d.mergedRecords)||0}</strong></div>
-  `;
-
-  show("dbStatus",
-   "डेटाबेस सफलतापूर्वक कनेक्ट है।\n"+(d.spreadsheetUrl||""),
-   "success"
-  );
- }catch(e){
-  show("dbStatus","डेटाबेस जाँच असफल: "+e.message,"error");
- }
+async function deleteHistory(){
+let id=$('historySelect').value;
+if(!id)return alert('पहले हिस्ट्री चुनें।');
+if(!confirm('क्या चुनी हुई रिपोर्ट हिस्ट्री हटानी है?'))return;
+await deleteItem('reports',id);
+await refreshHistory();
+$('compareArea').textContent='चयनित रिपोर्ट हटा दी गई।';
 }
 
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+$('makeReport').addEventListener('click',createReport);
+$('compareBtn').addEventListener('click',compare);
+$('downloadExcel').addEventListener('click',download);
+$('deleteHistoryBtn').addEventListener('click',deleteHistory);
+$('searchBox').addEventListener('input',render);
+$('clearInputs').addEventListener('click',()=>{
+$('nregaFile').value='';
+$('vbFile').value='';
+});
+
+document.querySelectorAll('.tab').forEach(b=>{
+b.addEventListener('click',()=>{
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+activeTab=b.dataset.tab;
+render();
+});
+});
+
+(async()=>{
+try{
+await openDB();
+await refreshHistory();
+let n=await getItem('files','nrega');
+let v=await getItem('files','vbgramg');
+$('uploadStatus').textContent=
+'प्रोग्राम तैयार है।\nसुरक्षित NREGA: '+(n?n.fileName:'नहीं')+
+'\nसुरक्षित VBGRAMG: '+(v?v.fileName:'नहीं')+
+'\nनई रिपोर्ट बनाने के लिए फाइल चुनें।';
+}catch(e){
+$('uploadStatus').textContent='ब्राउज़र में IndexedDB उपलब्ध नहीं है: '+e.message;
 }
+})();
 </script>
-
 </body>
 </html>
