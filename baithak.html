@@ -5,76 +5,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MASIK BAITHAK</title>
-
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#f1f5f9;
- color:#17233b;
- font-family:Arial,"Noto Sans Devanagari",sans-serif
-}
-header{
- background:linear-gradient(120deg,#14213d,#2457a7);
- color:white;
- padding:25px 18px
-}
+body{margin:0;background:#f1f5f9;color:#17233b;font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#14213d,#2457a7);color:white;padding:25px 18px}
 header h1{margin:0 0 8px}
 main{max-width:1100px;margin:22px auto;padding:0 14px}
-.card{
- background:white;
- padding:20px;
- border-radius:13px;
- margin-bottom:16px;
- box-shadow:0 3px 15px #0000000c
-}
+.card{background:white;padding:20px;border-radius:13px;margin-bottom:16px;box-shadow:0 3px 15px #0000000c}
 h2{font-size:19px;margin-top:0}
-input,select{
- width:100%;
- padding:12px;
- border:1px solid #cbd5e1;
- border-radius:8px;
- margin:7px 0 12px;
- font-size:15px
-}
-button{
- padding:11px 16px;
- border:0;
- border-radius:8px;
- background:#2457a7;
- color:white;
- font-weight:bold;
- cursor:pointer;
- margin:4px 3px 4px 0
-}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:7px 0 12px;font-size:15px}
+button{padding:11px 16px;border:0;border-radius:8px;background:#2457a7;color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
 button:disabled{opacity:.5;cursor:not-allowed}
 .green{background:#16845b}
 .gray{background:#e8eef7;color:#203b62}
 .red{background:#b83232}
-.status{
- white-space:pre-wrap;
- padding:12px;
- background:#edf2f8;
- border-radius:8px;
- margin-top:10px;
- font-size:14px;
- line-height:1.6
-}
+.status{white-space:pre-wrap;padding:12px;background:#edf2f8;border-radius:8px;margin-top:10px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 .success{background:#e7f7ed;color:#126b48}
 .error{background:#fff0ef;color:#a21d16}
 .note{font-size:13px;color:#64748b;line-height:1.6}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
- gap:15px
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
 .table{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:10px;border-bottom:1px solid #e5eaf1;text-align:left}
 th{background:#edf2fa}
 footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.stat{background:#edf2fa;border-radius:9px;padding:14px}
+.stat strong{display:block;font-size:23px;margin-top:5px}
 </style>
 </head>
 
@@ -89,104 +48,68 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 
 <section class="card">
 <h2>Google Apps Script API सेटिंग</h2>
-
 <label>Apps Script Web App URL (/exec)</label>
-<input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec">
-
+<input id="apiUrl" placeholder="Apps Script URL">
 <button onclick="saveApi()">URL सेव करें</button>
 <button class="gray" onclick="checkApi()">API जाँचें</button>
+<div id="apiStatus" class="status">API जाँचें।</div>
+</section>
 
-<div id="apiStatus" class="status">अपना Apps Script URL डालें।</div>
+<section class="card">
+<h2>डेटाबेस स्थिति</h2>
+<button class="green" onclick="loadDatabaseStatus()">डेटाबेस स्थिति देखें</button>
+<div id="dbStatus" class="status">डेटाबेस की स्थिति देखने के लिए बटन दबाएँ।</div>
+<div id="dbStats" class="stat-grid"></div>
 </section>
 
 <div class="grid">
 
 <section class="card">
 <h2>NREGA Excel (FIXED)</h2>
-
-<p class="note">
-NREGA की Excel फाइल चुनें। नया Upload करने पर पुराना NREGA डेटा बदल जाएगा।
-</p>
-
+<p class="note">NREGA की Excel फाइल चुनें। नया Upload करने पर केवल पुराना NREGA डेटा बदलेगा।</p>
 <input type="file" id="nregaFile" accept=".xlsx,.xls,.csv">
-
-<button id="nregaBtn" onclick="uploadExcel('NREGA')">
-NREGA Upload
-</button>
-
-<div id="nregaStatus" class="status">
-NREGA Excel अपलोड नहीं हुई।
-</div>
+<button id="nregaBtn" onclick="uploadExcel('NREGA')">NREGA Upload</button>
+<div id="nregaStatus" class="status">NREGA Excel अपलोड नहीं हुई।</div>
 </section>
 
 <section class="card">
 <h2>VBGRAMG Excel (VARIABLE)</h2>
-
-<p class="note">
-VBGRAMG की नई Excel फाइल चुनें। नया Upload करने पर पुराना VBGRAMG डेटा बदल जाएगा।
-</p>
-
+<p class="note">VBGRAMG की नई Excel फाइल चुनें। नया Upload करने पर केवल पुराना VBGRAMG डेटा बदलेगा।</p>
 <input type="file" id="vbFile" accept=".xlsx,.xls,.csv">
-
-<button id="vbBtn" onclick="uploadExcel('VBGRAMG')">
-VBGRAMG Upload
-</button>
-
-<div id="vbStatus" class="status">
-VBGRAMG Excel अपलोड नहीं हुई।
-</div>
+<button id="vbBtn" onclick="uploadExcel('VBGRAMG')">VBGRAMG Upload</button>
+<div id="vbStatus" class="status">VBGRAMG Excel अपलोड नहीं हुई।</div>
 </section>
 
 </div>
 
 <section class="card">
 <h2>रिपोर्ट हिस्ट्री</h2>
-
 <button class="green" onclick="loadHistory()">रिपोर्ट हिस्ट्री देखें</button>
-
-<div id="historyStatus" class="status">
-रिपोर्ट हिस्ट्री देखने के लिए बटन दबाएँ।
-</div>
-
+<div id="historyStatus" class="status">रिपोर्ट हिस्ट्री देखने के लिए बटन दबाएँ।</div>
 <div id="historyTable" class="table"></div>
 </section>
 
 <section class="card">
 <h2>सरकारी रिपोर्ट वेबसाइट</h2>
-
-<button onclick="window.open(NREGA_URL,'_blank')">
-NREGA रिपोर्ट खोलें
-</button>
-
-<button class="gray" onclick="window.open(VB_URL,'_blank')">
-VBGRAMG रिपोर्ट खोलें
-</button>
-
-<p class="note">
-सरकारी वेबसाइट पर रिपोर्ट खोलकर Excel डाउनलोड करें और ऊपर Upload करें।
-सरकारी वेबसाइट से डेटा अपने आप निकालने की सुविधा अभी उपलब्ध नहीं है।
-</p>
+<button onclick="window.open(NREGA_URL,'_blank')">NREGA रिपोर्ट खोलें</button>
+<button class="gray" onclick="window.open(VB_URL,'_blank')">VBGRAMG रिपोर्ट खोलें</button>
+<p class="note">सरकारी वेबसाइट पर रिपोर्ट खोलकर Excel डाउनलोड करें और ऊपर Upload करें। सरकारी वेबसाइट से डेटा अपने आप नहीं निकाला जाता।</p>
 </section>
 
 </main>
 
-<footer>
-MASIK BAITHAK | Data Management System
-</footer>
+<footer>MASIK BAITHAK | Data Management System</footer>
 
-<!-- Cross-origin upload के लिए hidden iframe -->
 <iframe name="uploadFrame" id="uploadFrame" style="display:none"></iframe>
 
-<form id="uploadForm"
-      method="POST"
-      target="uploadFrame"
-      style="display:none">
-
+<form id="uploadForm" method="POST" target="uploadFrame"
+      enctype="application/x-www-form-urlencoded" style="display:none">
 <input type="hidden" name="payload" id="payload">
-
 </form>
 
 <script>
+const API_DEFAULT =
+"https://script.google.com/macros/s/AKfycbxesRdtMCbbSfCUsgfPNzVA_sKPUlLmj9qkUl3QcdS62KPPWunwHlrTfFqhMivAoic7/exec";
 
 const NREGA_URL =
 "https://mnregaweb4.dord.gov.in/netnregarep/dynamic_work_details.aspx?payload=pn_0x3ZfmYnWd04a5iuSOljaNS5e2SbBah-dXYKIxAyFC7VDcASN9vkGBnNOMqvNfe00rPBD7VIEYvaQblT0CK27AjeeywbtHYiGGvkCPZ4ZSh4JLZTEFUiMhADpjt3zJiAb3OWtSxTxNs11rtEngnEv2NbHJvjnH1mW2u5WY7krc4za5B8FRDKwGARBD9v6";
@@ -197,136 +120,139 @@ const VB_URL =
 const $ = id => document.getElementById(id);
 
 $("apiUrl").value =
-localStorage.getItem("MASIK_API_URL") || "";
+localStorage.getItem("MASIK_API_URL") || API_DEFAULT;
+
+function getApi(){
+ const u=$("apiUrl").value.trim();
+ if(!u) throw Error("पहले Apps Script URL डालें।");
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u))
+  throw Error("सही Google Apps Script /exec URL डालें।");
+ return u;
+}
 
 function show(id,message,type=""){
  $(id).textContent=message;
  $(id).className="status "+type;
 }
 
-function getApi(){
- const u=$("apiUrl").value.trim();
-
- if(!u)throw Error("पहले Apps Script API URL डालें।");
-
- if(!u.includes("/exec"))
-  throw Error("सही Apps Script /exec URL डालें।");
-
- return u;
-}
-
 function saveApi(){
-
  try{
   const u=getApi();
-
   localStorage.setItem("MASIK_API_URL",u);
-
   show("apiStatus","API URL सेव हो गया।","success");
-
  }catch(e){
   show("apiStatus",e.message,"error");
  }
 }
 
-async function apiCall(data){
-
- const response=await fetch(getApi(),{
-  method:"POST",
-  headers:{
-   "Content-Type":"text/plain;charset=utf-8"
-  },
-  body:JSON.stringify(data),
-  redirect:"follow"
- });
-
- if(!response.ok)
-  throw Error("Server Error: "+response.status);
-
- const result=await response.json();
-
- if(!result.success)
-  throw Error(result.message||"API त्रुटि");
-
- return result.data;
-}
-
+/* GET API TEST */
 async function checkApi(){
-
  try{
-
-  const response=await fetch(getApi());
-
+  const response=await fetch(getApi(),{method:"GET",redirect:"follow"});
+  if(!response.ok) throw Error("Server Error: "+response.status);
   const result=await response.json();
-
-  if(!result.success)
-   throw Error(result.message||"API जवाब सही नहीं है");
-
+  if(!result.success) throw Error(result.message||"API त्रुटि");
   show("apiStatus",result.message||"API चालू है।","success");
-
  }catch(e){
-
-  show("apiStatus",
-   "API जाँच असफल: "+e.message,
-   "error"
-  );
-
+  show("apiStatus","API जाँच असफल: "+e.message,"error");
  }
 }
 
-function normalizeHeader(value){
+/* POST FORM REQUEST WITH SERVER CONFIRMATION */
+let pendingRequest=null;
 
+function postRequest(data,timeoutMs=120000){
+ return new Promise((resolve,reject)=>{
+  if(pendingRequest){
+   reject(Error("एक अनुरोध पहले से चल रहा है।"));
+   return;
+  }
+
+  const requestId =
+   "MB_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+
+  const timer=setTimeout(()=>{
+   if(pendingRequest && pendingRequest.id===requestId){
+    pendingRequest=null;
+    reject(Error("सर्वर से समय पर जवाब नहीं मिला। Executions और Spreadsheet जाँचें।"));
+   }
+  },timeoutMs);
+
+  pendingRequest={
+   id:requestId,
+   resolve:resolve,
+   reject:reject,
+   timer:timer
+  };
+
+  const form=$("uploadForm");
+  form.action=getApi();
+  $("payload").value=JSON.stringify({
+   ...data,
+   requestId:requestId
+  });
+
+  try{
+   form.submit();
+  }catch(e){
+   clearTimeout(timer);
+   pendingRequest=null;
+   reject(e);
+  }
+ });
+}
+
+/* Apps Script response message */
+window.addEventListener("message",function(event){
+ const msg=event.data;
+
+ if(!msg || msg.type!=="MASIK_BAITHAK_RESPONSE") return;
+ if(!pendingRequest || msg.requestId!==pendingRequest.id) return;
+
+ clearTimeout(pendingRequest.timer);
+ const request=pendingRequest;
+ pendingRequest=null;
+
+ if(msg.result && msg.result.success){
+  request.resolve(msg.result);
+ }else{
+  request.reject(Error(
+   msg.result && msg.result.message
+    ? msg.result.message
+    : "सर्वर पर डेटा सेव नहीं हुआ।"
+  ));
+ }
+});
+
+/* EXCEL HEADER DETECTION */
+function normalizeHeader(value){
  return String(value||"")
- .toLowerCase()
- .replace(/[\s\u00a0\-_.\/()ः:]/g,"");
+  .toLowerCase()
+  .replace(/[\s\u00a0\-_.\/()ः:]/g,"");
 }
 
 function findHeaderRow(data){
-
  for(let i=0;i<Math.min(data.length,40);i++){
-
   const row=data[i].map(normalizeHeader);
-
-  if(row.some(x=>
-   x.includes("workcode") ||
-   x.includes("कार्यकोड")
-  )){
+  if(row.some(x=>x.includes("workcode")||x.includes("कार्यकोड"))){
    return i;
   }
  }
-
  return -1;
 }
 
-function submitUpload(data){
-
- const form=$("uploadForm");
-
- form.action=getApi();
-
- $("payload").value=JSON.stringify(data);
-
- form.submit();
-}
-
+/* UPLOAD EXCEL */
 let uploadBusy=false;
 
 async function uploadExcel(type){
-
  if(uploadBusy){
   alert("एक Upload पूरा होने के बाद दूसरा Upload करें।");
   return;
  }
 
- const input=type==="NREGA"?
- $("nregaFile"):$("vbFile");
-
- const statusId=type==="NREGA"?
- "nregaStatus":"vbStatus";
-
- const buttonId=type==="NREGA"?
- "nregaBtn":"vbBtn";
-
+ const input=type==="NREGA"?$("nregaFile"):$("vbFile");
+ const statusId=type==="NREGA"?"nregaStatus":"vbStatus";
+ const buttonId=type==="NREGA"?"nregaBtn":"vbBtn";
  const file=input.files[0];
 
  if(!file){
@@ -334,24 +260,22 @@ async function uploadExcel(type){
   return;
  }
 
+ if(!confirm(
+  type+" का नया डेटा Upload होगा।\n"+
+  "इससे पुराना "+type+" डेटा बदलेगा।\n\nक्या आगे बढ़ें?"
+ )) return;
+
  uploadBusy=true;
  $(buttonId).disabled=true;
 
  try{
-
-  if(!window.XLSX)
-   throw Error("Excel Library लोड नहीं हुई। इंटरनेट जाँचें।");
-
+  if(!window.XLSX) throw Error("Excel Library लोड नहीं हुई।");
   getApi();
 
   show(statusId,"Excel फाइल पढ़ी जा रही है...");
 
   const buffer=await file.arrayBuffer();
-
-  const workbook=XLSX.read(buffer,{
-   type:"array"
-  });
-
+  const workbook=XLSX.read(buffer,{type:"array"});
   const sheet=workbook.Sheets[workbook.SheetNames[0]];
 
   const data=XLSX.utils.sheet_to_json(sheet,{
@@ -361,78 +285,67 @@ async function uploadExcel(type){
   });
 
   const headerIndex=findHeaderRow(data);
-
   if(headerIndex===-1)
    throw Error("Excel में Work Code वाला Header नहीं मिला।");
 
-  const headers=data[headerIndex].map(x=>
-   String(x||"").trim()
-  );
+  const headers=data[headerIndex].map(x=>String(x||"").trim());
 
   const rows=data.slice(headerIndex+1)
    .filter(row=>row.some(v=>String(v).trim()))
    .map(row=>headers.map((h,i)=>row[i]??""));
 
-  if(!rows.length)
-   throw Error("Excel में कोई रिकॉर्ड नहीं मिला।");
+  if(!rows.length) throw Error("Excel में कोई रिकॉर्ड नहीं मिला।");
 
   show(statusId,
-   "कुल "+rows.length+" रिकॉर्ड मिले।\nUpload भेजा जा रहा है..."
+   "कुल "+rows.length+" रिकॉर्ड मिले।\nGoogle Server पर भेजे जा रहे हैं..."
   );
 
-  submitUpload({
+  const result=await postRequest({
    action:"saveData",
    type:type,
    headers:headers,
    rows:rows
   });
 
+  const saved=result.data ? result.data.records : result.records;
+
+  if(saved===undefined) throw Error("Server ने रिकॉर्ड संख्या नहीं भेजी।");
+
   show(statusId,
-   "Upload अनुरोध भेज दिया गया है।\n"+
-   "कुल रिकॉर्ड: "+rows.length+
-   "\nGoogle Spreadsheet में "+type+"_DATA शीट जाँचें।"+
-   "\nयह संदेश सर्वर पर Save होने की पुष्टि नहीं है।",
+   "सफलतापूर्वक सेव हो गया!\n"+
+   "डेटा प्रकार: "+type+
+   "\nसेव रिकॉर्ड: "+saved+
+   "\nशीट: "+type+"_DATA"+
+   "\nReport ID: "+(result.data?.reportId||result.reportId||"-"),
    "success"
   );
 
+  input.value="";
+  loadDatabaseStatus();
+
  }catch(e){
-
-  show(statusId,
-   "UPLOAD असफल!\n"+e.message,
-   "error"
-  );
-
+  show(statusId,"UPLOAD असफल!\n"+e.message,"error");
  }finally{
-
   uploadBusy=false;
   $(buttonId).disabled=false;
-
  }
-
 }
 
+/* REPORT HISTORY */
 async function loadHistory(){
-
  try{
-
   show("historyStatus","रिपोर्ट हिस्ट्री लोड हो रही है...");
 
-  const result=await apiCall({
-   action:"getHistory"
-  });
+  const result=await postRequest({action:"getHistory"});
+  const records=result.data;
 
-  if(!Array.isArray(result)||result.length===0){
-
+  if(!Array.isArray(records)||records.length===0){
    show("historyStatus","अभी कोई रिपोर्ट हिस्ट्री उपलब्ध नहीं है।");
-
    $("historyTable").innerHTML="";
    return;
   }
 
-  show("historyStatus",
-   "कुल रिपोर्ट: "+result.length,
-   "success"
-  );
+  show("historyStatus","कुल रिपोर्ट: "+records.length,"success");
 
   $("historyTable").innerHTML=`
   <table>
@@ -445,7 +358,7 @@ async function loadHistory(){
     </tr>
    </thead>
    <tbody>
-   ${result.map(r=>`
+   ${records.map(r=>`
     <tr>
      <td>${escapeHTML(r.reportId)}</td>
      <td>${escapeHTML(r.reportDate)}</td>
@@ -455,29 +368,39 @@ async function loadHistory(){
    `).join("")}
    </tbody>
   </table>`;
-
  }catch(e){
+  show("historyStatus","हिस्ट्री लोड नहीं हुई: "+e.message,"error");
+ }
+}
 
-  show("historyStatus",
-   "हिस्ट्री लोड नहीं हुई: "+e.message,
-   "error"
+/* DATABASE STATUS */
+async function loadDatabaseStatus(){
+ try{
+  show("dbStatus","डेटाबेस जाँच हो रही है...");
+
+  const result=await postRequest({action:"getDatabaseStatus"});
+  const d=result.data;
+
+  $("dbStats").innerHTML=`
+   <div class="stat">NREGA रिकॉर्ड<strong>${Number(d.nregaRecords)||0}</strong></div>
+   <div class="stat">VBGRAMG रिकॉर्ड<strong>${Number(d.vbgramgRecords)||0}</strong></div>
+   <div class="stat">Merged रिकॉर्ड<strong>${Number(d.mergedRecords)||0}</strong></div>
+  `;
+
+  show("dbStatus",
+   "डेटाबेस सफलतापूर्वक कनेक्ट है।\n"+(d.spreadsheetUrl||""),
+   "success"
   );
-
+ }catch(e){
+  show("dbStatus","डेटाबेस जाँच असफल: "+e.message,"error");
  }
 }
 
 function escapeHTML(value){
-
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
-
 }
-
 </script>
 
 </body>
