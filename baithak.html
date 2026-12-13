@@ -1,108 +1,369 @@
 
-/********************************************************
- * MASIK BAITHAK - DATA API
- ********************************************************/
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MASIK BAITHAK</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#17233b;font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#14213d,#2457a7);color:white;padding:24px}
+main{max-width:1100px;margin:20px auto;padding:0 14px}
+h1{margin:0}
+h2{font-size:19px;margin:0 0 12px}
+.card{background:white;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 4px 18px #10294b12}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin:7px 0}
+button{padding:11px 14px;border:0;border-radius:8px;background:#2457a7;color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+.green{background:#16845b}
+.light{background:#eaf0fa;color:#23416e}
+.note{font-size:13px;color:#64748b;line-height:1.5}
+.status{white-space:pre-wrap;background:#eef3fa;padding:11px;border-radius:8px;margin-top:10px}
+.ok{background:#e8f7ef;color:#126b48}
+.err{background:#fff0ef;color:#a21d16}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:9px;border-bottom:1px solid #e5eaf1;text-align:left;white-space:nowrap}
+th{background:#edf2fa}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:#f2f6fc;padding:12px;border-radius:9px}
+.kpi b{display:block;font-size:22px}
+</style>
+</head>
+<body>
 
-function doPost(e) {
-  try {
-    const req = JSON.parse(e.postData.contents || "{}");
-    let result;
+<header>
+<h1>MASIK BAITHAK</h1>
+<div>मासिक बैठक | मनरेगा कार्यों की स्थिति एवं प्रगति</div>
+</header>
 
-    if (req.action === "saveData") {
-      result = saveData(req);
-    } else if (req.action === "getHistory") {
-      result = getHistory();
-    } else if (req.action === "getReport") {
-      result = getReport(req.reportId);
-    } else {
-      throw new Error("Invalid action");
-    }
+<main>
 
-    return jsonOutput({
-      success: true,
-      data: result
-    });
+<section class="card">
+<h2>Google Apps Script API</h2>
+<input id="api" placeholder="Apps Script /exec URL">
+<button onclick="saveUrl()">URL सेव करें</button>
+<button class="light" onclick="testApi()">API जाँचें</button>
+<div id="apiMsg" class="status">API URL डालें।</div>
+</section>
 
-  } catch (err) {
-    return jsonOutput({
-      success: false,
-      message: err.message
-    });
-  }
+<div class="grid">
+
+<section class="card">
+<h2>सरकारी साइट से डेटा</h2>
+<p class="note">
+सरकारी पोर्टल पर रिपोर्ट खोलें, Excel डाउनलोड करें और Upload विकल्प से अपलोड करें।
+सीधे ऑटो-रीड की गारंटी नहीं है।
+</p>
+<button onclick="window.open(NREGA_URL,'_blank')">NREGA साइट खोलें</button>
+<button class="light" onclick="window.open(VB_URL,'_blank')">VBGRAMG साइट खोलें</button>
+</section>
+
+<section class="card">
+<h2>Excel से अलग-अलग Upload</h2>
+
+<b>NREGA Excel (FIXED)</b>
+<input type="file" id="nfile" accept=".xlsx,.xls,.csv">
+<button onclick="upload('NREGA')">NREGA Upload</button>
+
+<hr>
+
+<b>VBGRAMG Excel (VARIABLE)</b>
+<input type="file" id="vfile" accept=".xlsx,.xls,.csv">
+<button onclick="upload('VBGRAMG')">VBGRAMG Upload</button>
+
+<div id="upMsg" class="status">दोनों फाइलें अलग-अलग अपलोड होंगी।</div>
+</section>
+
+</div>
+
+<section class="card">
+<h2>डेटा एवं रिपोर्ट</h2>
+<button class="light" onclick="status()">डेटा स्थिति</button>
+<button class="light" onclick="merge()">Work Code से मर्ज करें</button>
+<button class="green" onclick="snapshot()">आज की रिपोर्ट सेव करें</button>
+<div id="dataMsg" class="status">पहले Excel डेटा अपलोड करें।</div>
+</section>
+
+<section class="card">
+<h2>मासिक रिपोर्ट हिस्ट्री एवं तुलना</h2>
+<button onclick="history()">रिपोर्ट सूची Refresh</button>
+
+<div class="grid">
+<div>
+<label>पहली रिपोर्ट</label>
+<select id="ra"><option value="">रिपोर्ट चुनें</option></select>
+</div>
+<div>
+<label>दूसरी रिपोर्ट</label>
+<select id="rb"><option value="">रिपोर्ट चुनें</option></select>
+</div>
+</div>
+
+<button class="green" onclick="compare()">तुलना करें</button>
+<div id="hist" class="table"></div>
+<div id="cmp"></div>
+</section>
+
+</main>
+
+<script>
+
+const NREGA_URL="https://mnregaweb4.dord.gov.in/netnregarep/dynamic_work_details.aspx?payload=pn_0x3ZfmYnWd04a5iuSOljaNS5e2SbBah-dXYKIxAyFC7VDcASN9vkGBnNOMqvNfe00rPBD7VIEYvaQblT0CK27AjeeywbtHYiGGvkCPZ4ZSh4JLZTEFUiMhADpjt3zJiAb3OWtSxTxNs11rtEngnEv2NbHJvjnH1mW2u5WY7krc4za5B8FRDKwGARBD9v6";
+
+const VB_URL="https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload=Od7bTbTZ-PtKjKRT6pLtub8wa0sxQvvM9-nbZsn_5rsNL7u0iHc93It3oqWfTmhq7YjiLIu2j5yICwwBkiopXr1Xi2MnROzjJPBs8QMSAlUMw1wmpBovErTabod7sBvdrn4peIJWStF5Q45gzlLpz7xAfOBWaaofVo08rUa51hHTmYQvnSQcoC0DYb38bE7t";
+
+let reports=[];
+
+const $=id=>document.getElementById(id);
+
+function say(id,t,c=""){
+$(id).textContent=t;
+$(id).className="status "+c;
 }
 
-function jsonOutput(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
+function url(){
+return $("api").value.trim();
 }
 
-function saveData(req) {
-  const ss = getDatabase();
-  const type = req.type;
-
-  if (!["NREGA", "VBGRAMG"].includes(type)) {
-    throw new Error("गलत डेटा प्रकार");
-  }
-
-  if (!Array.isArray(req.headers) ||
-      !Array.isArray(req.rows)) {
-    throw new Error("Excel डेटा सही नहीं है");
-  }
-
-  const sheetName = type + "_DATA";
-  const sh = ss.getSheetByName(sheetName);
-
-  sh.clearContents();
-
-  sh.getRange(1, 1, 1, req.headers.length)
-    .setValues([req.headers]);
-
-  if (req.rows.length) {
-    sh.getRange(
-      2, 1,
-      req.rows.length,
-      req.headers.length
-    ).setValues(req.rows);
-  }
-
-  return {
-    type: type,
-    records: req.rows.length,
-    message: type + " डेटा सेव हो गया"
-  };
+function saveUrl(){
+localStorage.setItem("MASIK_API",url());
+say("apiMsg","API URL सेव हो गया।","ok");
 }
 
-function getHistory() {
-  const sh = getDatabase()
-    .getSheetByName("REPORT_HISTORY");
+async function call(data){
+if(!url())throw Error("पहले API URL डालें और सेव करें");
 
-  const values = sh.getDataRange().getValues();
+const r=await fetch(url(),{
+method:"POST",
+body:JSON.stringify(data)
+});
 
-  return values.slice(1).map(r => ({
-    reportId: r[0],
-    reportDate: r[1],
-    source: r[2],
-    records: r[3]
-  }));
+const j=await r.json();
+
+if(!j.success)throw Error(j.message||"API त्रुटि");
+
+return j.data;
 }
 
-function getReport(reportId) {
-  const sh = getDatabase()
-    .getSheetByName("REPORT_HISTORY");
-
-  const values = sh.getDataRange().getValues();
-
-  const row = values.find((r, i) =>
-    i > 0 && String(r[0]) === String(reportId)
-  );
-
-  if (!row) throw new Error("रिपोर्ट नहीं मिली");
-
-  return {
-    reportId: row[0],
-    reportDate: row[1],
-    source: row[2],
-    records: row[3]
-  };
+async function testApi(){
+try{
+let r=await fetch(url());
+let j=await r.json();
+say("apiMsg",j.message||"API चालू","ok");
+}catch(e){
+say("apiMsg",e.message,"err");
 }
+}
+
+function findHeader(a){
+for(let i=0;i<Math.min(a.length,30);i++){
+let row=a[i].map(x=>String(x||"").toLowerCase().replace(/\s/g,""));
+if(row.some(x=>x.includes("workcode")||x==="कार्यकोड"||x.includes("कार्यकोड")))return i;
+}
+return -1;
+}
+
+async function upload(type){
+
+const f=$(type==="NREGA"?"nfile":"vfile").files[0];
+
+if(!f){
+say("upMsg",type+" Excel चुनें","err");
+return;
+}
+
+try{
+
+if(!window.XLSX)throw Error("Excel library लोड नहीं हुई; इंटरनेट जाँचें");
+
+const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});
+const ws=wb.Sheets[wb.SheetNames[0]];
+
+const a=XLSX.utils.sheet_to_json(ws,{
+header:1,
+defval:"",
+raw:false
+});
+
+const hi=findHeader(a);
+
+if(hi<0)throw Error("पहली शीट में Work Code header नहीं मिला");
+
+const headers=a[hi].map(x=>String(x||"").trim());
+
+const rows=a.slice(hi+1)
+.filter(r=>r.some(v=>String(v).trim()))
+.map(r=>headers.map((_,i)=>r[i]??""));
+
+const d=await call({
+action:"saveDataset",
+type,
+headers,
+rows
+});
+
+say("upMsg",
+type+" अपलोड सफल\nRows: "+d.uploadedRows+"\nUnique Work Codes: "+d.mergedRows,
+"ok"
+);
+
+await status();
+
+}catch(e){
+say("upMsg",e.message,"err");
+}
+}
+
+async function status(){
+try{
+let d=await call({action:"getStatus"});
+
+say("dataMsg",
+`NREGA: ${d.nregaRows}
+VBGRAMG: ${d.vbgramgRows}
+Merged Work Codes: ${d.mergedRows}
+Database: ${d.spreadsheetUrl}`,
+"ok"
+);
+
+}catch(e){
+say("dataMsg",e.message,"err");
+}
+}
+
+async function merge(){
+try{
+let d=await call({action:"mergeNow"});
+
+say("dataMsg",
+`Merge पूरा
+NREGA: ${d.nregaRows}
+VBGRAMG: ${d.vbgramgRows}
+Unique Work Codes: ${d.mergedRows}`,
+"ok"
+);
+
+}catch(e){
+say("dataMsg",e.message,"err");
+}
+}
+
+async function snapshot(){
+try{
+let d=await call({action:"saveSnapshot"});
+
+say("dataMsg",
+`${d.message}
+तारीख: ${d.reportDate}
+कार्य: ${d.mergedRows}`,
+"ok"
+);
+
+await history();
+
+}catch(e){
+say("dataMsg",e.message,"err");
+}
+}
+
+async function history(){
+
+try{
+
+reports=await call({action:"getHistory"});
+
+const options=reports.map(r=>
+`<option value="${esc(r.reportId)}">${esc(r.reportDate)} (${r.mergedRows})</option>`
+).join("");
+
+$("ra").innerHTML='<option value="">रिपोर्ट चुनें</option>'+options;
+$("rb").innerHTML='<option value="">रिपोर्ट चुनें</option>'+options;
+
+$("hist").innerHTML=reports.length
+?'<table><tr><th>तारीख</th><th>NREGA</th><th>VBGRAMG</th><th>कुल Work Code</th></tr>'+
+reports.map(r=>`<tr><td>${esc(r.reportDate)}</td><td>${r.nregaRows}</td><td>${r.vbgramgRows}</td><td>${r.mergedRows}</td></tr>`).join("")+
+'</table>'
+:"अभी कोई रिपोर्ट सेव नहीं है";
+
+}catch(e){
+$("hist").textContent=e.message;
+}
+}
+
+async function compare(){
+
+const a=$("ra").value;
+const b=$("rb").value;
+
+if(!a||!b||a===b){
+$("cmp").textContent="दो अलग रिपोर्ट चुनें";
+return;
+}
+
+try{
+
+const [x,y]=await Promise.all([
+call({action:"getSnapshot",reportId:a}),
+call({action:"getSnapshot",reportId:b})
+]);
+
+const ix=x.headers.findIndex(h=>
+String(h).toLowerCase().replace(/\s/g,"").includes("workcode")
+);
+
+const iy=y.headers.findIndex(h=>
+String(h).toLowerCase().replace(/\s/g,"").includes("workcode")
+);
+
+const mx={},my={};
+
+x.rows.forEach(r=>{
+let c=String(r[ix>=0?ix:0]||"").trim();
+if(c)mx[c]=1;
+});
+
+y.rows.forEach(r=>{
+let c=String(r[iy>=0?iy:0]||"").trim();
+if(c)my[c]=1;
+});
+
+let added=Object.keys(my).filter(k=>!mx[k]).length;
+let removed=Object.keys(mx).filter(k=>!my[k]).length;
+let common=Object.keys(my).filter(k=>mx[k]).length;
+
+$("cmp").innerHTML=`
+<div class="kpis">
+<div class="kpi">पहली रिपोर्ट<b>${esc(x.reportDate)}</b></div>
+<div class="kpi">दूसरी रिपोर्ट<b>${esc(y.reportDate)}</b></div>
+<div class="kpi">नए Work Code<b>${added}</b></div>
+<div class="kpi">दोनों में मौजूद<b>${common}</b></div>
+<div class="kpi">अब नहीं मिले<b>${removed}</b></div>
+</div>
+<p class="note">
+यह अभी Work Code के आधार पर तुलना है।
+राशि, व्यय और मानव दिवस की प्रगति गणना वास्तविक Excel headers की पुष्टि के बाद जोड़ेंगे।
+</p>`;
+
+}catch(e){
+$("cmp").textContent=e.message;
+}
+}
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+$("api").value=localStorage.getItem("MASIK_API")||"";
+
+</script>
+</body>
+</html>
