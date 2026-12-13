@@ -1,1 +1,108 @@
 
+/********************************************************
+ * MASIK BAITHAK - DATA API
+ ********************************************************/
+
+function doPost(e) {
+  try {
+    const req = JSON.parse(e.postData.contents || "{}");
+    let result;
+
+    if (req.action === "saveData") {
+      result = saveData(req);
+    } else if (req.action === "getHistory") {
+      result = getHistory();
+    } else if (req.action === "getReport") {
+      result = getReport(req.reportId);
+    } else {
+      throw new Error("Invalid action");
+    }
+
+    return jsonOutput({
+      success: true,
+      data: result
+    });
+
+  } catch (err) {
+    return jsonOutput({
+      success: false,
+      message: err.message
+    });
+  }
+}
+
+function jsonOutput(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function saveData(req) {
+  const ss = getDatabase();
+  const type = req.type;
+
+  if (!["NREGA", "VBGRAMG"].includes(type)) {
+    throw new Error("गलत डेटा प्रकार");
+  }
+
+  if (!Array.isArray(req.headers) ||
+      !Array.isArray(req.rows)) {
+    throw new Error("Excel डेटा सही नहीं है");
+  }
+
+  const sheetName = type + "_DATA";
+  const sh = ss.getSheetByName(sheetName);
+
+  sh.clearContents();
+
+  sh.getRange(1, 1, 1, req.headers.length)
+    .setValues([req.headers]);
+
+  if (req.rows.length) {
+    sh.getRange(
+      2, 1,
+      req.rows.length,
+      req.headers.length
+    ).setValues(req.rows);
+  }
+
+  return {
+    type: type,
+    records: req.rows.length,
+    message: type + " डेटा सेव हो गया"
+  };
+}
+
+function getHistory() {
+  const sh = getDatabase()
+    .getSheetByName("REPORT_HISTORY");
+
+  const values = sh.getDataRange().getValues();
+
+  return values.slice(1).map(r => ({
+    reportId: r[0],
+    reportDate: r[1],
+    source: r[2],
+    records: r[3]
+  }));
+}
+
+function getReport(reportId) {
+  const sh = getDatabase()
+    .getSheetByName("REPORT_HISTORY");
+
+  const values = sh.getDataRange().getValues();
+
+  const row = values.find((r, i) =>
+    i > 0 && String(r[0]) === String(reportId)
+  );
+
+  if (!row) throw new Error("रिपोर्ट नहीं मिली");
+
+  return {
+    reportId: row[0],
+    reportDate: row[1],
+    source: row[2],
+    records: row[3]
+  };
+}
