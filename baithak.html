@@ -37,6 +37,7 @@ table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
 th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 th{background:#eaf0f7;position:sticky;top:0;z-index:1}
 tr:hover td{background:#f8fafc}
+tfoot td{background:#dbeafe;font-weight:bold}
 .note{font-size:12px;color:#64748b;line-height:1.6}
 footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 @media(max-width:600px){header h1{font-size:21px}}
@@ -75,8 +76,9 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 <p class="note">
 NREGA का डेटा FIXED रहेगा और VBGRAMG का डेटा हर माह अपडेट किया जा सकेगा।
 एक ही Work Code की स्वीकृत राशि एक बार गिनी जाएगी।
-Booked, Paid और Mandays दोनों स्रोतों से जोड़े जाएँगे।
-CLUSTER और SUB ENG का नाम 109 पंचायतों की Master Mapping से लिया जाएगा।
+Booked और Paid दोनों स्रोतों से जोड़े जाएँगे।
+मानव दिवस के लिए एक ही Work Code का दोहरा योग नहीं होगा।
+CLUSTER और SUB ENG का नाम पंचायत Master Mapping से लिया जाएगा।
 </p>
 </section>
 
@@ -93,6 +95,7 @@ CLUSTER और SUB ENG का नाम 109 पंचायतों की Mast
 <button class="tab active" data-view="main">Main Suchi</button>
 <button class="tab" data-view="cluster">Cluster / Sub Eng</button>
 <button class="tab" data-view="panchayat">Panchayat Report</button>
+<button class="tab" data-view="category">कार्य श्रेणीवार रिपोर्ट</button>
 <button class="tab" data-view="compare">Report Comparison</button>
 </div>
 
@@ -147,10 +150,43 @@ let comparisonRows=[];
 
 const $ = id => document.getElementById(id);
 
+// ==================================================
+// 2. 32 WORK CATEGORIES
+// ==================================================
+
 const CATEGORIES=[
-"Rural Connectivity",
-"Water Conservation and Water Harvesting",
-"Works on Individuals Land (Category IV)"
+"हितेषी कपिल धारा कूप",
+"खेत तालाब",
+"नंदन फल्लोदयान",
+"प्रधान मंत्री आवास",
+"अन्य कार्य",
+"आंगनवाड़ी भवन",
+"खेल मैदान",
+"गोशाला निर्माण",
+"चबूतरा निर्माण",
+"चारागाह",
+"चेक डेम",
+"चेक डेम मरम्मत",
+"तालाब मरम्मत",
+"नवीन तालाब निर्माण",
+"नाली निर्माण",
+"पार्कोलेशन टैंक",
+"पुलिया निर्माण",
+"प्लांटेशन",
+"रिचार्ज पिट",
+"लैंड लेवलिंग",
+"शांतिधाम निर्माण",
+"सामुदायिक भवन पंचायत भवन",
+"सार्वजनिक कूप",
+"सी एस सी निर्माण",
+"सी पी डब्लू",
+"सी सी रोड निर्माण",
+"सुदूर सड़क ,खेत सड़क, अप्रोच रोड़",
+"एक बगिया मां के नाम",
+"स्टॉप डेम मरम्मत कार्य",
+"स्वच्छता कार्य",
+"VB-GRAM-G-कंटूर ट्रेंच",
+"VB-GRAM-G--रूप टॉप हार्वेस्टिंग"
 ];
 
 const COLS=[
@@ -161,6 +197,7 @@ const COLS=[
 ["Work Start Fin Year","year"],
 ["Work Code","code"],
 ["Work Category","category"],
+["Master Work Category","masterCategory"],
 ["Work Name","name"],
 ["Agency Name","agency"],
 ["Sanction Wages","sanctionWages"],
@@ -176,6 +213,7 @@ const COLS=[
 ["Since Inception Paid Material","paidSinceMaterial"],
 ["Total Mandays","mandays"],
 ["Current FY Mandays","fyMandays"],
+["शेष मानव दिवस","remainingMandays"],
 ["Work Started Date","startDate"],
 ["Work Status","status"],
 ["VBGRAMG Work","vbWork"],
@@ -183,7 +221,7 @@ const COLS=[
 ];
 
 // ==================================================
-// 2. COLUMN ALIASES
+// 3. COLUMN ALIASES
 // ==================================================
 
 const ALIASES={
@@ -193,21 +231,49 @@ cluster:["CLUSTER","Cluster","Sector"],
 engineer:["SUB ENG","Sub Engineer","Sub-Engineer","उपयंत्री"],
 panchayat:["Panchayat Name","Gram Panchayat","Panchayat","ग्राम पंचायत"],
 year:["Work Start Fin Year","Financial Year","वित्तीय वर्ष"],
-category:["Work Category","Category","कार्य श्रेणी"],
+
+category:[
+"Work Category Name",
+"Work Category",
+"Category",
+"कार्य श्रेणी"
+],
+
+masterCategory:[
+"Master Work Category Name",
+"Master Work Category"
+],
+
 agency:["Agency Name","Agency"],
+
 sanctionWages:["Sanction Wages","स्वीकृत मजदूरी"],
 sanctionMaterial:["Sanction Material","स्वीकृत सामग्री"],
 sanctionTotal:["Sanction Total","Total Sanction","कुल स्वीकृत राशि"],
+
 bookFyWages:["Current FY Booked Wages","Current Financial Year Booked Wages"],
 bookFyMaterial:["Current FY Booked Material","Current Financial Year Booked Material"],
 paidFyWages:["Current FY Paid Wages","Current Financial Year Paid Wages"],
 paidFyMaterial:["Current FY Paid Material","Current Financial Year Paid Material"],
+
 bookSinceWages:["Since Inception Booked Wages","Since Start Booked Wages"],
 bookSinceMaterial:["Since Inception Booked Material","Since Start Booked Material"],
 paidSinceWages:["Since Inception Paid Wages","Since Start Paid Wages"],
 paidSinceMaterial:["Since Inception Paid Material","Since Start Paid Material"],
-mandays:["Total Mandays","Total Man Days","मानव दिवस"],
-fyMandays:["Current FY Mandays","Current Financial Year Mandays"],
+
+mandays:[
+"Total Mandays",
+"Total Man Days",
+"Total Mandays Generated",
+"मानव दिवस"
+],
+
+fyMandays:[
+"Mandays generated in current Fin Year",
+"Mandays Generated in Current Financial Year",
+"Current FY Mandays",
+"Current Financial Year Mandays"
+],
+
 startDate:["Work Started Date","Start Date"],
 status:["Work Status","Status"],
 vbWork:["VBGRAMG Work","Is VBGRAMG Work"],
@@ -215,7 +281,10 @@ jcn:["Individual Beneficiary JCN","Job Card No","JCN"]
 };
 
 function normalize(s){
-return String(s??"").toLowerCase().replace(/[\s_\-./()ः:]/g,"").trim();
+return String(s??"")
+.toLowerCase()
+.replace(/[\s_\-./()ः:]/g,"")
+.trim();
 }
 
 function findIndex(headers,key){
@@ -229,6 +298,7 @@ for(let i=0;i<headers.length;i++){
 let h=normalize(headers[i]);
 if(h && names.some(n=>n.length>4&&(h.includes(n)||n.includes(h))))return i;
 }
+
 return -1;
 }
 
@@ -246,8 +316,88 @@ function readValue(row,idx){
 return idx<0?"":row[idx]??"";
 }
 
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
 // ==================================================
-// 2A. 109 PANCHAYAT MASTER MAPPING
+// 4. CATEGORY MATCHING
+// ==================================================
+
+function normalizeCategory(s){
+return String(s??"")
+.toLowerCase()
+.replace(/[\s_\-./(),ः:]/g,"")
+.trim();
+}
+
+const CATEGORY_ALIASES={
+"हितेषी कपिल धारा कूप":["कपिल धारा","कपिलधारा","हितग्राही कपिल धारा","हितेषी कपिल धारा"],
+"खेत तालाब":["खेत तालाब","खेततालाब","फार्म पॉन्ड","farm pond"],
+"नंदन फल्लोदयान":["नंदन फलोद्यान","नंदनफलोंद्यान","फलोद्यान","नंदन फल्लोदयान"],
+"प्रधान मंत्री आवास":["प्रधानमंत्री आवास","प्रधान मंत्री आवास","pm awas","pmay"],
+"आंगनवाड़ी भवन":["आंगनवाड़ी","आंगनवाड़ी भवन"],
+"खेल मैदान":["खेल मैदान","खेलमैदान"],
+"गोशाला निर्माण":["गोशाला","गौशाला","गोशाला निर्माण"],
+"चबूतरा निर्माण":["चबूतरा","चबूतरा निर्माण"],
+"चारागाह":["चारागाह","चरागाह"],
+"चेक डेम":["चेक डेम निर्माण","चेकडेम","check dam"],
+"चेक डेम मरम्मत":["चेक डेम मरम्मत","चेकडेम मरम्मत"],
+"तालाब मरम्मत":["तालाब मरम्मत","पुराना तालाब मरम्मत"],
+"नवीन तालाब निर्माण":["नवीन तालाब","नया तालाब","तालाब निर्माण"],
+"नाली निर्माण":["नाली","नाली निर्माण"],
+"पार्कोलेशन टैंक":["पार्कोलेशन टैंक","परकोलेशन टैंक","percolation tank"],
+"पुलिया निर्माण":["पुलिया","पुलिया निर्माण"],
+"प्लांटेशन":["प्लांटेशन","वृक्षारोपण","plantation"],
+"रिचार्ज पिट":["रिचार्ज पिट","recharge pit"],
+"लैंड लेवलिंग":["लैंड लेवलिंग","भूमि समतलीकरण","land leveling"],
+"शांतिधाम निर्माण":["शांतिधाम","शांतिधाम निर्माण"],
+"सामुदायिक भवन पंचायत भवन":["सामुदायिक भवन","पंचायत भवन","सामुदायिक भवन पंचायत भवन"],
+"सार्वजनिक कूप":["सार्वजनिक कूप","सार्वजनिक कुआं"],
+"सी एस सी निर्माण":["सीएससी","csc","सी एस सी"],
+"सी पी डब्लू":["सीपीडब्लू","cpw","सी पी डब्लू"],
+"सी सी रोड निर्माण":["सीसी रोड","सी सी रोड","cc road"],
+"सुदूर सड़क ,खेत सड़क, अप्रोच रोड़":["सुदूर सड़क","खेत सड़क","अप्रोच रोड","approach road"],
+"एक बगिया मां के नाम":["एक बगिया मां के नाम","एक बगिया माँ के नाम"],
+"स्टॉप डेम मरम्मत कार्य":["स्टॉप डेम मरम्मत","स्टॉपडेम मरम्मत"],
+"स्वच्छता कार्य":["स्वच्छता","स्वच्छता कार्य"],
+"VB-GRAM-G-कंटूर ट्रेंच":["कंटूर ट्रेंच","contour trench"],
+"VB-GRAM-G--रूप टॉप हार्वेस्टिंग":["रूप टॉप हार्वेस्टिंग","रूफ टॉप हार्वेस्टिंग","roof top harvesting","rooftop harvesting"]
+};
+
+function getCategory(x){
+let values=[
+x.category,
+x.masterCategory
+].filter(Boolean).map(normalizeCategory);
+
+// पहले सटीक मिलान
+for(let c of CATEGORIES){
+let target=normalizeCategory(c);
+if(values.includes(target))return c;
+}
+
+// फिर alias के आधार पर मिलान
+for(let c of CATEGORIES){
+let aliases=CATEGORY_ALIASES[c]||[];
+for(let a of aliases){
+let n=normalizeCategory(a);
+if(values.some(v=>v.includes(n)||n.includes(v)))return c;
+}
+}
+
+// अज्ञात श्रेणी को अन्य कार्य में गिनेंगे
+return "अन्य कार्य";
+}
+
+// ==================================================
+// 5. 109 PANCHAYAT MASTER MAPPING
 // ==================================================
 
 const PANCHAYAT_MASTER = `
@@ -363,9 +513,7 @@ UMRED|Kartik Rajpoot-2|LAKHANWAS
 `;
 
 function normalizePanchayat(s){
-return String(s??"")
-.toUpperCase()
-.replace(/[^A-Z0-9]/g,"");
+return String(s??"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 }
 
 const PANCHAYAT_MAP=new Map(
@@ -379,7 +527,7 @@ normalizePanchayat(panchayat),
 );
 
 // ==================================================
-// 3. INDEXED DB
+// 6. INDEXED DB
 // ==================================================
 
 function openDB(){
@@ -429,7 +577,7 @@ r.onerror=()=>reject(r.error);
 }
 
 // ==================================================
-// 4. EXCEL READING
+// 7. EXCEL READING
 // ==================================================
 
 async function readExcel(file){
@@ -476,7 +624,7 @@ fileName:file.name
 }
 
 // ==================================================
-// 5. EXCEL DATA MAPPING
+// 8. EXCEL DATA MAPPING
 // ==================================================
 
 function mapFile(data,source){
@@ -513,7 +661,7 @@ return o;
 }
 
 // ==================================================
-// 6. MERGE NREGA + VBGRAMG + PANCHAYAT MAPPING
+// 9. MERGE NREGA + VBGRAMG
 // ==================================================
 
 function mergeRows(nrega,vb){
@@ -537,6 +685,7 @@ obj.panchayat=x.panchayat;
 obj.year=x.year;
 obj.name=x.name;
 obj.category=x.category;
+obj.masterCategory=x.masterCategory;
 obj.agency=x.agency;
 
 [
@@ -559,8 +708,8 @@ let o=map.get(key);
 
 // खाली जानकारी को दूसरी फाइल से भरना
 [
-"panchayat","year","name","category","agency",
-"startDate","status","jcn"
+"panchayat","year","name","category","masterCategory",
+"agency","startDate","status","jcn"
 ].forEach(k=>{
 if(!o[k]&&x[k])o[k]=x[k];
 });
@@ -572,14 +721,18 @@ if(!o[k]&&x[k])o[k]=x[k];
 o[k]=Math.max(o[k]||0,x[k]||0);
 });
 
-// Booked, Paid और Mandays दोनों फाइलों से जोड़ना
+// Booked और Paid दोनों फाइलों से जोड़ना
 [
 "bookFyWages","bookFyMaterial","paidFyWages",
 "paidFyMaterial","bookSinceWages","bookSinceMaterial",
-"paidSinceWages","paidSinceMaterial","mandays","fyMandays"
+"paidSinceWages","paidSinceMaterial"
 ].forEach(k=>{
 o[k]+=x[k]||0;
 });
+
+// Mandays: एक Work Code के लिए दोनों में से बड़ा मान
+o.mandays=Math.max(o.mandays||0,x.mandays||0);
+o.fyMandays=Math.max(o.fyMandays||0,x.fyMandays||0);
 
 if(text(x.vbWork).toUpperCase()==="YES"||x.source==="VBGRAMG"){
 o.vbWork="Yes";
@@ -608,13 +761,19 @@ x.engineer="MAPPING NOT FOUND";
 x.cluster="MAPPING NOT FOUND";
 }
 
+// प्रत्येक कार्य का शेष मानव दिवस
+x.remainingMandays=Math.max(
+0,
+number(x.mandays)-number(x.fyMandays)
+);
+
 });
 
 return rows;
 }
 
 // ==================================================
-// 7. SUMMARY FUNCTIONS
+// 10. SUMMARY FUNCTIONS
 // ==================================================
 
 function sum(rows,key){
@@ -655,6 +814,8 @@ keys.forEach(k=>o[k]=x[k]);
 
 o.works=0;
 o.mandays=0;
+o.fyMandays=0;
+o.remainingMandays=0;
 o.sanction=0;
 o.paid=0;
 o.categories={};
@@ -670,12 +831,13 @@ let o=map.get(id);
 
 o.works++;
 o.mandays+=number(x.mandays);
+o.fyMandays+=number(x.fyMandays);
+o.remainingMandays=Math.max(0,o.mandays-o.fyMandays);
 o.sanction+=totalSanction(x);
 o.paid+=totalPaid(x);
 
-if(Object.prototype.hasOwnProperty.call(o.categories,x.category)){
-o.categories[x.category]++;
-}
+let category=getCategory(x);
+o.categories[category]++;
 });
 
 return [...map.values()].sort((a,b)=>{
@@ -686,7 +848,116 @@ return ka.localeCompare(kb,"en");
 }
 
 // ==================================================
-// 8. REPORT DISPLAY
+// 11. CATEGORY REPORT
+// ==================================================
+
+function categoryReport(rows){
+
+let map=new Map();
+
+rows.forEach(x=>{
+
+let id=text(x.cluster)+"||"+text(x.engineer);
+
+if(!map.has(id)){
+let o={
+cluster:x.cluster,
+engineer:x.engineer,
+works:0,
+mandays:0,
+fyMandays:0,
+remaining:0,
+categories:{}
+};
+
+CATEGORIES.forEach(c=>o.categories[c]=0);
+map.set(id,o);
+}
+
+let o=map.get(id);
+
+o.works++;
+o.mandays+=number(x.mandays);
+o.fyMandays+=number(x.fyMandays);
+o.categories[getCategory(x)]++;
+});
+
+let data=[...map.values()];
+
+data.forEach(o=>{
+o.remaining=Math.max(0,o.mandays-o.fyMandays);
+});
+
+data.sort((a,b)=>
+text(a.cluster).localeCompare(text(b.cluster),"en")
+);
+
+return data;
+}
+
+function renderCategoryReport(rows){
+
+let data=categoryReport(rows);
+
+let totals={works:0,mandays:0,fyMandays:0,remaining:0,categories:{}};
+
+CATEGORIES.forEach(c=>totals.categories[c]=0);
+
+let html="<table><thead><tr>";
+html+="<th>SNo</th><th>CLUSTER</th><th>SUB ENG</th>";
+
+CATEGORIES.forEach(c=>{
+html+="<th>"+esc(c)+"</th>";
+});
+
+html+="<th>Grand Total</th>";
+html+="<th>कुल मानव दिवस</th>";
+html+="<th>Mandays Generated</th>";
+html+="<th>शेष मानव दिवस</th>";
+html+="</tr></thead><tbody>";
+
+data.forEach((o,i)=>{
+
+totals.works+=o.works;
+totals.mandays+=o.mandays;
+totals.fyMandays+=o.fyMandays;
+totals.remaining+=o.remaining;
+
+html+="<tr>";
+html+="<td>"+(i+1)+"</td>";
+html+="<td>"+esc(o.cluster)+"</td>";
+html+="<td>"+esc(o.engineer)+"</td>";
+
+CATEGORIES.forEach(c=>{
+totals.categories[c]+=o.categories[c];
+html+="<td>"+money(o.categories[c])+"</td>";
+});
+
+html+="<td><b>"+money(o.works)+"</b></td>";
+html+="<td>"+money(o.mandays)+"</td>";
+html+="<td>"+money(o.fyMandays)+"</td>";
+html+="<td><b>"+money(o.remaining)+"</b></td>";
+html+="</tr>";
+});
+
+html+="</tbody><tfoot><tr>";
+html+="<td colspan='3'>Grand Total</td>";
+
+CATEGORIES.forEach(c=>{
+html+="<td>"+money(totals.categories[c])+"</td>";
+});
+
+html+="<td>"+money(totals.works)+"</td>";
+html+="<td>"+money(totals.mandays)+"</td>";
+html+="<td>"+money(totals.fyMandays)+"</td>";
+html+="<td>"+money(totals.remaining)+"</td>";
+html+="</tr></tfoot></table>";
+
+return html;
+}
+
+// ==================================================
+// 12. REPORT DISPLAY
 // ==================================================
 
 function renderSummary(rows,keys){
@@ -710,7 +981,7 @@ label:c
 ];
 
 let html="<table><thead><tr>";
-html+=headers.map(h=>"<th>"+h.label+"</th>").join("");
+html+=headers.map(h=>"<th>"+esc(h.label)+"</th>").join("");
 html+="</tr></thead><tbody>";
 
 data.forEach(x=>{
@@ -720,7 +991,7 @@ let v=h.key.startsWith("cat:")
 ?x.categories[h.key.slice(4)]
 :x[h.key];
 
-html+="<td>"+(typeof v==="number"?money(v):text(v))+"</td>";
+html+="<td>"+esc(typeof v==="number"?money(v):text(v))+"</td>";
 });
 html+="</tr>";
 });
@@ -732,7 +1003,7 @@ return html;
 function renderMain(rows){
 
 let html="<table><thead><tr>";
-html+=COLS.map(c=>"<th>"+c[0]+"</th>").join("");
+html+=COLS.map(c=>"<th>"+esc(c[0])+"</th>").join("");
 html+="</tr></thead><tbody>";
 
 rows.forEach(x=>{
@@ -741,15 +1012,9 @@ COLS.forEach(c=>{
 let k=c[1];
 let v=x[k];
 
-if([
-"sanctionWages","sanctionMaterial","sanctionTotal",
-"bookFyWages","bookFyMaterial","paidFyWages",
-"paidFyMaterial","bookSinceWages","bookSinceMaterial",
-"paidSinceWages","paidSinceMaterial"
-].includes(k)){
-v=money(v);
-}
-html+="<td>"+text(v)+"</td>";
+if(typeof v==="number")v=money(v);
+
+html+="<td>"+esc(v)+"</td>";
 });
 html+="</tr>";
 });
@@ -765,7 +1030,7 @@ let q=$("search").value.trim().toLowerCase();
 let rows=currentRows.filter(x=>{
 if(!q)return true;
 return [
-x.code,x.name,x.cluster,x.engineer,x.panchayat,x.category
+x.code,x.name,x.cluster,x.engineer,x.panchayat,x.category,x.masterCategory
 ].join(" ").toLowerCase().includes(q);
 });
 
@@ -783,6 +1048,10 @@ if(currentView==="panchayat"){
 html=renderSummary(rows,["cluster","engineer","panchayat"]);
 }
 
+if(currentView==="category"){
+html=renderCategoryReport(rows);
+}
+
 if(currentView==="compare"){
 html=$("comparison").innerHTML||"तुलना रिपोर्ट बनाएँ।";
 }
@@ -794,6 +1063,7 @@ let k=[
 ["कुल कार्य",currentRows.length],
 ["कुल मानव दिवस",money(sum(currentRows,"mandays"))],
 ["Current FY Mandays",money(sum(currentRows,"fyMandays"))],
+["शेष मानव दिवस",money(sum(currentRows,"remainingMandays"))],
 ["कुल स्वीकृत राशि",money(currentRows.reduce((a,x)=>a+totalSanction(x),0))],
 ["Booked Since Inception",money(currentRows.reduce((a,x)=>a+totalBooked(x),0))],
 ["Paid Since Inception",money(currentRows.reduce((a,x)=>a+totalPaid(x),0))],
@@ -801,12 +1071,12 @@ let k=[
 ];
 
 $("kpis").innerHTML=k.map(x=>
-"<div class='kpi'><small>"+x[0]+"</small><strong>"+x[1]+"</strong></div>"
+"<div class='kpi'><small>"+esc(x[0])+"</small><strong>"+esc(x[1])+"</strong></div>"
 ).join("");
 }
 
 // ==================================================
-// 9. DOWNLOAD EXCEL
+// 13. DOWNLOAD EXCEL
 // ==================================================
 
 function downloadExcel(){
@@ -827,6 +1097,7 @@ XLSX.utils.book_append_sheet(
 wb,XLSX.utils.json_to_sheet(main),"Main Suchi"
 );
 
+// Cluster Summary
 let cluster=groupRows(currentRows,["cluster","engineer"]).map(x=>{
 
 let o={
@@ -838,6 +1109,8 @@ CLUSTER:x.cluster,
 CATEGORIES.forEach(c=>o[c]=x.categories[c]);
 
 o["कुल मानव दिवस"]=x.mandays;
+o["Mandays Generated"]=x.fyMandays;
+o["शेष मानव दिवस"]=x.remainingMandays;
 o["कुल स्वीकृत राशि"]=x.sanction;
 o["कुल भुगतान (Since Inception)"]=x.paid;
 
@@ -848,6 +1121,7 @@ XLSX.utils.book_append_sheet(
 wb,XLSX.utils.json_to_sheet(cluster),"CLUSTER SUMMARY"
 );
 
+// Panchayat Summary
 let gp=groupRows(currentRows,["cluster","engineer","panchayat"]).map(x=>{
 
 let o={
@@ -858,6 +1132,8 @@ CLUSTER:x.cluster,
 };
 
 o["कुल मानव दिवस"]=x.mandays;
+o["Mandays Generated"]=x.fyMandays;
+o["शेष मानव दिवस"]=x.remainingMandays;
 o["कुल स्वीकृत राशि"]=x.sanction;
 o["कुल भुगतान"]=x.paid;
 
@@ -870,16 +1146,65 @@ XLSX.utils.book_append_sheet(
 wb,XLSX.utils.json_to_sheet(gp),"PANCHAYAT SUMMARY"
 );
 
+// Category Summary
 let cat=groupRows(currentRows,["category"]).map(x=>({
 "Work Category":x.category,
 "कुल कार्य":x.works,
 "कुल मानव दिवस":x.mandays,
+"Mandays Generated":x.fyMandays,
+"शेष मानव दिवस":x.remainingMandays,
 "कुल स्वीकृत राशि":x.sanction,
 "कुल भुगतान":x.paid
 }));
 
 XLSX.utils.book_append_sheet(
 wb,XLSX.utils.json_to_sheet(cat),"CATEGORY SUMMARY"
+);
+
+// नई कार्य श्रेणीवार रिपोर्ट
+let categoryData=categoryReport(currentRows);
+
+let categoryExcel=categoryData.map((o,i)=>{
+
+let obj={
+"SNo":i+1,
+"CLUSTER":o.cluster,
+"SUB ENG":o.engineer
+};
+
+CATEGORIES.forEach(c=>{
+obj[c]=o.categories[c];
+});
+
+obj["Grand Total"]=o.works;
+obj["कुल मानव दिवस"]=o.mandays;
+obj["Mandays Generated"]=o.fyMandays;
+obj["शेष मानव दिवस"]=o.remaining;
+
+return obj;
+});
+
+// Grand Total Row
+let grand={
+"SNo":"",
+"CLUSTER":"Grand Total",
+"SUB ENG":""
+};
+
+CATEGORIES.forEach(c=>{
+grand[c]=categoryData.reduce((a,x)=>a+x.categories[c],0);
+});
+
+grand["Grand Total"]=categoryData.reduce((a,x)=>a+x.works,0);
+grand["कुल मानव दिवस"]=categoryData.reduce((a,x)=>a+x.mandays,0);
+grand["Mandays Generated"]=categoryData.reduce((a,x)=>a+x.fyMandays,0);
+grand["शेष मानव दिवस"]=categoryData.reduce((a,x)=>a+x.remaining,0);
+
+categoryExcel.push(grand);
+
+XLSX.utils.book_append_sheet(
+wb,XLSX.utils.json_to_sheet(categoryExcel),
+"कार्य श्रेणीवार रिपोर्ट"
 );
 
 // Mapping में नहीं मिली पंचायतों की अलग सूची
@@ -910,7 +1235,7 @@ wb,
 }
 
 // ==================================================
-// 10. REPORT HISTORY
+// 14. REPORT HISTORY
 // ==================================================
 
 async function refreshHistory(){
@@ -921,13 +1246,13 @@ reports.sort((a,b)=>b.createdAt-a.createdAt);
 $("oldReport").innerHTML=
 '<option value="">रिपोर्ट चुनें</option>'+
 reports.map(x=>
-'<option value="'+x.id+'">'+
-x.date+' ('+x.rows.length+' कार्य)</option>'
+'<option value="'+esc(x.id)+'">'+
+esc(x.date)+' ('+x.rows.length+' कार्य)</option>'
 ).join("");
 }
 
 // ==================================================
-// 11. CREATE AND SAVE REPORT
+// 15. CREATE AND SAVE REPORT
 // ==================================================
 
 async function makeReport(){
@@ -1019,7 +1344,7 @@ $("makeBtn").disabled=false;
 }
 
 // ==================================================
-// 12. OPEN LATEST REPORT
+// 16. OPEN LATEST REPORT
 // ==================================================
 
 async function loadLatest(){
@@ -1048,7 +1373,7 @@ $("status").textContent="रिपोर्ट खोली गई: "+r.date;
 }
 
 // ==================================================
-// 13. REPORT COMPARISON
+// 17. REPORT COMPARISON
 // ==================================================
 
 async function compareReport(){
@@ -1087,6 +1412,7 @@ if(!newMap.has(k))removed++;
 let metrics=[
 ["कुल कार्य",x=>1],
 ["कुल मानव दिवस",x=>number(x.mandays)],
+["शेष मानव दिवस",x=>number(x.remainingMandays)],
 ["कुल स्वीकृत राशि",x=>totalSanction(x)],
 ["Booked Since Inception",x=>totalBooked(x)],
 ["Paid Since Inception",x=>totalPaid(x)]
@@ -1122,7 +1448,7 @@ comparisonRows.push({
 });
 
 html+="<tr>";
-html+="<td>"+label+"</td>";
+html+="<td>"+esc(label)+"</td>";
 html+="<td>"+money(a)+"</td>";
 html+="<td>"+money(b)+"</td>";
 html+="<td>"+money(diff)+"</td>";
@@ -1144,7 +1470,7 @@ render();
 }
 
 // ==================================================
-// 14. BUTTON EVENTS
+// 18. BUTTON EVENTS
 // ==================================================
 
 document.querySelectorAll(".tab").forEach(b=>{
@@ -1166,7 +1492,7 @@ $("compareBtn").onclick=compareReport;
 $("search").oninput=render;
 
 // ==================================================
-// 15. PROGRAM START
+// 19. PROGRAM START
 // ==================================================
 
 (async()=>{
