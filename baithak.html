@@ -44,7 +44,6 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 </head>
 
 <body>
-
 <header>
 <h1>MASIK BAITHAK</h1>
 <p>जनपद पंचायत ब्यावरा - मासिक कार्य प्रगति रिपोर्ट</p>
@@ -54,18 +53,15 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 
 <section class="card">
 <h2>1. Excel डेटा अपलोड</h2>
-
 <div class="grid">
 <div>
 <label>NREGA Excel (FIXED)</label>
 <input type="file" id="nregaFile" accept=".xlsx,.xls,.csv">
 </div>
-
 <div>
 <label>VBGRAMG Excel (मासिक अपडेट)</label>
 <input type="file" id="vbFile" accept=".xlsx,.xls,.csv">
 </div>
-
 <div>
 <label>रिपोर्ट दिनांक</label>
 <input type="date" id="reportDate">
@@ -74,13 +70,13 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 
 <button id="makeBtn">मर्ज करके रिपोर्ट बनाएँ और सेव करें</button>
 <button class="gray" id="loadBtn">पिछली रिपोर्ट खोलें</button>
-
 <div id="status" class="status">Excel फाइल चुनें।</div>
 
 <p class="note">
 NREGA का डेटा FIXED रहेगा और VBGRAMG का डेटा हर माह अपडेट किया जा सकेगा।
 एक ही Work Code की स्वीकृत राशि एक बार गिनी जाएगी।
 Booked, Paid और Mandays दोनों स्रोतों से जोड़े जाएँगे।
+CLUSTER और SUB ENG का नाम 109 पंचायतों की Master Mapping से लिया जाएगा।
 </p>
 </section>
 
@@ -93,7 +89,6 @@ Booked, Paid और Mandays दोनों स्रोतों से जो�
 
 <section class="card">
 <h2>3. रिपोर्ट देखें</h2>
-
 <div class="tabs">
 <button class="tab active" data-view="main">Main Suchi</button>
 <button class="tab" data-view="cluster">Cluster / Sub Eng</button>
@@ -106,13 +101,11 @@ Booked, Paid और Mandays दोनों स्रोतों से जो�
 <label>रिपोर्ट में खोजें</label>
 <input id="search" placeholder="Cluster / Sub Eng / पंचायत / Work Code">
 </div>
-
 <div>
 <label>Excel डाउनलोड</label>
 <button class="green" id="excelBtn">सभी रिपोर्ट Excel में डाउनलोड करें</button>
 </div>
 </div>
-
 <div id="reportTable" class="tablewrap">
 <div style="padding:20px">पहले रिपोर्ट बनाएँ।</div>
 </div>
@@ -120,7 +113,6 @@ Booked, Paid और Mandays दोनों स्रोतों से जो�
 
 <section class="card">
 <h2>4. पुरानी रिपोर्ट से तुलना</h2>
-
 <div class="grid">
 <div>
 <label>पुरानी रिपोर्ट चुनें</label>
@@ -128,22 +120,18 @@ Booked, Paid और Mandays दोनों स्रोतों से जो�
 <option value="">रिपोर्ट चुनें</option>
 </select>
 </div>
-
 <div>
 <label>तुलना करें</label>
 <button id="compareBtn">तुलना रिपोर्ट बनाएँ</button>
 </div>
 </div>
-
 <div id="comparison" style="margin-top:12px"></div>
 </section>
 
 </main>
-
 <footer>MASIK BAITHAK | GitHub Pages Version</footer>
 
 <script>
-
 // ==================================================
 // 1. GLOBAL VARIABLES
 // ==================================================
@@ -157,7 +145,6 @@ let currentDate="";
 let currentView="main";
 let comparisonRows=[];
 
-// मुख्य सुधार: सभी HTML ID को आसानी से प्राप्त करने का फंक्शन
 const $ = id => document.getElementById(id);
 
 const CATEGORIES=[
@@ -240,21 +227,14 @@ if(names.includes(normalize(headers[i])))return i;
 
 for(let i=0;i<headers.length;i++){
 let h=normalize(headers[i]);
-if(names.some(n=>n.length>4&&(h.includes(n)||n.includes(h))))return i;
+if(h && names.some(n=>n.length>4&&(h.includes(n)||n.includes(h))))return i;
 }
-
 return -1;
 }
 
 function number(v){
 if(typeof v==="number")return Number.isFinite(v)?v:0;
-
-let n=Number(
-String(v??"")
-.replace(/[,₹\s]/g,"")
-.replace(/[^0-9.-]/g,"")
-);
-
+let n=Number(String(v??"").replace(/[,₹\s]/g,"").replace(/[^0-9.-]/g,""));
 return Number.isFinite(n)?n:0;
 }
 
@@ -267,21 +247,150 @@ return idx<0?"":row[idx]??"";
 }
 
 // ==================================================
+// 2A. 109 PANCHAYAT MASTER MAPPING
+// ==================================================
+
+const PANCHAYAT_MASTER = `
+AGAR|VIVEK LALIT|MALAWAR
+ALAMPURA|ARUN KU GATHE-2|CHATHA
+AMARGARH|AJAY PARMAR|BISONIYA
+AMDOR|Kartik Rajpoot-2|LAKHANWAS
+AMLIYAHAT|RAHUL NESRAM-2|BARWAN
+ARNIYA|RAHUL NESRAM-2|BARWAN
+ATRALIYA|ARUN KU GATHE|BORDA
+BAGORI|ARUN KU GATHE|BORDA
+BAGWAS|Kartik Rajpoot-2|LAKHANWAS
+BAHADARPURA|ARUN KU GATHE|BORDA
+BAIHEDA|RAHUL NESRAM-2|BARWAN
+BALCHIDI|RAHUL NESRAM|BHILWADIYA
+BANSKHO|Kartik Rajpoot|PAHADGARH
+BARKHEDA|AJAY PARMAR-2|BARKHEDA
+BARKHEDI|RAHUL NESRAM-2|BARWAN
+BARKHEDI-2|VIVEK LALIT|MALAWAR
+BARWAN|RAHUL NESRAM-2|BARWAN
+BEDABEY|AJAY PARMAR|BISONIYA
+BELAS|AJAY PARMAR-2|BARKHEDA
+BERIYAKHEDI|Kartik Rajpoot-2|LAKHANWAS
+BHAGOTIPURA|ARUN KU GATHE|BORDA
+BHANWAS|Kartik Rajpoot-2|LAKHANWAS
+BHATKHEDI|RAHUL NESRAM|BHILWADIYA
+BHATPURA SONDHIYA|AJAY PARMAR|BISONIYA
+BHILWADIYA|RAHUL NESRAM|BHILWADIYA
+BHURA|ARUN KU GATHE|BORDA
+BISONIYA|AJAY PARMAR|BISONIYA
+BORDA|ARUN KU GATHE|BORDA
+CHACHAKHEDI|AJAY PARMAR|BISONIYA
+CHANDARPURA|ARUN KU GATHE-2|CHATHA
+CHATHA|ARUN KU GATHE-2|CHATHA
+CHUKLIYA|VIVEK LALIT|MALAWAR
+DEVALKHEDA|RAHUL NESRAM|BHILWADIYA
+DHAKORA|ARUN KU GATHE|BORDA
+DULTARIYA|RAHUL NESRAM|BHILWADIYA
+GANGAHONI|Kartik Rajpoot|PAHADGARH
+GINDORHAT|AJAY PARMAR-2|BARKHEDA
+GINDORMINA|ARUN KU GATHE|BORDA
+GOLAKHEDA|Kartik Rajpoot|PAHADGARH
+GORDHANPURA|VIVEK LALIT|MALAWAR
+HABIPURA|AJAY PARMAR-2|BARKHEDA
+HANSROD|VIVEK LALIT|MALAWAR
+JAMI|ARUN KU GATHE|BORDA
+JAMONIYA|ARUN KU GATHE|BORDA
+JAMONIYAGHATA|ARUN KU GATHE-2|CHATHA
+JARAKDIYAKHEDI|RAHUL NESRAM|BHILWADIYA
+JEPLA|AJAY PARMAR-2|BARKHEDA
+JHARKHEDA|AJAY PARMAR-2|BARKHEDA
+KACHNARIYA|RAHUL NESRAM|BHILWADIYA
+KADIYAHAT|Kartik Rajpoot|PAHADGARH
+KANED|Kartik Rajpoot|PAHADGARH
+KANSOR KALAN|ARUN KU GATHE-2|CHATHA
+KATARIYAKHEDI|ARUN KU GATHE-2|CHATHA
+KHAJURIYA|RAHUL NESRAM-2|BARWAN
+KHANKRA TEJA|ARUN KU GATHE|BORDA
+KHANOTA|Kartik Rajpoot|PAHADGARH
+KHANPURA|ARUN KU GATHE-2|CHATHA
+KHEJDA MAHARAJA|Kartik Rajpoot-2|LAKHANWAS
+KHURI|ARUN KU GATHE-2|CHATHA
+KISHANGARH|Kartik Rajpoot-2|LAKHANWAS
+KOLUKHEDI|VIVEK LALIT|MALAWAR
+KUNDIKHEDA|VIVEK LALIT|MALAWAR
+LAKHANWAS|Kartik Rajpoot-2|LAKHANWAS
+LASUDLI MAHARAJA|RAHUL NESRAM-2|BARWAN
+LODHIPURA|AJAY PARMAR-2|BARKHEDA
+MAHU|Kartik Rajpoot|PAHADGARH
+MALAWAR|VIVEK LALIT|MALAWAR
+MALIYAHEDI|ARUN KU GATHE-2|CHATHA
+MANKI|AJAY PARMAR-2|BARKHEDA
+MORCHAKHEDI|RAHUL NESRAM-2|BARWAN
+MOTHBADLI|AJAY PARMAR|BISONIYA
+MOTIPURA|VIVEK LALIT|MALAWAR
+MOYA|ARUN KU GATHE-2|CHATHA
+MUWALIYA DANGI|RAHUL NESRAM-2|BARWAN
+NAPANERA|AJAY PARMAR|BISONIYA
+NARI|AJAY PARMAR|BISONIYA
+NARIYABEH|AJAY PARMAR-2|BARKHEDA
+NETHATHARI|AJAY PARMAR|BISONIYA
+NEWLI|AJAY PARMAR|BISONIYA
+NIWANIYA|AJAY PARMAR-2|BARKHEDA
+NIWARA|Kartik Rajpoot|PAHADGARH
+PADLI GUSAI|Kartik Rajpoot-2|LAKHANWAS
+PADONIYA|ARUN KU GATHE-2|CHATHA
+PAGARA|RAHUL NESRAM-2|BARWAN
+PAHADGARH|Kartik Rajpoot|PAHADGARH
+PANALI|RAHUL NESRAM|BHILWADIYA
+PARSANA|Kartik Rajpoot|PAHADGARH
+PARSULIYA|RAHUL NESRAM|BHILWADIYA
+PATLAPANI|Kartik Rajpoot-2|LAKHANWAS
+PEEPLIYAKHEDI|AJAY PARMAR-2|BARKHEDA
+PIPALBEH|ARUN KU GATHE-2|CHATHA
+PIPALHELA|RAHUL NESRAM-2|BARWAN
+PUNARKHEDI|RAHUL NESRAM|BHILWADIYA
+RAIPURIYA|Kartik Rajpoot|PAHADGARH
+RALAYTI|RAHUL NESRAM|BHILWADIYA
+SALARIYAKHEDI|VIVEK LALIT|MALAWAR
+SALEPUR|VIVEK LALIT|MALAWAR
+SEELKHEDA|Kartik Rajpoot-2|LAKHANWAS
+SEMLAPAR|Kartik Rajpoot-2|LAKHANWAS
+SHAHPURA|RAHUL NESRAM|BHILWADIYA
+SUNDARPURA|VIVEK LALIT|MALAWAR
+TALAWDA MAHARAJA|ARUN KU GATHE|BORDA
+TALAWLI|AJAY PARMAR-2|BARKHEDA
+TALODI|RAHUL NESRAM-2|BARWAN
+TARENA|Kartik Rajpoot-2|LAKHANWAS
+TARENA-1|AJAY PARMAR|BISONIYA
+TODI|Kartik Rajpoot|PAHADGARH
+TONKA|AJAY PARMAR|BISONIYA
+UMRED|Kartik Rajpoot-2|LAKHANWAS
+`;
+
+function normalizePanchayat(s){
+return String(s??"")
+.toUpperCase()
+.replace(/[^A-Z0-9]/g,"");
+}
+
+const PANCHAYAT_MAP=new Map(
+PANCHAYAT_MASTER.trim().split("\n").map(line=>{
+const [panchayat,engineer,cluster]=line.split("|");
+return [
+normalizePanchayat(panchayat),
+{engineer,cluster}
+];
+})
+);
+
+// ==================================================
 // 3. INDEXED DB
 // ==================================================
 
 function openDB(){
 return new Promise((resolve,reject)=>{
-
 let req=indexedDB.open(DBNAME,VERSION);
 
 req.onupgradeneeded=()=>{
 let d=req.result;
-
 if(!d.objectStoreNames.contains("files")){
 d.createObjectStore("files",{keyPath:"key"});
 }
-
 if(!d.objectStoreNames.contains("reports")){
 d.createObjectStore("reports",{keyPath:"id"});
 }
@@ -291,42 +400,31 @@ req.onsuccess=()=>{
 db=req.result;
 resolve();
 };
-
 req.onerror=()=>reject(req.error);
-
 });
 }
 
 function get(storeName,key){
 return new Promise((resolve,reject)=>{
-
 let r=db.transaction(storeName).objectStore(storeName).get(key);
-
 r.onsuccess=()=>resolve(r.result);
 r.onerror=()=>reject(r.error);
-
 });
 }
 
 function put(storeName,obj){
 return new Promise((resolve,reject)=>{
-
 let r=db.transaction(storeName,"readwrite").objectStore(storeName).put(obj);
-
 r.onsuccess=()=>resolve();
 r.onerror=()=>reject(r.error);
-
 });
 }
 
 function all(storeName){
 return new Promise((resolve,reject)=>{
-
 let r=db.transaction(storeName).objectStore(storeName).getAll();
-
 r.onsuccess=()=>resolve(r.result);
 r.onerror=()=>reject(r.error);
-
 });
 }
 
@@ -341,7 +439,6 @@ throw Error("Excel लाइब्रेरी लोड नहीं हुई�
 }
 
 const buffer=await file.arrayBuffer();
-
 const wb=XLSX.read(buffer,{type:"array"});
 
 if(!wb.SheetNames.length){
@@ -359,15 +456,12 @@ let headerRow=-1;
 let headers=[];
 
 for(let i=0;i<Math.min(arr.length,50);i++){
-
 let h=arr[i].map(text);
-
 if(findIndex(h,"code")>=0){
 headerRow=i;
 headers=h;
 break;
 }
-
 }
 
 if(headerRow<0){
@@ -379,7 +473,6 @@ headers,
 rows:arr.slice(headerRow+1).filter(r=>r.some(x=>text(x)!=="")),
 fileName:file.name
 };
-
 }
 
 // ==================================================
@@ -403,23 +496,13 @@ o[k]=readValue(row,indexes[k]);
 });
 
 o.code=text(o.code);
-
 if(!o.code)return null;
 
 [
-"sanctionWages",
-"sanctionMaterial",
-"sanctionTotal",
-"bookFyWages",
-"bookFyMaterial",
-"paidFyWages",
-"paidFyMaterial",
-"bookSinceWages",
-"bookSinceMaterial",
-"paidSinceWages",
-"paidSinceMaterial",
-"mandays",
-"fyMandays"
+"sanctionWages","sanctionMaterial","sanctionTotal",
+"bookFyWages","bookFyMaterial","paidFyWages",
+"paidFyMaterial","bookSinceWages","bookSinceMaterial",
+"paidSinceWages","paidSinceMaterial","mandays","fyMandays"
 ].forEach(k=>{
 o[k]=number(o[k]);
 });
@@ -427,11 +510,10 @@ o[k]=number(o[k]);
 return o;
 
 }).filter(Boolean);
-
 }
 
 // ==================================================
-// 6. MERGE NREGA + VBGRAMG
+// 6. MERGE NREGA + VBGRAMG + PANCHAYAT MAPPING
 // ==================================================
 
 function mergeRows(nrega,vb){
@@ -441,38 +523,28 @@ let map=new Map();
 for(let x of [...nrega,...vb]){
 
 let key=text(x.code).toUpperCase();
+if(!key)continue;
 
 if(!map.has(key)){
 
 let obj={};
-
 COLS.forEach(c=>obj[c[1]]="");
 
 obj.code=x.code;
-obj.cluster=x.cluster;
-obj.engineer=x.engineer;
+obj.cluster="";
+obj.engineer="";
 obj.panchayat=x.panchayat;
 obj.year=x.year;
 obj.name=x.name;
 obj.category=x.category;
 obj.agency=x.agency;
 
-obj.sanctionWages=0;
-obj.sanctionMaterial=0;
-obj.sanctionTotal=0;
-
-obj.bookFyWages=0;
-obj.bookFyMaterial=0;
-obj.paidFyWages=0;
-obj.paidFyMaterial=0;
-
-obj.bookSinceWages=0;
-obj.bookSinceMaterial=0;
-obj.paidSinceWages=0;
-obj.paidSinceMaterial=0;
-
-obj.mandays=0;
-obj.fyMandays=0;
+[
+"sanctionWages","sanctionMaterial","sanctionTotal",
+"bookFyWages","bookFyMaterial","paidFyWages",
+"paidFyMaterial","bookSinceWages","bookSinceMaterial",
+"paidSinceWages","paidSinceMaterial","mandays","fyMandays"
+].forEach(k=>obj[k]=0);
 
 obj.startDate=x.startDate;
 obj.status=x.status;
@@ -481,50 +553,32 @@ obj.jcn=x.jcn;
 obj.sources=[];
 
 map.set(key,obj);
-
 }
 
 let o=map.get(key);
 
 // खाली जानकारी को दूसरी फाइल से भरना
 [
-"cluster","engineer","panchayat","year",
-"name","category","agency","startDate","status","jcn"
+"panchayat","year","name","category","agency",
+"startDate","status","jcn"
 ].forEach(k=>{
-
-if(!o[k]&&x[k]){
-o[k]=x[k];
-}
-
+if(!o[k]&&x[k])o[k]=x[k];
 });
 
 // स्वीकृत राशि दोनों में से अधिक राशि एक बार
 [
-"sanctionWages",
-"sanctionMaterial",
-"sanctionTotal"
+"sanctionWages","sanctionMaterial","sanctionTotal"
 ].forEach(k=>{
-
 o[k]=Math.max(o[k]||0,x[k]||0);
-
 });
 
 // Booked, Paid और Mandays दोनों फाइलों से जोड़ना
 [
-"bookFyWages",
-"bookFyMaterial",
-"paidFyWages",
-"paidFyMaterial",
-"bookSinceWages",
-"bookSinceMaterial",
-"paidSinceWages",
-"paidSinceMaterial",
-"mandays",
-"fyMandays"
+"bookFyWages","bookFyMaterial","paidFyWages",
+"paidFyMaterial","bookSinceWages","bookSinceMaterial",
+"paidSinceWages","paidSinceMaterial","mandays","fyMandays"
 ].forEach(k=>{
-
 o[k]+=x[k]||0;
-
 });
 
 if(text(x.vbWork).toUpperCase()==="YES"||x.source==="VBGRAMG"){
@@ -534,17 +588,29 @@ o.vbWork="Yes";
 if(!o.sources.includes(x.source)){
 o.sources.push(x.source);
 }
-
 }
 
 let rows=[...map.values()];
 
 rows.forEach((x,i)=>{
+
 x.sno=i+1;
+
+// पंचायत के नाम से उपयंत्री और सेक्टर की Mapping
+let gpKey=normalizePanchayat(x.panchayat);
+let master=PANCHAYAT_MAP.get(gpKey);
+
+if(master){
+x.engineer=master.engineer;
+x.cluster=master.cluster;
+}else{
+x.engineer="MAPPING NOT FOUND";
+x.cluster="MAPPING NOT FOUND";
+}
+
 });
 
 return rows;
-
 }
 
 // ==================================================
@@ -585,7 +651,6 @@ let id=keys.map(k=>text(x[k])).join("||");
 if(!map.has(id)){
 
 let o={};
-
 keys.forEach(k=>o[k]=x[k]);
 
 o.works=0;
@@ -599,7 +664,6 @@ o.categories[c]=0;
 });
 
 map.set(id,o);
-
 }
 
 let o=map.get(id);
@@ -612,18 +676,13 @@ o.paid+=totalPaid(x);
 if(Object.prototype.hasOwnProperty.call(o.categories,x.category)){
 o.categories[x.category]++;
 }
-
 });
 
 return [...map.values()].sort((a,b)=>{
-
 let ka=keys.map(k=>a[k]).join(" ");
 let kb=keys.map(k=>b[k]).join(" ");
-
 return ka.localeCompare(kb,"en");
-
 });
-
 }
 
 // ==================================================
@@ -651,73 +710,52 @@ label:c
 ];
 
 let html="<table><thead><tr>";
-
 html+=headers.map(h=>"<th>"+h.label+"</th>").join("");
-
 html+="</tr></thead><tbody>";
 
 data.forEach(x=>{
-
 html+="<tr>";
-
 headers.forEach(h=>{
-
 let v=h.key.startsWith("cat:")
 ?x.categories[h.key.slice(4)]
 :x[h.key];
 
 html+="<td>"+(typeof v==="number"?money(v):text(v))+"</td>";
-
 });
-
 html+="</tr>";
-
 });
 
 html+="</tbody></table>";
-
 return html;
-
 }
 
 function renderMain(rows){
 
 let html="<table><thead><tr>";
-
 html+=COLS.map(c=>"<th>"+c[0]+"</th>").join("");
-
 html+="</tr></thead><tbody>";
 
 rows.forEach(x=>{
-
 html+="<tr>";
-
 COLS.forEach(c=>{
-
 let k=c[1];
 let v=x[k];
 
 if([
 "sanctionWages","sanctionMaterial","sanctionTotal",
-"bookFyWages","bookFyMaterial","paidFyWages","paidFyMaterial",
-"bookSinceWages","bookSinceMaterial",
+"bookFyWages","bookFyMaterial","paidFyWages",
+"paidFyMaterial","bookSinceWages","bookSinceMaterial",
 "paidSinceWages","paidSinceMaterial"
 ].includes(k)){
 v=money(v);
 }
-
 html+="<td>"+text(v)+"</td>";
-
 });
-
 html+="</tr>";
-
 });
 
 html+="</tbody></table>";
-
 return html;
-
 }
 
 function render(){
@@ -725,13 +763,10 @@ function render(){
 let q=$("search").value.trim().toLowerCase();
 
 let rows=currentRows.filter(x=>{
-
 if(!q)return true;
-
 return [
 x.code,x.name,x.cluster,x.engineer,x.panchayat,x.category
 ].join(" ").toLowerCase().includes(q);
-
 });
 
 let html="";
@@ -761,13 +796,13 @@ let k=[
 ["Current FY Mandays",money(sum(currentRows,"fyMandays"))],
 ["कुल स्वीकृत राशि",money(currentRows.reduce((a,x)=>a+totalSanction(x),0))],
 ["Booked Since Inception",money(currentRows.reduce((a,x)=>a+totalBooked(x),0))],
-["Paid Since Inception",money(currentRows.reduce((a,x)=>a+totalPaid(x),0))]
+["Paid Since Inception",money(currentRows.reduce((a,x)=>a+totalPaid(x),0))],
+["Mapping नहीं मिली",currentRows.filter(x=>x.cluster==="MAPPING NOT FOUND").length]
 ];
 
 $("kpis").innerHTML=k.map(x=>
 "<div class='kpi'><small>"+x[0]+"</small><strong>"+x[1]+"</strong></div>"
 ).join("");
-
 }
 
 // ==================================================
@@ -783,21 +818,13 @@ return alert("पहले रिपोर्ट बनाएँ।");
 let wb=XLSX.utils.book_new();
 
 let main=currentRows.map(x=>{
-
 let o={};
-
-COLS.forEach(c=>{
-o[c[0]]=x[c[1]];
-});
-
+COLS.forEach(c=>o[c[0]]=x[c[1]]);
 return o;
-
 });
 
 XLSX.utils.book_append_sheet(
-wb,
-XLSX.utils.json_to_sheet(main),
-"Main Suchi"
+wb,XLSX.utils.json_to_sheet(main),"Main Suchi"
 );
 
 let cluster=groupRows(currentRows,["cluster","engineer"]).map(x=>{
@@ -808,22 +835,17 @@ CLUSTER:x.cluster,
 "कुल कार्य":x.works
 };
 
-CATEGORIES.forEach(c=>{
-o[c]=x.categories[c];
-});
+CATEGORIES.forEach(c=>o[c]=x.categories[c]);
 
 o["कुल मानव दिवस"]=x.mandays;
 o["कुल स्वीकृत राशि"]=x.sanction;
 o["कुल भुगतान (Since Inception)"]=x.paid;
 
 return o;
-
 });
 
 XLSX.utils.book_append_sheet(
-wb,
-XLSX.utils.json_to_sheet(cluster),
-"CLUSTER SUMMARY"
+wb,XLSX.utils.json_to_sheet(cluster),"CLUSTER SUMMARY"
 );
 
 let gp=groupRows(currentRows,["cluster","engineer","panchayat"]).map(x=>{
@@ -839,51 +861,52 @@ o["कुल मानव दिवस"]=x.mandays;
 o["कुल स्वीकृत राशि"]=x.sanction;
 o["कुल भुगतान"]=x.paid;
 
-CATEGORIES.forEach(c=>{
-o[c]=x.categories[c];
-});
+CATEGORIES.forEach(c=>o[c]=x.categories[c]);
 
 return o;
-
 });
 
 XLSX.utils.book_append_sheet(
-wb,
-XLSX.utils.json_to_sheet(gp),
-"PANCHAYAT SUMMARY"
+wb,XLSX.utils.json_to_sheet(gp),"PANCHAYAT SUMMARY"
 );
 
 let cat=groupRows(currentRows,["category"]).map(x=>({
-
 "Work Category":x.category,
 "कुल कार्य":x.works,
 "कुल मानव दिवस":x.mandays,
 "कुल स्वीकृत राशि":x.sanction,
 "कुल भुगतान":x.paid
-
 }));
 
 XLSX.utils.book_append_sheet(
-wb,
-XLSX.utils.json_to_sheet(cat),
-"CATEGORY SUMMARY"
+wb,XLSX.utils.json_to_sheet(cat),"CATEGORY SUMMARY"
 );
+
+// Mapping में नहीं मिली पंचायतों की अलग सूची
+let missing=currentRows
+.filter(x=>x.cluster==="MAPPING NOT FOUND")
+.map(x=>({
+"Panchayat":x.panchayat,
+"Work Code":x.code,
+"Work Name":x.name
+}));
+
+if(missing.length){
+XLSX.utils.book_append_sheet(
+wb,XLSX.utils.json_to_sheet(missing),"MAPPING NOT FOUND"
+);
+}
 
 if(comparisonRows.length){
-
 XLSX.utils.book_append_sheet(
-wb,
-XLSX.utils.json_to_sheet(comparisonRows),
-"COMPARISON"
+wb,XLSX.utils.json_to_sheet(comparisonRows),"COMPARISON"
 );
-
 }
 
 XLSX.writeFile(
 wb,
 "MASIK_BAITHAK_"+(currentDate||"REPORT")+".xlsx"
 );
-
 }
 
 // ==================================================
@@ -893,7 +916,6 @@ wb,
 async function refreshHistory(){
 
 let reports=await all("reports");
-
 reports.sort((a,b)=>b.createdAt-a.createdAt);
 
 $("oldReport").innerHTML=
@@ -902,7 +924,6 @@ reports.map(x=>
 '<option value="'+x.id+'">'+
 x.date+' ('+x.rows.length+' कार्य)</option>'
 ).join("");
-
 }
 
 // ==================================================
@@ -924,10 +945,7 @@ let vd=vf?await readExcel(vf):null;
 
 // NREGA FIXED डेटा
 if(nd){
-await put("files",{
-key:"nrega",
-data:nd
-});
+await put("files",{key:"nrega",data:nd});
 }else{
 let old=await get("files","nrega");
 nd=old?.data||null;
@@ -935,10 +953,7 @@ nd=old?.data||null;
 
 // VBGRAMG मासिक डेटा
 if(vd){
-await put("files",{
-key:"vb",
-data:vd
-});
+await put("files",{key:"vb",data:vd});
 }else{
 let old=await get("files","vb");
 vd=old?.data||null;
@@ -975,7 +990,6 @@ await put("reports",report);
 
 comparisonRows=[];
 $("comparison").innerHTML="";
-
 currentView="main";
 
 document.querySelectorAll(".tab").forEach(b=>{
@@ -985,26 +999,23 @@ b.classList.toggle("active",b.dataset.view==="main");
 render();
 await refreshHistory();
 
+let missing=currentRows.filter(x=>x.cluster==="MAPPING NOT FOUND").length;
+
 $("status").textContent=
 "रिपोर्ट सफलतापूर्वक सेव हुई।\n"+
 "NREGA रिकॉर्ड: "+nr.length+
 "\nVBGRAMG रिकॉर्ड: "+vr.length+
 "\nमर्ज के बाद कुल Work Code: "+currentRows.length+
+"\nMapping नहीं मिली: "+missing+
 "\nरिपोर्ट दिनांक: "+currentDate+
 "\n\nNREGA और VBGRAMG डेटा मर्ज हो गया।";
 
 }catch(e){
-
 console.error(e);
-
 $("status").textContent="त्रुटि: "+(e.message||e);
-
 }finally{
-
 $("makeBtn").disabled=false;
-
 }
-
 }
 
 // ==================================================
@@ -1014,7 +1025,6 @@ $("makeBtn").disabled=false;
 async function loadLatest(){
 
 let reports=await all("reports");
-
 reports.sort((a,b)=>b.createdAt-a.createdAt);
 
 if(!reports.length){
@@ -1034,9 +1044,7 @@ b.classList.toggle("active",b.dataset.view==="main");
 });
 
 render();
-
 $("status").textContent="रिपोर्ट खोली गई: "+r.date;
-
 }
 
 // ==================================================
@@ -1047,15 +1055,11 @@ async function compareReport(){
 
 let id=$("oldReport").value;
 
-if(!id){
-return alert("पुरानी रिपोर्ट चुनें।");
-}
+if(!id)return alert("पुरानी रिपोर्ट चुनें।");
 
 let old=await get("reports",id);
 
-if(!old){
-return alert("रिपोर्ट नहीं मिली।");
-}
+if(!old)return alert("रिपोर्ट नहीं मिली।");
 
 if(!currentRows.length){
 return alert("पहले वर्तमान रिपोर्ट बनाएँ या खोलें।");
@@ -1097,7 +1101,6 @@ html+=
 "<div class='kpi'><small>नई सूची में अनुपस्थित</small><strong>"+removed+"</strong></div>";
 
 html+="</div>";
-
 html+="<div class='tablewrap' style='margin-top:12px'>";
 html+="<table><thead><tr>";
 html+="<th>मापदंड</th><th>पुरानी रिपोर्ट</th><th>नई रिपोर्ट</th><th>अंतर</th>";
@@ -1124,11 +1127,9 @@ html+="<td>"+money(a)+"</td>";
 html+="<td>"+money(b)+"</td>";
 html+="<td>"+money(diff)+"</td>";
 html+="</tr>";
-
 });
 
 html+="</tbody></table></div>";
-
 html+="<p class='note'>नई सूची में अनुपस्थित Work Code को स्वतः पूर्ण कार्य नहीं माना गया है।</p>";
 
 $("comparison").innerHTML=html;
@@ -1140,7 +1141,6 @@ b.classList.toggle("active",b.dataset.view==="compare");
 });
 
 render();
-
 }
 
 // ==================================================
@@ -1148,9 +1148,7 @@ render();
 // ==================================================
 
 document.querySelectorAll(".tab").forEach(b=>{
-
 b.addEventListener("click",()=>{
-
 currentView=b.dataset.view;
 
 document.querySelectorAll(".tab").forEach(x=>{
@@ -1158,9 +1156,7 @@ x.classList.toggle("active",x===b);
 });
 
 render();
-
 });
-
 });
 
 $("makeBtn").onclick=makeReport;
@@ -1174,24 +1170,16 @@ $("search").oninput=render;
 // ==================================================
 
 (async()=>{
-
 try{
-
 await openDB();
 await refreshHistory();
 
 $("status").textContent=
 "प्रोग्राम तैयार है। NREGA और VBGRAMG Excel चुनें।";
-
 }catch(e){
-
-$("status").textContent=
-"ब्राउज़र डेटाबेस त्रुटि: "+e.message;
-
+$("status").textContent="ब्राउज़र डेटाबेस त्रुटि: "+e.message;
 console.error(e);
-
 }
-
 })();
 
 </script>
