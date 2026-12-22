@@ -3,447 +3,326 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VB-G RAM G Data Dashboard</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VB-G RAM G Work Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#f1f5f9;
- font-family:Arial,sans-serif;color:#1e293b
-}
-header{
- background:#123c69;color:white;
- padding:22px 25px
-}
-header h2{margin:0 0 7px}
-header p{margin:0;color:#dbeafe}
-.container{max-width:1450px;margin:auto;padding:20px}
-.card{
- background:white;border-radius:10px;
- padding:20px;margin-bottom:18px;
- box-shadow:0 2px 8px #00000010
-}
-h3{margin-top:0;color:#174ea6}
-input{
- width:100%;padding:12px;
- border:1px solid #cbd5e1;
- border-radius:6px;margin:8px 0;
- font-size:14px
-}
-button{
- padding:11px 17px;border:0;
- border-radius:6px;cursor:pointer;
- font-weight:bold;margin:5px 4px 5px 0
-}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#1e293b}
+header{background:#123c69;color:white;padding:22px}
+header h2{margin:0 0 8px}
+.container{max-width:1500px;margin:auto;padding:18px}
+.card{background:white;padding:18px;border-radius:9px;margin-bottom:16px;box-shadow:0 2px 8px #0001}
+h3{color:#174ea6;margin-top:0}
+button{border:0;border-radius:5px;padding:11px 16px;margin:4px;cursor:pointer;font-weight:bold}
 .primary{background:#174ea6;color:white}
 .green{background:#16803c;color:white}
-.gray{background:#475569;color:white}
 .orange{background:#e58b18;color:white}
-.stats{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
- gap:12px;margin-bottom:18px
-}
-.stat{
- background:white;padding:18px;
- border-radius:9px;border-left:4px solid #174ea6
-}
+.gray{background:#475569;color:white}
+input{padding:12px;border:1px solid #cbd5e1;border-radius:5px;width:100%;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:white;padding:17px;border-radius:8px;border-left:4px solid #174ea6}
 .stat small{color:#64748b}
-.stat strong{
- display:block;font-size:25px;margin-top:8px
-}
-.table-wrap{
- overflow:auto;max-height:65vh;
- border:1px solid #e2e8f0
-}
-table{
- width:100%;border-collapse:collapse;
- white-space:nowrap;font-size:13px
-}
-th{
- background:#174ea6;color:white;
- position:sticky;top:0;padding:11px
-}
-td{padding:9px;border-bottom:1px solid #e2e8f0}
+.stat strong{display:block;font-size:24px;margin-top:8px}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:15px}
+.tab{background:#dbeafe;color:#174ea6}
+.tab.active{background:#174ea6;color:white}
+.table-wrap{overflow:auto;max-height:65vh;border:1px solid #ddd}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}
+th{background:#174ea6;color:white;padding:11px;position:sticky;top:0}
+td{padding:9px;border-bottom:1px solid #ddd}
 tr:nth-child(even){background:#f8fafc}
-tr:hover{background:#eaf2ff}
-.status{
- padding:12px;background:#eff6ff;
- border-radius:6px;margin-top:12px;
- color:#174ea6;white-space:pre-wrap
-}
-.hidden{display:none}
-.footer{text-align:center;color:#64748b;padding:20px}
+.status{background:#eff6ff;padding:12px;margin-top:10px;border-radius:5px;white-space:pre-wrap}
+.hide{display:none}
 </style>
 </head>
 
 <body>
-
 <header>
 <h2>VB-G RAM G – WORK DATA DASHBOARD</h2>
-<p>Janpad Panchayat Biaora | Dynamic Work Details</p>
+Janpad Panchayat Biaora | Panchayat Wise Work Progress
 </header>
 
 <div class="container">
 
 <div class="card">
 <h3>01. DATA SOURCE</h3>
-
-<label>VB-G RAM G Report Link</label>
-
-<input id="sourceUrl" type="url"
-value="https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload=TK8Xf3GAWOhvpRXwo3YBPymM6xkb4mSFtmBbCML2oAfBjeBwwxMIOs32z6byzs0gSkKX19SSFlwlrVhmgFsTaxK-0mdgIykM0gRevTgKTsbYMP_vGHnPUbQztqWOHUER5CV-0fxO2l04u8M3jVzDbWtEl2qAvALUhZPGNNFcbNKFxpharC2rNE2qOqBkU7s6">
-
-<button class="primary" onclick="openPortal()">
-OPEN VB-G RAM G PORTAL
-</button>
-
-<button class="green" onclick="fetchPortal()">
-TRY FETCH DATA
-</button>
-
-<div id="sourceStatus" class="status">
-Portal खोलकर आवश्यक फिल्टर भरें और Submit करें।
-</div>
+<input id="sourceUrl" type="url" value="https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload=TK8Xf3GAWOhvpRXwo3YBPymM6xkb4mSFtmBbCML2oAfBjeBwwxMIOs32z6byzs0gSkKX19SSFlwlrVhmgFsTaxK-0mdgIykM0gRevTgKTsbYMP_vGHnPUbQztqWOHUER5CV-0fxO2l04u8M3jVzDbWtEl2qAvALUhZPGNNFcbNKFxpharC2rNE2qOqBkU7s6">
+<button class="primary" onclick="openPortal()">OPEN PORTAL</button>
+<button class="green" onclick="fetchPortal()">TRY FETCH DATA</button>
+<div id="sourceStatus" class="status">Portal से Excel डाउनलोड करके Upload करें।</div>
 </div>
 
 <div class="card">
-<h3>02. UPLOAD DATA FILE</h3>
-<p>यदि पोर्टल से Excel या CSV डाउनलोड किया है तो यहाँ अपलोड करें।</p>
-
-<input type="file" id="fileInput"
-accept=".xlsx,.xls,.csv">
-
-<button class="primary" onclick="loadFile()">
-LOAD DATA
-</button>
+<h3>02. UPLOAD RAW DATA</h3>
+<input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+<button class="primary" onclick="loadFile()">LOAD DATA</button>
 </div>
 
 <div class="stats">
-<div class="stat">
-<small>TOTAL RECORDS</small>
-<strong id="totalRecords">0</strong>
+<div class="stat"><small>TOTAL RAW RECORDS</small><strong id="totalRecords">0</strong></div>
+<div class="stat"><small>TOTAL PANCHAYAT</small><strong id="totalPanchayat">0</strong></div>
+<div class="stat"><small>ONGOING WORKS</small><strong id="totalOngoing">0</strong></div>
+<div class="stat"><small>PMAY-G WORKS</small><strong id="totalPMAY">0</strong></div>
 </div>
-<div class="stat">
-<small>TOTAL COLUMNS</small>
-<strong id="totalColumns">0</strong>
-</div>
-<div class="stat">
-<small>FILTERED RECORDS</small>
-<strong id="filteredRecords">0</strong>
-</div>
+
+<div class="tabs">
+<button class="tab active" id="rawTab" onclick="showTab('raw')">RAW DATA</button>
+<button class="tab" id="summaryTab" onclick="showTab('summary')">PANCHAYAT SUMMARY</button>
 </div>
 
 <div class="card">
-<h3>03. DATA TABLE</h3>
-
-<input id="searchBox"
-placeholder="Search Panchayat, Work Code, Work Name..."
-oninput="renderTable()">
-
-<button class="green" onclick="downloadCSV()">
-DOWNLOAD CSV
-</button>
-
-<button class="orange" onclick="downloadExcel()">
-DOWNLOAD EXCEL
-</button>
-
-<button class="gray" onclick="clearData()">
-CLEAR DATA
-</button>
-
-<div class="table-wrap" style="margin-top:15px">
-<table id="dataTable">
-<thead></thead>
-<tbody></tbody>
-</table>
-</div>
-
-<div id="tableStatus" class="status">
-अभी कोई डेटा लोड नहीं हुआ है।
+<div id="rawSection">
+<h3>03. RAW DATA TABLE</h3>
+<input id="rawSearch" placeholder="Search Raw Data..." oninput="renderRaw()">
+<button class="green" onclick="downloadRaw()">DOWNLOAD RAW EXCEL</button>
+<div class="table-wrap">
+<table id="rawTable"><thead></thead><tbody></tbody></table>
 </div>
 </div>
 
+<div id="summarySection" class="hide">
+<h3>04. PANCHAYAT WISE SUMMARY</h3>
+<input id="summarySearch" placeholder="Search Panchayat..." oninput="renderSummary()">
+<button class="green" onclick="downloadSummary()">DOWNLOAD SUMMARY EXCEL</button>
+<div class="table-wrap">
+<table id="summaryTable"><thead></thead><tbody></tbody></table>
+</div>
+<div id="summaryStatus" class="status"></div>
+</div>
 </div>
 
-<div class="footer">
-VB-G RAM G Work Data Dashboard
 </div>
 
 <script>
 let headers=[];
 let records=[];
-let filtered=[];
+let summary=[];
 
-// OPEN PORTAL
+const summaryHeaders=[
+"क्र.",
+"ग्राम पंचायत का नाम",
+"उपयंत्री का नाम",
+"प्रगतिरत कुल कार्य",
+"आवास को छोड़कर प्रगतिरत कार्य",
+"आवास को छोड़कर प्रगतिरत कार्य जिन पर मस्टर जारी",
+"प्रगतिरत प्रधानमंत्री आवास",
+"प्रगतिरत प्रधानमंत्री आवास जिन पर मस्टर जारी है",
+"कुल प्रगतिरत कार्य पर शेष मानव दिवस",
+"रिमार्क"
+];
+
 function openPortal(){
  const url=document.getElementById('sourceUrl').value.trim();
-
  try{
-  const parsed=new URL(url);
-  if(parsed.protocol!=='https:' && parsed.protocol!=='http:')
-   throw new Error();
-
-  window.open(parsed.href,'_blank');
- }catch(e){
-  alert('सही Portal Link डालें।');
- }
+  const u=new URL(url);
+  if(!['https:','http:'].includes(u.protocol))throw Error();
+  window.open(u.href,'_blank');
+ }catch(e){alert('सही Portal Link डालें');}
 }
 
-// TRY DIRECT FETCH
 async function fetchPortal(){
-
- const url=document.getElementById('sourceUrl').value.trim();
- const status=document.getElementById('sourceStatus');
-
- status.innerText='डेटा प्राप्त करने का प्रयास जारी है...';
-
  try{
-  const response=await fetch(url,{
-   method:'GET',
+  const r=await fetch(document.getElementById('sourceUrl').value,{
    credentials:'include'
   });
-
-  if(!response.ok)
-   throw new Error('HTTP '+response.status);
-
-  const html=await response.text();
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const html=await r.text();
   const doc=new DOMParser().parseFromString(html,'text/html');
-
   const tables=[...doc.querySelectorAll('table')];
-
-  if(!tables.length)
-   throw new Error('कोई HTML Table नहीं मिली।');
-
-  let best=null;
-  let score=0;
-
-  tables.forEach(t=>{
-   const rows=[...t.rows];
-   const s=rows.length*Math.max(0,...rows.map(r=>r.cells.length));
-
-   if(s>score){
-    score=s;
-    best=t;
-   }
-  });
-
-  if(!best || best.rows.length<2)
-   throw new Error('डेटा रिकॉर्ड उपलब्ध नहीं हैं।');
-
-  headers=[...best.rows[0].cells].map(
-   (c,i)=>c.innerText.trim()||'Column '+(i+1)
-  );
-
+  let best=tables.sort((a,b)=>
+   b.rows.length*Math.max(0,...[...b.rows].map(x=>x.cells.length))-
+   a.rows.length*Math.max(0,...[...a.rows].map(x=>x.cells.length))
+  )[0];
+  if(!best||best.rows.length<2)throw Error('Data Table नहीं मिली');
+  headers=[...best.rows[0].cells].map(x=>x.innerText.trim());
   records=[...best.rows].slice(1).map(row=>
    headers.map((_,i)=>row.cells[i]?.innerText.trim()||'')
   );
-
-  renderTable();
-
-  status.innerText='डेटा सफलतापूर्वक प्राप्त हुआ।';
-
- }catch(error){
-
-  status.innerText=
-   'DIRECT DATA ACCESS नहीं हो पाया।\n\n'+
-   'कारण: '+error.message+'\n\n'+
-   'सरकारी पोर्टल की CORS या Login Session सुरक्षा के कारण GitHub Pages से डेटा पढ़ना संभव नहीं हो सकता।\n\n'+
-   'वैकल्पिक तरीका: Portal खोलें, Submit करें और रिपोर्ट Excel/CSV में डाउनलोड करके UPLOAD DATA में डालें।';
+  afterLoad();
+ }catch(e){
+  document.getElementById('sourceStatus').innerText=
+   'Direct Fetch संभव नहीं: '+e.message+
+   '\nपोर्टल से Excel डाउनलोड करके Upload करें।';
  }
 }
 
-// FILE UPLOAD
 function loadFile(){
-
  const file=document.getElementById('fileInput').files[0];
-
- if(!file){
-  alert('पहले Excel या CSV फाइल चुनें।');
-  return;
- }
-
+ if(!file){alert('पहले Excel/CSV फाइल चुनें');return;}
  const reader=new FileReader();
-
- reader.onload=function(e){
-
+ reader.onload=e=>{
   try{
-
-   const workbook=XLSX.read(e.target.result,{
-    type:'array'
-   });
-
-   const sheet=workbook.Sheets[workbook.SheetNames[0]];
-
-   const data=XLSX.utils.sheet_to_json(sheet,{
-    header:1,
-    defval:'',
-    raw:false
-   });
-
-   if(data.length<2){
-    alert('फाइल में पर्याप्त डेटा नहीं है।');
-    return;
-   }
-
-   headers=data[0].map((h,i)=>
-    String(h||'Column '+(i+1))
-   );
-
-   records=data.slice(1).filter(row=>
-    row.some(cell=>String(cell).trim()!=='')
-   ).map(row=>
-    headers.map((_,i)=>String(row[i]??''))
-   );
-
-   document.getElementById('sourceStatus').innerText=
-    'फाइल सफलतापूर्वक लोड हुई: '+file.name;
-
-   document.getElementById('searchBox').value='';
-
-   renderTable();
-
-  }catch(error){
-   alert('फाइल पढ़ने में समस्या: '+error.message);
-  }
+   const wb=XLSX.read(e.target.result,{type:'array'});
+   const ws=wb.Sheets[wb.SheetNames[0]];
+   const data=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+   if(data.length<2)throw Error('डेटा उपलब्ध नहीं');
+   headers=data[0].map(x=>String(x).trim());
+   records=data.slice(1).filter(r=>r.some(x=>String(x).trim()!==''))
+    .map(r=>headers.map((_,i)=>r[i]??''));
+   afterLoad();
+  }catch(err){alert(err.message);}
  };
-
  reader.readAsArrayBuffer(file);
 }
 
-// TABLE DISPLAY
-function renderTable(){
-
- const query=document.getElementById('searchBox')
-  .value.toLowerCase().trim();
-
- filtered=records.filter(row=>
-  row.some(cell=>String(cell).toLowerCase().includes(query))
- );
-
- const thead=document.querySelector('#dataTable thead');
- const tbody=document.querySelector('#dataTable tbody');
-
- thead.innerHTML='';
- tbody.innerHTML='';
-
- const tr=document.createElement('tr');
-
- headers.forEach(h=>{
-  const th=document.createElement('th');
-  th.textContent=h;
-  tr.appendChild(th);
- });
-
- thead.appendChild(tr);
-
- filtered.forEach(row=>{
-
-  const tr=document.createElement('tr');
-
-  row.forEach(value=>{
-   const td=document.createElement('td');
-   td.textContent=value;
-   tr.appendChild(td);
-  });
-
-  tbody.appendChild(tr);
- });
-
- document.getElementById('totalRecords').innerText=
-  records.length.toLocaleString('en-IN');
-
- document.getElementById('totalColumns').innerText=
-  headers.length;
-
- document.getElementById('filteredRecords').innerText=
-  filtered.length.toLocaleString('en-IN');
-
- document.getElementById('tableStatus').innerText=
-  'दिखाए जा रहे रिकॉर्ड: '+filtered.length+
-  ' | कुल रिकॉर्ड: '+records.length;
-}
-
-// CSV DOWNLOAD
-function downloadCSV(){
-
- if(!filtered.length){
-  alert('डाउनलोड करने के लिए डेटा नहीं है।');
-  return;
- }
-
- const all=[headers,...filtered];
-
- const csv='\uFEFF'+all.map(row=>
-  row.map(value=>
-   '"'+String(value).replace(/"/g,'""')+'"'
-  ).join(',')
- ).join('\r\n');
-
- saveFile(
-  new Blob([csv],{type:'text/csv;charset=utf-8;'}),
-  'VBGRAMG_WORK_DATA.csv'
+function colIndex(name){
+ return headers.findIndex(h=>
+  String(h).trim().toLowerCase()===name.toLowerCase()
  );
 }
 
-// EXCEL DOWNLOAD
-function downloadExcel(){
+function val(row,name){
+ const i=colIndex(name);
+ return i<0?'':String(row[i]??'').trim();
+}
 
- if(!filtered.length){
-  alert('डाउनलोड करने के लिए डेटा नहीं है।');
-  return;
- }
+function number(value){
+ if(value===null||value===undefined)return 0;
+ const n=Number(String(value).replace(/,/g,'').replace(/[^\d.-]/g,''));
+ return Number.isFinite(n)?n:0;
+}
 
+function isOngoing(row){
+ return val(row,'Work Status').toLowerCase()==='ongoing';
+}
+
+function isPMAY(row){
+ return val(row,'Work Name').trim().toLowerCase()===
+ 'construction of pmay-g house for individuals'.toLowerCase();
+}
+
+function makeSummary(){
+
+ const map=new Map();
+
+ records.forEach(row=>{
+
+  if(!isOngoing(row))return;
+
+  const panchayat=val(row,'Panchayat Name');
+  if(!panchayat)return;
+
+  if(!map.has(panchayat)){
+   map.set(panchayat,{
+    panchayat:panchayat,
+    total:0,
+    nonHousing:0,
+    nonHousingMR:0,
+    pmay:0,
+    pmayMR:0,
+    mandays:0
+   });
+  }
+
+  const item=map.get(panchayat);
+  const pmay=isPMAY(row);
+
+  item.total++;
+
+  if(pmay){
+   item.pmay++;
+  }else{
+   item.nonHousing++;
+  }
+
+  // मस्टर जारी की पहचान बाद में जोड़ेंगे।
+  item.mandays+=
+   number(val(row,'Total Mandays'))-
+   number(val(row,'Mandays generated'));
+ });
+
+ summary=[...map.values()].sort((a,b)=>
+  a.panchayat.localeCompare(b.panchayat,'hi')
+ );
+
+ document.getElementById('totalRecords').innerText=records.length;
+ document.getElementById('totalPanchayat').innerText=summary.length;
+ document.getElementById('totalOngoing').innerText=
+  summary.reduce((s,x)=>s+x.total,0);
+ document.getElementById('totalPMAY').innerText=
+  summary.reduce((s,x)=>s+x.pmay,0);
+
+ document.getElementById('summaryStatus').innerText=
+  'Summary सफलतापूर्वक तैयार हुई।\n'+
+  'कुल पंचायत: '+summary.length+
+  '\nमस्टर जारी वाले कॉलम अभी 0 रहेंगे।';
+}
+
+function afterLoad(){
+ makeSummary();
+ renderRaw();
+ renderSummary();
+ document.getElementById('sourceStatus').innerText=
+  'DATA LOADED SUCCESSFULLY';
+ showTab('raw');
+}
+
+function renderRaw(){
+ const q=document.getElementById('rawSearch').value.toLowerCase();
+ const data=records.filter(r=>r.some(x=>String(x).toLowerCase().includes(q)));
+ const table=document.getElementById('rawTable');
+ table.querySelector('thead').innerHTML=
+  '<tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr>';
+ table.querySelector('tbody').innerHTML=data.map(r=>
+  '<tr>'+headers.map((_,i)=>'<td>'+esc(r[i]??'')+'</td>').join('')+'</tr>'
+ ).join('');
+}
+
+function renderSummary(){
+ const q=document.getElementById('summarySearch').value.toLowerCase();
+ const data=summary.filter(x=>x.panchayat.toLowerCase().includes(q));
+ const table=document.getElementById('summaryTable');
+
+ table.querySelector('thead').innerHTML=
+  '<tr>'+summaryHeaders.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr>';
+
+ table.querySelector('tbody').innerHTML=data.map((x,i)=>{
+  const row=[
+   i+1,x.panchayat,'',
+   x.total,x.nonHousing,
+   0,x.pmay,0,
+   x.mandays,''
+  ];
+  return '<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';
+ }).join('');
+}
+
+function esc(v){
+ return String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+function showTab(tab){
+ const raw=tab==='raw';
+ document.getElementById('rawSection').classList.toggle('hide',!raw);
+ document.getElementById('summarySection').classList.toggle('hide',raw);
+ document.getElementById('rawTab').classList.toggle('active',raw);
+ document.getElementById('summaryTab').classList.toggle('active',!raw);
+}
+
+function downloadRaw(){
+ if(!records.length){alert('डेटा नहीं है');return;}
+ const ws=XLSX.utils.aoa_to_sheet([headers,...records]);
  const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,ws,'Raw Data');
+ XLSX.writeFile(wb,'VBGRAMG_RAW_DATA.xlsx');
+}
 
- const ws=XLSX.utils.aoa_to_sheet([
-  headers,
-  ...filtered
+function downloadSummary(){
+ if(!summary.length){alert('Summary नहीं है');return;}
+ const data=summary.map((x,i)=>[
+  i+1,x.panchayat,'',x.total,x.nonHousing,
+  0,x.pmay,0,x.mandays,''
  ]);
-
- XLSX.utils.book_append_sheet(wb,ws,'Work Data');
-
- XLSX.writeFile(wb,'VBGRAMG_WORK_DATA.xlsx');
-}
-
-// SAVE FILE
-function saveFile(blob,name){
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
-
- a.href=url;
- a.download=name;
- a.click();
-
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-// CLEAR
-function clearData(){
-
- if(!confirm('क्या पूरा लोड किया हुआ डेटा हटाना है?'))
-  return;
-
- headers=[];
- records=[];
- filtered=[];
-
- document.querySelector('#dataTable thead').innerHTML='';
- document.querySelector('#dataTable tbody').innerHTML='';
-
- document.getElementById('totalRecords').innerText='0';
- document.getElementById('totalColumns').innerText='0';
- document.getElementById('filteredRecords').innerText='0';
-
- document.getElementById('tableStatus').innerText=
-  'अभी कोई डेटा लोड नहीं हुआ है।';
+ const ws=XLSX.utils.aoa_to_sheet([summaryHeaders,...data]);
+ const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,ws,'Panchayat Summary');
+ XLSX.writeFile(wb,'VBGRAMG_PANCHAYAT_SUMMARY.xlsx');
 }
 </script>
-
 </body>
 </html>
