@@ -4,925 +4,445 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Excel Dashboard Creator</title>
+<title>VB-G RAM G Data Dashboard</title>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f1f5f9;
- color:#172033;
+ margin:0;background:#f1f5f9;
+ font-family:Arial,sans-serif;color:#1e293b
 }
-
 header{
- background:#142d4e;
- color:white;
- padding:18px;
- text-align:center;
+ background:#123c69;color:white;
+ padding:22px 25px
 }
-
-header h2{margin:0}
-
-.container{
- max-width:1150px;
- margin:25px auto;
- padding:15px;
-}
-
+header h2{margin:0 0 7px}
+header p{margin:0;color:#dbeafe}
+.container{max-width:1450px;margin:auto;padding:20px}
 .card{
- background:white;
- padding:22px;
- border-radius:12px;
- box-shadow:0 3px 14px #0001;
- margin-bottom:18px;
+ background:white;border-radius:10px;
+ padding:20px;margin-bottom:18px;
+ box-shadow:0 2px 8px #00000010
 }
-
-h3{margin-top:0;color:#183b60}
-
-input,select{
- padding:11px;
- border:1px solid #ccd5e0;
- border-radius:7px;
- width:100%;
- margin:7px 0 14px;
+h3{margin-top:0;color:#174ea6}
+input{
+ width:100%;padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:6px;margin:8px 0;
+ font-size:14px
 }
-
 button{
- padding:12px 20px;
- border:0;
- border-radius:7px;
- background:#1769aa;
- color:white;
- cursor:pointer;
- font-weight:bold;
- margin:5px 3px;
+ padding:11px 17px;border:0;
+ border-radius:6px;cursor:pointer;
+ font-weight:bold;margin:5px 4px 5px 0
 }
-
-button:hover{background:#104b80}
-.secondary{background:#334155}
-.hidden{display:none}
-
-.menu{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
-}
-
-.menu button{
- height:100px;
- font-size:19px;
-}
-
+.primary{background:#174ea6;color:white}
+.green{background:#16803c;color:white}
+.gray{background:#475569;color:white}
+.orange{background:#e58b18;color:white}
 .stats{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
- gap:12px;
+ gap:12px;margin-bottom:18px
 }
-
 .stat{
- background:#eaf3ff;
- padding:18px;
- border-radius:9px;
+ background:white;padding:18px;
+ border-radius:9px;border-left:4px solid #174ea6
 }
-
+.stat small{color:#64748b}
 .stat strong{
- display:block;
- font-size:25px;
- color:#145b99;
- margin-top:8px;
+ display:block;font-size:25px;margin-top:8px
 }
-
-.location{
- background:#eaf3ff;
- border:1px solid #c9ddf4;
- padding:18px;
- border-radius:10px;
+.table-wrap{
+ overflow:auto;max-height:65vh;
+ border:1px solid #e2e8f0
 }
-
-.location label{
- font-weight:bold;
- color:#145b99;
-}
-
-.table-wrap{overflow:auto}
-
 table{
- border-collapse:collapse;
- width:100%;
- font-size:13px;
+ width:100%;border-collapse:collapse;
+ white-space:nowrap;font-size:13px
 }
-
-th,td{
- padding:9px;
- border:1px solid #ddd;
- text-align:left;
- white-space:nowrap;
+th{
+ background:#174ea6;color:white;
+ position:sticky;top:0;padding:11px
 }
-
-th{background:#e6eef8}
-
-canvas{max-height:360px}
-
-#message{color:#b42318}
+td{padding:9px;border-bottom:1px solid #e2e8f0}
+tr:nth-child(even){background:#f8fafc}
+tr:hover{background:#eaf2ff}
+.status{
+ padding:12px;background:#eff6ff;
+ border-radius:6px;margin-top:12px;
+ color:#174ea6;white-space:pre-wrap
+}
+.hidden{display:none}
+.footer{text-align:center;color:#64748b;padding:20px}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>EXCEL DASHBOARD CREATOR</h2>
-<p>Upload Excel | Create Dashboard</p>
+<h2>VB-G RAM G – WORK DATA DASHBOARD</h2>
+<p>Janpad Panchayat Biaora | Dynamic Work Details</p>
 </header>
 
 <div class="container">
 
-<!-- LOGIN -->
+<div class="card">
+<h3>01. DATA SOURCE</h3>
 
-<div class="card" id="loginBox">
+<label>VB-G RAM G Report Link</label>
 
-<h3>🔐 Secure Login</h3>
+<input id="sourceUrl" type="url"
+value="https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload=TK8Xf3GAWOhvpRXwo3YBPymM6xkb4mSFtmBbCML2oAfBjeBwwxMIOs32z6byzs0gSkKX19SSFlwlrVhmgFsTaxK-0mdgIykM0gRevTgKTsbYMP_vGHnPUbQztqWOHUER5CV-0fxO2l04u8M3jVzDbWtEl2qAvALUhZPGNNFcbNKFxpharC2rNE2qOqBkU7s6">
 
-<label>User ID</label>
-<input id="userId" placeholder="Enter User ID">
+<button class="primary" onclick="openPortal()">
+OPEN VB-G RAM G PORTAL
+</button>
 
-<label>Password</label>
-<input id="password" type="password"
-placeholder="Enter Password">
+<button class="green" onclick="fetchPortal()">
+TRY FETCH DATA
+</button>
 
-<label>4 Digit Security PIN</label>
-<input id="pin" type="password"
-maxlength="4" inputmode="numeric"
-placeholder="Enter 4 Digit PIN">
-
-<button onclick="login()">LOGIN</button>
-
-<p id="message"></p>
-
+<div id="sourceStatus" class="status">
+Portal खोलकर आवश्यक फिल्टर भरें और Submit करें।
 </div>
-
-<!-- MAIN MENU -->
-
-<div id="mainBox" class="hidden">
+</div>
 
 <div class="card">
+<h3>02. UPLOAD DATA FILE</h3>
+<p>यदि पोर्टल से Excel या CSV डाउनलोड किया है तो यहाँ अपलोड करें।</p>
 
-<h3>MAIN MENU</h3>
-
-<div class="menu">
-
-<button onclick="showUpload()">
-📁 UPLOAD EXCEL
-</button>
-
-<button onclick="createDashboard()">
-📊 CREATE DASHBOARD
-</button>
-
-</div>
-</div>
-
-<!-- UPLOAD -->
-
-<div class="card hidden" id="uploadBox">
-
-<h3>UPLOAD EXCEL FILE</h3>
-
-<input type="file" id="excelFile"
+<input type="file" id="fileInput"
 accept=".xlsx,.xls,.csv">
 
-<label>Sheet Select करें</label>
-
-<select id="sheetSelect">
-<option value="">पहले Excel अपलोड करें</option>
-</select>
-
-<button onclick="loadSheet()">LOAD DATA</button>
-
-<button class="secondary"
-onclick="hideAll()">BACK</button>
-
-<p id="fileStatus"></p>
-
+<button class="primary" onclick="loadFile()">
+LOAD DATA
+</button>
 </div>
-
-<!-- DASHBOARD -->
-
-<div id="dashboardBox" class="hidden">
-
-<!-- DISTRICT AND BLOCK -->
-
-<div class="card">
-
-<h3>LOCATION DETAILS</h3>
 
 <div class="stats">
-
-<div class="location">
-
-<label>DISTRICT</label>
-
-<input type="text"
-id="districtName"
-value="RAJGARH">
-
+<div class="stat">
+<small>TOTAL RECORDS</small>
+<strong id="totalRecords">0</strong>
 </div>
-
-<div class="location">
-
-<label>BLOCK</label>
-
-<input type="text"
-id="blockName"
-value="BIAORA">
-
+<div class="stat">
+<small>TOTAL COLUMNS</small>
+<strong id="totalColumns">0</strong>
 </div>
-
+<div class="stat">
+<small>FILTERED RECORDS</small>
+<strong id="filteredRecords">0</strong>
 </div>
 </div>
-
-<!-- TOTAL RECORDS -->
 
 <div class="card">
-
-<h3>📊 DASHBOARD</h3>
-
-<p id="dataInfo">No Data Loaded</p>
-
-<div class="stats">
-
-<div class="stat">
-Total Records
-<strong id="totalRows">0</strong>
-</div>
-
-<div class="stat">
-Total Columns
-<strong id="totalCols">0</strong>
-</div>
-
-<div class="stat">
-Numeric Columns
-<strong id="numericCols">0</strong>
-</div>
-
-</div>
-</div>
-
-<!-- FILTER -->
-
-<div class="card">
-
-<h3>DATA FILTER</h3>
+<h3>03. DATA TABLE</h3>
 
 <input id="searchBox"
-placeholder="Search any record..."
+placeholder="Search Panchayat, Work Code, Work Name..."
 oninput="renderTable()">
 
-<select id="columnFilter"
-onchange="renderTable()">
-
-<option value="">सभी रिकॉर्ड</option>
-
-</select>
-
-<select id="valueFilter"
-onchange="renderTable()">
-
-<option value="">सभी मान</option>
-
-</select>
-
-</div>
-
-<!-- SUMMARY -->
-
-<div class="card">
-
-<h3>DATA SUMMARY</h3>
-
-<div id="summary"></div>
-
-</div>
-
-<!-- CHART -->
-
-<div class="card">
-
-<h3>DATA CHART</h3>
-
-<label>Category Column</label>
-
-<select id="categoryCol"></select>
-
-<label>Value Column</label>
-
-<select id="valueCol"></select>
-
-<button onclick="drawChart()">
-CREATE CHART
+<button class="green" onclick="downloadCSV()">
+DOWNLOAD CSV
 </button>
 
-<canvas id="myChart"></canvas>
-
-</div>
-
-<!-- TABLE -->
-
-<div class="card">
-
-<h3>EXCEL DATA TABLE</h3>
-
-<div class="table-wrap">
-
-<table id="dataTable"></table>
-
-</div>
-
-<button onclick="downloadExcel()">
-DOWNLOAD FILTERED EXCEL
+<button class="orange" onclick="downloadExcel()">
+DOWNLOAD EXCEL
 </button>
 
-<button class="secondary"
-onclick="hideAll()">BACK</button>
+<button class="gray" onclick="clearData()">
+CLEAR DATA
+</button>
+
+<div class="table-wrap" style="margin-top:15px">
+<table id="dataTable">
+<thead></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div id="tableStatus" class="status">
+अभी कोई डेटा लोड नहीं हुआ है।
+</div>
+</div>
 
 </div>
 
-</div>
-</div>
+<div class="footer">
+VB-G RAM G Work Data Dashboard
 </div>
 
 <script>
+let headers=[];
+let records=[];
+let filtered=[];
 
-// =====================================
-// LOGIN SETTINGS
-// =====================================
+// OPEN PORTAL
+function openPortal(){
+ const url=document.getElementById('sourceUrl').value.trim();
 
-const LOGIN_ID = "admin";
-const LOGIN_PASSWORD = "Biaora@123";
-const LOGIN_PIN = "2468";
+ try{
+  const parsed=new URL(url);
+  if(parsed.protocol!=='https:' && parsed.protocol!=='http:')
+   throw new Error();
 
-// =====================================
-
-let workbook = null;
-let headers = [];
-let allData = [];
-let filteredData = [];
-let chartInstance = null;
-
-// DISTRICT और BLOCK को हटाने की सूची
-
-const hiddenColumns = ["DISTRICT","BLOCK"];
-
-function getVisibleHeaders(){
-
- return headers.filter(h =>
-  !hiddenColumns.includes(
-   String(h).trim().toUpperCase()
-  )
- );
-
-}
-
-// =====================================
-// LOGIN
-// =====================================
-
-function login(){
-
- const id=document.getElementById("userId").value;
- const pass=document.getElementById("password").value;
- const pin=document.getElementById("pin").value;
-
- if(
-  id===LOGIN_ID &&
-  pass===LOGIN_PASSWORD &&
-  pin===LOGIN_PIN
- ){
-
-  document.getElementById("loginBox")
-  .classList.add("hidden");
-
-  document.getElementById("mainBox")
-  .classList.remove("hidden");
-
- }else{
-
-  document.getElementById("message")
-  .innerText="गलत ID, Password या PIN!";
-
+  window.open(parsed.href,'_blank');
+ }catch(e){
+  alert('सही Portal Link डालें।');
  }
-
 }
 
-// =====================================
-// MENU
-// =====================================
+// TRY DIRECT FETCH
+async function fetchPortal(){
 
-function hideAll(){
+ const url=document.getElementById('sourceUrl').value.trim();
+ const status=document.getElementById('sourceStatus');
 
- document.getElementById("uploadBox")
- .classList.add("hidden");
+ status.innerText='डेटा प्राप्त करने का प्रयास जारी है...';
 
- document.getElementById("dashboardBox")
- .classList.add("hidden");
+ try{
+  const response=await fetch(url,{
+   method:'GET',
+   credentials:'include'
+  });
 
+  if(!response.ok)
+   throw new Error('HTTP '+response.status);
+
+  const html=await response.text();
+  const doc=new DOMParser().parseFromString(html,'text/html');
+
+  const tables=[...doc.querySelectorAll('table')];
+
+  if(!tables.length)
+   throw new Error('कोई HTML Table नहीं मिली।');
+
+  let best=null;
+  let score=0;
+
+  tables.forEach(t=>{
+   const rows=[...t.rows];
+   const s=rows.length*Math.max(0,...rows.map(r=>r.cells.length));
+
+   if(s>score){
+    score=s;
+    best=t;
+   }
+  });
+
+  if(!best || best.rows.length<2)
+   throw new Error('डेटा रिकॉर्ड उपलब्ध नहीं हैं।');
+
+  headers=[...best.rows[0].cells].map(
+   (c,i)=>c.innerText.trim()||'Column '+(i+1)
+  );
+
+  records=[...best.rows].slice(1).map(row=>
+   headers.map((_,i)=>row.cells[i]?.innerText.trim()||'')
+  );
+
+  renderTable();
+
+  status.innerText='डेटा सफलतापूर्वक प्राप्त हुआ।';
+
+ }catch(error){
+
+  status.innerText=
+   'DIRECT DATA ACCESS नहीं हो पाया।\n\n'+
+   'कारण: '+error.message+'\n\n'+
+   'सरकारी पोर्टल की CORS या Login Session सुरक्षा के कारण GitHub Pages से डेटा पढ़ना संभव नहीं हो सकता।\n\n'+
+   'वैकल्पिक तरीका: Portal खोलें, Submit करें और रिपोर्ट Excel/CSV में डाउनलोड करके UPLOAD DATA में डालें।';
+ }
 }
 
-function showUpload(){
+// FILE UPLOAD
+function loadFile(){
 
- hideAll();
+ const file=document.getElementById('fileInput').files[0];
 
- document.getElementById("uploadBox")
- .classList.remove("hidden");
-
-}
-
-// =====================================
-// EXCEL UPLOAD
-// =====================================
-
-document.getElementById("excelFile")
-.addEventListener("change",function(e){
-
- const file=e.target.files[0];
-
- if(!file)return;
+ if(!file){
+  alert('पहले Excel या CSV फाइल चुनें।');
+  return;
+ }
 
  const reader=new FileReader();
 
- reader.onload=function(event){
+ reader.onload=function(e){
 
   try{
 
-   workbook=XLSX.read(
-    event.target.result,
-    {type:"array"}
-   );
-
-   const select=
-   document.getElementById("sheetSelect");
-
-   select.innerHTML="";
-
-   workbook.SheetNames.forEach(name=>{
-
-    const option=document.createElement("option");
-
-    option.value=name;
-    option.textContent=name;
-
-    select.appendChild(option);
-
+   const workbook=XLSX.read(e.target.result,{
+    type:'array'
    });
 
-   document.getElementById("fileStatus")
-   .innerText="File Loaded: "+file.name;
+   const sheet=workbook.Sheets[workbook.SheetNames[0]];
 
-  }catch(err){
+   const data=XLSX.utils.sheet_to_json(sheet,{
+    header:1,
+    defval:'',
+    raw:false
+   });
 
-   alert("Excel File पढ़ने में समस्या हुई।");
+   if(data.length<2){
+    alert('फाइल में पर्याप्त डेटा नहीं है।');
+    return;
+   }
 
+   headers=data[0].map((h,i)=>
+    String(h||'Column '+(i+1))
+   );
+
+   records=data.slice(1).filter(row=>
+    row.some(cell=>String(cell).trim()!=='')
+   ).map(row=>
+    headers.map((_,i)=>String(row[i]??''))
+   );
+
+   document.getElementById('sourceStatus').innerText=
+    'फाइल सफलतापूर्वक लोड हुई: '+file.name;
+
+   document.getElementById('searchBox').value='';
+
+   renderTable();
+
+  }catch(error){
+   alert('फाइल पढ़ने में समस्या: '+error.message);
   }
-
  };
 
  reader.readAsArrayBuffer(file);
-
-});
-
-// =====================================
-// LOAD DATA
-// =====================================
-
-function loadSheet(){
-
- if(!workbook){
-
-  alert("पहले Excel File Upload करें");
-
-  return;
-
- }
-
- const sheetName=
- document.getElementById("sheetSelect").value;
-
- const sheet=workbook.Sheets[sheetName];
-
- const json=XLSX.utils.sheet_to_json(sheet,{
-  defval:"",
-  raw:true
- });
-
- if(!json.length){
-
-  alert("इस Sheet में डेटा नहीं मिला।");
-
-  return;
-
- }
-
- headers=Object.keys(json[0]);
-
- allData=json;
-
- document.getElementById("fileStatus")
- .innerText="Loaded "+allData.length+" Records";
-
- alert("Data Successfully Loaded!");
-
 }
 
-// =====================================
-// CREATE DASHBOARD
-// =====================================
-
-function createDashboard(){
-
- if(!allData.length){
-
-  alert("पहले Excel Upload करके LOAD DATA करें।");
-
-  showUpload();
-
-  return;
-
- }
-
- hideAll();
-
- document.getElementById("dashboardBox")
- .classList.remove("hidden");
-
- document.getElementById("totalRows")
- .innerText=allData.length;
-
- document.getElementById("totalCols")
- .innerText=getVisibleHeaders().length;
-
- const numeric=headers.filter(h=>
-  getVisibleHeaders().includes(h) &&
-  allData.some(r=>
-   r[h]!=="" &&
-   !isNaN(Number(r[h]))
-  )
- );
-
- document.getElementById("numericCols")
- .innerText=numeric.length;
-
- document.getElementById("dataInfo")
- .innerText="Loaded Excel Data: "+allData.length+" Records";
-
- // COLUMN FILTER
-
- const cf=document.getElementById("columnFilter");
-
- cf.innerHTML='<option value="">सभी रिकॉर्ड</option>';
-
- getVisibleHeaders().forEach(h=>{
-
-  let op=document.createElement("option");
-
-  op.value=h;
-  op.textContent=h;
-
-  cf.appendChild(op);
-
- });
-
- // CHART DROPDOWN
-
- const cat=document.getElementById("categoryCol");
- const val=document.getElementById("valueCol");
-
- cat.innerHTML="";
- val.innerHTML="";
-
- getVisibleHeaders().forEach(h=>{
-
-  let a=document.createElement("option");
-
-  a.value=h;
-  a.textContent=h;
-
-  cat.appendChild(a);
-
- });
-
- numeric.forEach(h=>{
-
-  let a=document.createElement("option");
-
-  a.value=h;
-  a.textContent=h;
-
-  val.appendChild(a);
-
- });
-
- createSummary();
-
- renderTable();
-
-}
-
-// =====================================
-// DATA SUMMARY
-// =====================================
-
-function createSummary(){
-
- const box=document.getElementById("summary");
-
- box.innerHTML="";
-
- const numeric=headers.filter(h=>
-  getVisibleHeaders().includes(h) &&
-  allData.some(r=>
-   r[h]!=="" &&
-   !isNaN(Number(r[h]))
-  )
- );
-
- numeric.forEach(h=>{
-
-  let total=allData.reduce((sum,r)=>{
-
-   const n=Number(r[h]);
-
-   return sum+
-   (r[h]!=="" && Number.isFinite(n)?n:0);
-
-  },0);
-
-  const div=document.createElement("div");
-
-  div.className="stat";
-  div.style.margin="8px 0";
-
-  const label=document.createElement("b");
-  label.textContent=h+" – Total";
-
-  const amount=document.createElement("strong");
-  amount.textContent=total.toLocaleString("en-IN");
-
-  div.appendChild(label);
-  div.appendChild(amount);
-
-  box.appendChild(div);
-
- });
-
-}
-
-// =====================================
-// TABLE FILTER
-// =====================================
-
+// TABLE DISPLAY
 function renderTable(){
 
- const search=document.getElementById("searchBox")
- .value.toLowerCase();
-
- const col=document.getElementById("columnFilter")
- .value;
-
- const value=document.getElementById("valueFilter")
- .value;
-
- const visibleHeaders=getVisibleHeaders();
-
- let rows=allData.filter(row=>{
-
-  const matchSearch=visibleHeaders.some(h=>
-   String(row[h]).toLowerCase().includes(search)
-  );
-
-  const matchValue=
-   !col || !value || String(row[col])===value;
-
-  return matchSearch && matchValue;
-
- });
-
- filteredData=rows;
-
- const table=document.getElementById("dataTable");
-
- let html="<thead><tr>";
-
- visibleHeaders.forEach(h=>{
-
-  html+="<th>"+escapeHTML(h)+"</th>";
-
- });
-
- html+="</tr></thead><tbody>";
-
- rows.forEach(row=>{
-
-  html+="<tr>";
-
-  visibleHeaders.forEach(h=>{
-
-   html+="<td>"+escapeHTML(row[h])+"</td>";
-
-  });
-
-  html+="</tr>";
-
- });
-
- html+="</tbody>";
-
- table.innerHTML=html;
-
- // VALUE FILTER
-
- const valueSelect=document.getElementById("valueFilter");
-
- const oldValue=valueSelect.value;
-
- valueSelect.innerHTML=
- '<option value="">सभी मान</option>';
-
- if(col){
-
-  const values=[
-   ...new Set(allData.map(r=>String(r[col])))
-  ];
-
-  values.forEach(v=>{
-
-   let op=document.createElement("option");
-
-   op.value=v;
-   op.textContent=v;
-
-   valueSelect.appendChild(op);
-
-  });
-
-  valueSelect.value=
-  values.includes(oldValue)?oldValue:"";
-
- }
-
-}
-
-// =====================================
-// SAFE HTML
-// =====================================
-
-function escapeHTML(value){
-
- return String(value??"").replace(/[&<>"']/g,c=>({
-
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
-
- }[c]));
-
-}
-
-// =====================================
-// CHART
-// =====================================
-
-function drawChart(){
-
- const category=
- document.getElementById("categoryCol").value;
-
- const value=
- document.getElementById("valueCol").value;
-
- if(!category || !value){
-
-  alert("Category और Value Column चुनें");
-
-  return;
-
- }
-
- const grouped={};
-
- filteredData.forEach(row=>{
-
-  const key=String(row[category]||"खाली");
-
-  const n=Number(row[value]);
-
-  if(Number.isFinite(n)){
-
-   grouped[key]=(grouped[key]||0)+n;
-
-  }
-
- });
-
- const labels=Object.keys(grouped);
- const values=Object.values(grouped);
-
- if(chartInstance){
-
-  chartInstance.destroy();
-
- }
-
- chartInstance=new Chart(
-  document.getElementById("myChart"),
-  {
-
-   type:"bar",
-
-   data:{
-
-    labels:labels,
-
-    datasets:[{
-
-     label:value,
-     data:values
-
-    }]
-
-   },
-
-   options:{
-
-    responsive:true,
-
-    plugins:{
-
-     legend:{display:true}
-
-    }
-
-   }
-
-  }
-
+ const query=document.getElementById('searchBox')
+  .value.toLowerCase().trim();
+
+ filtered=records.filter(row=>
+  row.some(cell=>String(cell).toLowerCase().includes(query))
  );
 
-}
+ const thead=document.querySelector('#dataTable thead');
+ const tbody=document.querySelector('#dataTable tbody');
 
-// =====================================
-// DOWNLOAD EXCEL
-// =====================================
+ thead.innerHTML='';
+ tbody.innerHTML='';
 
-function downloadExcel(){
+ const tr=document.createElement('tr');
 
- if(!filteredData.length){
-
-  alert("Download करने के लिए डेटा नहीं है");
-
-  return;
-
- }
-
- // Download में भी DISTRICT और BLOCK नहीं होंगे
-
- const visibleHeaders=getVisibleHeaders();
-
- const exportData=filteredData.map(row=>{
-
-  const newRow={};
-
-  visibleHeaders.forEach(h=>{
-   newRow[h]=row[h];
-  });
-
-  return newRow;
-
+ headers.forEach(h=>{
+  const th=document.createElement('th');
+  th.textContent=h;
+  tr.appendChild(th);
  });
 
- const ws=XLSX.utils.json_to_sheet(exportData);
+ thead.appendChild(tr);
+
+ filtered.forEach(row=>{
+
+  const tr=document.createElement('tr');
+
+  row.forEach(value=>{
+   const td=document.createElement('td');
+   td.textContent=value;
+   tr.appendChild(td);
+  });
+
+  tbody.appendChild(tr);
+ });
+
+ document.getElementById('totalRecords').innerText=
+  records.length.toLocaleString('en-IN');
+
+ document.getElementById('totalColumns').innerText=
+  headers.length;
+
+ document.getElementById('filteredRecords').innerText=
+  filtered.length.toLocaleString('en-IN');
+
+ document.getElementById('tableStatus').innerText=
+  'दिखाए जा रहे रिकॉर्ड: '+filtered.length+
+  ' | कुल रिकॉर्ड: '+records.length;
+}
+
+// CSV DOWNLOAD
+function downloadCSV(){
+
+ if(!filtered.length){
+  alert('डाउनलोड करने के लिए डेटा नहीं है।');
+  return;
+ }
+
+ const all=[headers,...filtered];
+
+ const csv='\uFEFF'+all.map(row=>
+  row.map(value=>
+   '"'+String(value).replace(/"/g,'""')+'"'
+  ).join(',')
+ ).join('\r\n');
+
+ saveFile(
+  new Blob([csv],{type:'text/csv;charset=utf-8;'}),
+  'VBGRAMG_WORK_DATA.csv'
+ );
+}
+
+// EXCEL DOWNLOAD
+function downloadExcel(){
+
+ if(!filtered.length){
+  alert('डाउनलोड करने के लिए डेटा नहीं है।');
+  return;
+ }
 
  const wb=XLSX.utils.book_new();
 
- XLSX.utils.book_append_sheet(
-  wb,
-  ws,
-  "Dashboard Data"
- );
+ const ws=XLSX.utils.aoa_to_sheet([
+  headers,
+  ...filtered
+ ]);
 
- XLSX.writeFile(
-  wb,
-  "Dashboard_Filtered_Data.xlsx"
- );
+ XLSX.utils.book_append_sheet(wb,ws,'Work Data');
 
+ XLSX.writeFile(wb,'VBGRAMG_WORK_DATA.xlsx');
 }
 
+// SAVE FILE
+function saveFile(blob,name){
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+
+ a.href=url;
+ a.download=name;
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+// CLEAR
+function clearData(){
+
+ if(!confirm('क्या पूरा लोड किया हुआ डेटा हटाना है?'))
+  return;
+
+ headers=[];
+ records=[];
+ filtered=[];
+
+ document.querySelector('#dataTable thead').innerHTML='';
+ document.querySelector('#dataTable tbody').innerHTML='';
+
+ document.getElementById('totalRecords').innerText='0';
+ document.getElementById('totalColumns').innerText='0';
+ document.getElementById('filteredRecords').innerText='0';
+
+ document.getElementById('tableStatus').innerText=
+  'अभी कोई डेटा लोड नहीं हुआ है।';
+}
 </script>
 
 </body>
