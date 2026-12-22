@@ -5,102 +5,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VB-G RAM G – WORK DATA DASHBOARD</title>
-
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
-body{
-    margin:0;
-    font-family:Arial,"Noto Sans Devanagari",sans-serif;
-    background:#f1f5f9;
-    color:#172033;
-}
-header{
-    background:linear-gradient(120deg,#123c69,#1d70a2);
-    color:white;
-    padding:22px;
-    text-align:center;
-}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:#172033}
+header{background:linear-gradient(120deg,#123c69,#1d70a2);color:white;padding:22px;text-align:center}
 header h1{margin:0;font-size:25px}
 header p{margin:8px 0 0;font-size:14px}
 .container{max-width:1450px;margin:auto;padding:18px}
-.panel{
-    background:white;
-    padding:18px;
-    border-radius:12px;
-    box-shadow:0 3px 12px #00000012;
-    margin-bottom:18px;
-}
+.panel{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 12px #00000012;margin-bottom:18px}
 h2{font-size:19px;margin:0 0 15px}
-button{
-    border:0;
-    padding:10px 17px;
-    border-radius:7px;
-    background:#1769aa;
-    color:white;
-    cursor:pointer;
-    font-weight:bold;
-    margin:4px;
-}
+button{border:0;padding:10px 17px;border-radius:7px;background:#1769aa;color:white;cursor:pointer;font-weight:bold;margin:4px}
 button:hover{background:#104b7b}
 button.green{background:#16834b}
 button.orange{background:#d97706}
-input[type=file],input[type=text]{
-    padding:10px;
-    border:1px solid #cbd5e1;
-    border-radius:7px;
-    max-width:100%;
-}
+input[type=file],input[type=text]{padding:10px;border:1px solid #cbd5e1;border-radius:7px;max-width:100%}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.tab{
-    background:#64748b;
-}
+.tab{background:#64748b}
 .tab.active{background:#123c69}
-.status{
-    padding:10px;
-    background:#e0f2fe;
-    border-radius:7px;
-    margin-top:12px;
-    color:#075985;
-}
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-    gap:12px;
-    margin-bottom:18px;
-}
-.metric{
-    background:white;
-    padding:16px;
-    border-radius:10px;
-    box-shadow:0 2px 8px #00000010;
-}
+.status{padding:10px;background:#e0f2fe;border-radius:7px;margin-top:12px;color:#075985;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.metric{background:white;padding:16px;border-radius:10px;box-shadow:0 2px 8px #00000010}
 .metric span{display:block;color:#64748b;font-size:13px}
 .metric strong{display:block;font-size:25px;margin-top:7px;color:#123c69}
-.table-wrap{
-    overflow:auto;
-    max-height:70vh;
-    border:1px solid #e2e8f0;
-    border-radius:8px;
-}
-table{
-    width:100%;
-    border-collapse:collapse;
-    white-space:nowrap;
-    font-size:13px;
-}
-th,td{
-    border:1px solid #dbe2ea;
-    padding:8px 10px;
-    text-align:left;
-}
-th{
-    background:#e8f0f8;
-    position:sticky;
-    top:0;
-    z-index:1;
-}
+.table-wrap{overflow:auto;max-height:70vh;border:1px solid #e2e8f0;border-radius:8px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+th,td{border:1px solid #dbe2ea;padding:8px 10px;text-align:left}
+th{background:#e8f0f8;position:sticky;top:0;z-index:1}
 tr:nth-child(even){background:#f8fafc}
 .hidden{display:none}
 .note{font-size:13px;color:#64748b;line-height:1.6}
@@ -110,102 +42,61 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 </head>
 
 <body>
-
 <header>
-    <h1>VB-G RAM G – WORK DATA DASHBOARD</h1>
-    <p>Janpad Panchayat Biaora | Work Progress Report</p>
+<h1>VB-G RAM G – WORK DATA DASHBOARD</h1>
+<p>Janpad Panchayat Biaora | Work Progress Report</p>
 </header>
 
 <div class="container">
 
-    <div class="panel">
-        <h2>DATA GATE – Excel Upload</h2>
-
-        <p class="note">
-            VB-G RAM G पोर्टल से प्राप्त Excel या CSV फाइल यहाँ अपलोड करें।
-            फाइल की पहली Sheet का डेटा Dashboard में लोड होगा।
-        </p>
-
-        <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
-
-        <button onclick="loadExcel()">LOAD DATA</button>
-        <button class="orange" onclick="clearData()">CLEAR DATA</button>
-
-        <div id="status" class="status">
-            अभी कोई फाइल लोड नहीं हुई है।
-        </div>
-    </div>
-
-    <div class="cards">
-        <div class="metric">
-            <span>कुल रिकॉर्ड</span>
-            <strong id="totalRecords">0</strong>
-        </div>
-        <div class="metric">
-            <span>प्रगतिरत कार्य</span>
-            <strong id="ongoingRecords">0</strong>
-        </div>
-        <div class="metric">
-            <span>ग्राम पंचायत</span>
-            <strong id="totalPanchayat">0</strong>
-        </div>
-        <div class="metric">
-            <span>उपयंत्री मैपिंग उपलब्ध</span>
-            <strong id="mappedPanchayat">0</strong>
-        </div>
-    </div>
-
-    <div class="panel">
-        <div class="tabs">
-            <button class="tab active" id="rawTabBtn" onclick="showTab('raw')">
-                RAW DATA
-            </button>
-            <button class="tab" id="summaryTabBtn" onclick="showTab('summary')">
-                SUMMARY REPORT
-            </button>
-        </div>
-
-        <div id="rawSection">
-            <h2>RAW DATA</h2>
-            <input class="search" id="rawSearch" type="text"
-                   placeholder="डेटा में खोजें..." oninput="renderRaw()">
-            <button class="green" onclick="downloadRaw()">DOWNLOAD RAW EXCEL</button>
-
-            <div class="table-wrap">
-                <table id="rawTable">
-                    <thead></thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="summarySection" class="hidden">
-            <h2>SUMMARY REPORT</h2>
-            <input class="search" id="summarySearch" type="text"
-                   placeholder="ग्राम पंचायत खोजें..." oninput="renderSummary()">
-            <button class="green" onclick="downloadSummary()">
-                DOWNLOAD SUMMARY EXCEL
-            </button>
-
-            <div class="table-wrap">
-                <table id="summaryTable">
-                    <thead></thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
+<div class="panel">
+<h2>DATA GATE – Excel Upload</h2>
+<p class="note">VB-G RAM G पोर्टल से प्राप्त Excel या CSV फाइल यहाँ अपलोड करें। पहली Sheet का डेटा Dashboard में लोड होगा।</p>
+<input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
+<button onclick="loadExcel()">LOAD DATA</button>
+<button class="orange" onclick="clearData()">CLEAR DATA</button>
+<div id="status" class="status">अभी कोई फाइल लोड नहीं हुई है।</div>
 </div>
 
-<footer>
-    VB-G RAM G Work Data Dashboard | Janpad Panchayat Biaora
-</footer>
+<div class="cards">
+<div class="metric"><span>कुल रिकॉर्ड</span><strong id="totalRecords">0</strong></div>
+<div class="metric"><span>प्रगतिरत कार्य</span><strong id="ongoingRecords">0</strong></div>
+<div class="metric"><span>ग्राम पंचायत</span><strong id="totalPanchayat">0</strong></div>
+<div class="metric"><span>उपयंत्री मैपिंग उपलब्ध</span><strong id="mappedPanchayat">0</strong></div>
+</div>
+
+<div class="panel">
+<div class="tabs">
+<button class="tab active" id="rawTabBtn" onclick="showTab('raw')">RAW DATA</button>
+<button class="tab" id="summaryTabBtn" onclick="showTab('summary')">SUMMARY REPORT</button>
+</div>
+
+<div id="rawSection">
+<h2>RAW DATA</h2>
+<input class="search" id="rawSearch" type="text" placeholder="डेटा में खोजें..." oninput="renderRaw()">
+<button class="green" onclick="downloadRaw()">DOWNLOAD RAW EXCEL</button>
+<div class="table-wrap">
+<table id="rawTable"><thead></thead><tbody></tbody></table>
+</div>
+</div>
+
+<div id="summarySection" class="hidden">
+<h2>SUMMARY REPORT</h2>
+<input class="search" id="summarySearch" type="text" placeholder="ग्राम पंचायत खोजें..." oninput="renderSummary()">
+<button class="green" onclick="downloadSummary()">DOWNLOAD SUMMARY EXCEL</button>
+<div class="table-wrap">
+<table id="summaryTable"><thead></thead><tbody></tbody></table>
+</div>
+</div>
+</div>
+</div>
+
+<footer>VB-G RAM G Work Data Dashboard | Janpad Panchayat Biaora</footer>
 
 <script>
-let rawHeaders = [];
-let rawRows = [];
-let summaryRows = [];
+let rawHeaders=[];
+let rawRows=[];
+let summaryRows=[];
 
 /* =====================================================
    MASTER MAPPING
@@ -325,45 +216,104 @@ const masterMapping = [
 ];
 
 /* =====================================================
-   COMMON FUNCTIONS
+   HEADER MATCHING - MULTIPLE ALIASES
 ===================================================== */
 
 function normalize(value){
     return String(value ?? "")
+        .replace(/\u00a0/g," ")
         .trim()
         .replace(/\s+/g," ")
         .toUpperCase();
 }
 
+const headerAliases = {
+    "PANCHAYAT NAME":[
+        "PANCHAYAT NAME",
+        "GRAM PANCHAYAT",
+        "GRAM PANCHAYAT NAME"
+    ],
+    "WORK STATUS":[
+        "WORK STATUS",
+        "STATUS"
+    ],
+    "WORK NAME":[
+        "WORK NAME",
+        "NAME OF WORK"
+    ],
+    "TOTAL MANDAYS":[
+        "TOTAL MANDAYS",
+        "TOTAL MAN DAYS",
+        "TOTAL MAN-DAYS",
+        "TOTAL MANDAYS GENERATED"
+    ],
+    "MANDAYS GENERATED":[
+        "MANDAYS GENERATED",
+        "MANDAYS GENERATED IN CURRENT FIN YEAR",
+        "MANDAYS GENERATED IN CURRENT FINANCIAL YEAR",
+        "MANDAYS GENERATED IN CURRENT YEAR",
+        "MANDAYS GENERATED CURRENT FIN YEAR",
+        "MANDAYS GENERATED SINCE INCEPTION",
+        "MANDAYS GENERATED TILL DATE",
+        "MAN DAYS GENERATED",
+        "MAN-DAYS GENERATED"
+    ]
+};
+
 function getColIndex(name){
-    const target = normalize(name);
-    return rawHeaders.findIndex(h => normalize(h) === target);
+
+    const target=normalize(name);
+    const possible=headerAliases[target] || [target];
+
+    return rawHeaders.findIndex(header=>
+        possible.includes(normalize(header))
+    );
 }
 
 function getValue(row,name){
-    const index = getColIndex(name);
-    return index < 0 ? "" : row[index];
+    const index=getColIndex(name);
+    return index<0 ? "" : row[index];
 }
 
+/* =====================================================
+   NUMBER CONVERSION
+===================================================== */
+
 function toNumber(value){
-    if(typeof value === "number") return value;
-    let s = String(value ?? "").replace(/,/g,"").trim();
-    if(!s) return 0;
-    const n = Number(s);
+
+    if(typeof value==="number"){
+        return Number.isFinite(value) ? value : 0;
+    }
+
+    if(value===null || value===undefined || value===""){
+        return 0;
+    }
+
+    let s=String(value)
+        .replace(/,/g,"")
+        .replace(/\s/g,"")
+        .replace(/[^\d.-]/g,"");
+
+    if(s==="" || s==="-" || s===".") return 0;
+
+    const n=Number(s);
     return Number.isFinite(n) ? n : 0;
 }
 
 function isOngoing(row){
-    return normalize(getValue(row,"Work Status")) === "ONGOING";
+    return normalize(getValue(row,"WORK STATUS"))==="ONGOING";
 }
 
 function isPMAY(row){
-    return normalize(getValue(row,"Work Name")) ===
+    return normalize(getValue(row,"WORK NAME"))===
         normalize("Construction of PMAY-G House for Individuals");
 }
 
-/* Panchayat name => Sub Engineer */
-const mappingByPanchayat = new Map();
+/* =====================================================
+   MAPPING INDEX
+===================================================== */
+
+const mappingByPanchayat=new Map();
 
 masterMapping.forEach(item=>{
     mappingByPanchayat.set(normalize(item[2]),{
@@ -377,65 +327,92 @@ masterMapping.forEach(item=>{
 ===================================================== */
 
 function loadExcel(){
-    const fileInput = document.getElementById("excelFile");
-    const file = fileInput.files[0];
+
+    const file=document.getElementById("excelFile").files[0];
 
     if(!file){
         alert("कृपया Excel या CSV फाइल चुनें।");
         return;
     }
 
-    const reader = new FileReader();
+    const reader=new FileReader();
 
-    reader.onload = function(e){
+    reader.onload=function(e){
+
         try{
-            const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data,{type:"array"});
-            const sheet = workbook.Sheets[workbook.SheetNames[0]];
 
-            const json = XLSX.utils.sheet_to_json(sheet,{
+            const data=new Uint8Array(e.target.result);
+            const workbook=XLSX.read(data,{type:"array"});
+            const sheet=workbook.Sheets[workbook.SheetNames[0]];
+
+            const json=XLSX.utils.sheet_to_json(sheet,{
                 header:1,
                 defval:""
             });
 
-            if(json.length < 2){
+            if(json.length<2){
                 alert("फाइल में पर्याप्त डेटा नहीं है।");
                 return;
             }
 
-            rawHeaders = json[0].map(x=>String(x).trim());
-            rawRows = json.slice(1).filter(row=>
+            rawHeaders=json[0].map(x=>String(x).trim());
+            rawRows=json.slice(1).filter(row=>
                 row.some(cell=>String(cell).trim()!=="")
             );
 
-            const required = [
-                "Panchayat Name",
-                "Work Status",
-                "Work Name",
-                "Total Mandays",
-                "Mandays generated"
+            const required=[
+                "PANCHAYAT NAME",
+                "WORK STATUS",
+                "WORK NAME",
+                "TOTAL MANDAYS",
+                "MANDAYS GENERATED"
             ];
 
-            const missing = required.filter(name=>getColIndex(name)<0);
+            const missing=required.filter(name=>getColIndex(name)<0);
 
             if(missing.length){
-                alert("Excel में ये आवश्यक कॉलम नहीं मिले:\n"+missing.join(", "));
-                rawHeaders=[];
-                rawRows=[];
+
+                alert(
+                    "Excel में आवश्यक कॉलम नहीं मिले:\n"+
+                    missing.join(", ")+
+                    "\n\nExcel के वास्तविक कॉलम नाम जाँचें।"
+                );
+
                 return;
             }
 
             makeSummary();
             updateDashboard();
 
-            document.getElementById("status").innerText =
-                "फाइल सफलतापूर्वक लोड हुई। कुल रिकॉर्ड: "+rawRows.length;
+            const totalIndex=getColIndex("TOTAL MANDAYS");
+            const generatedIndex=getColIndex("MANDAYS GENERATED");
+
+            let totalMandaysFound=0;
+            let generatedMandaysFound=0;
+
+            rawRows.forEach(row=>{
+                totalMandaysFound+=toNumber(row[totalIndex]);
+                generatedMandaysFound+=toNumber(row[generatedIndex]);
+            });
+
+            document.getElementById("status").innerHTML=
+                "फाइल सफलतापूर्वक लोड हुई।<br>"+
+                "कुल रिकॉर्ड: "+rawRows.length+
+                "<br>पहचाना गया Total Mandays कॉलम: "+
+                rawHeaders[totalIndex]+
+                "<br>पहचाना गया Mandays Generated कॉलम: "+
+                rawHeaders[generatedIndex]+
+                "<br>Excel में Total Mandays का जोड़: "+
+                totalMandaysFound.toLocaleString("en-IN")+
+                "<br>Excel में Generated Mandays का जोड़: "+
+                generatedMandaysFound.toLocaleString("en-IN");
 
             renderRaw();
             renderSummary();
             showTab("summary");
 
         }catch(error){
+
             console.error(error);
             alert("फाइल पढ़ने में समस्या हुई। कृपया सही Excel फाइल चुनें।");
         }
@@ -450,19 +427,20 @@ function loadExcel(){
 
 function makeSummary(){
 
-    const groups = new Map();
+    const groups=new Map();
 
     rawRows.forEach(row=>{
 
         if(!isOngoing(row)) return;
 
-        const panchayat = String(getValue(row,"Panchayat Name")).trim();
+        const panchayat=String(getValue(row,"PANCHAYAT NAME")).trim();
         if(!panchayat) return;
 
-        const key = normalize(panchayat);
+        const key=normalize(panchayat);
 
         if(!groups.has(key)){
-            const mapping = mappingByPanchayat.get(key);
+
+            const mapping=mappingByPanchayat.get(key);
 
             groups.set(key,{
                 panchayat:panchayat,
@@ -476,7 +454,7 @@ function makeSummary(){
             });
         }
 
-        const item = groups.get(key);
+        const item=groups.get(key);
 
         item.total++;
 
@@ -486,13 +464,15 @@ function makeSummary(){
             item.nonHousing++;
         }
 
-        const totalMandays = toNumber(getValue(row,"Total Mandays"));
-        const generatedMandays = toNumber(getValue(row,"Mandays generated"));
+        const totalMandays=toNumber(getValue(row,"TOTAL MANDAYS"));
+        const generatedMandays=toNumber(getValue(row,"MANDAYS GENERATED"));
 
-        item.remainingMandays += totalMandays-generatedMandays;
+        const remaining=totalMandays-generatedMandays;
+
+        item.remainingMandays+=remaining;
     });
 
-    summaryRows = Array.from(groups.values())
+    summaryRows=Array.from(groups.values())
         .sort((a,b)=>a.panchayat.localeCompare(b.panchayat,"en"))
         .map((item,index)=>[
             index+1,
@@ -514,21 +494,20 @@ function makeSummary(){
 
 function updateDashboard(){
 
-    document.getElementById("totalRecords").innerText =
+    document.getElementById("totalRecords").innerText=
         rawRows.length.toLocaleString("en-IN");
 
-    const ongoing = rawRows.filter(isOngoing);
+    const ongoing=rawRows.filter(isOngoing);
 
-    document.getElementById("ongoingRecords").innerText =
+    document.getElementById("ongoingRecords").innerText=
         ongoing.length.toLocaleString("en-IN");
 
-    const panchayats = new Set(
-        ongoing.map(row=>normalize(getValue(row,"Panchayat Name")))
+    const panchayats=new Set(
+        ongoing.map(row=>normalize(getValue(row,"PANCHAYAT NAME")))
             .filter(Boolean)
     );
 
-    document.getElementById("totalPanchayat").innerText =
-        panchayats.size;
+    document.getElementById("totalPanchayat").innerText=panchayats.size;
 
     let mapped=0;
 
@@ -536,28 +515,17 @@ function updateDashboard(){
         if(mappingByPanchayat.has(name)) mapped++;
     });
 
-    document.getElementById("mappedPanchayat").innerText =
-        mapped;
+    document.getElementById("mappedPanchayat").innerText=mapped;
 }
 
 /* =====================================================
    RAW DATA TABLE
 ===================================================== */
 
-function escapeHTML(value){
-    return String(value ?? "").replace(/[&<>"']/g,ch=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-    })[ch]);
-}
-
 function renderRaw(){
 
-    const thead = document.querySelector("#rawTable thead");
-    const tbody = document.querySelector("#rawTable tbody");
+    const thead=document.querySelector("#rawTable thead");
+    const tbody=document.querySelector("#rawTable tbody");
 
     thead.innerHTML="";
     tbody.innerHTML="";
@@ -581,6 +549,7 @@ function renderRaw(){
     );
 
     filtered.forEach(row=>{
+
         const tr=document.createElement("tr");
 
         rawHeaders.forEach((header,index)=>{
@@ -635,17 +604,13 @@ function renderSummary(){
     );
 
     filtered.forEach((row,index)=>{
+
         const tr=document.createElement("tr");
 
         row.forEach((value,colIndex)=>{
+
             const td=document.createElement("td");
-
-            if(colIndex===0){
-                td.textContent=index+1;
-            }else{
-                td.textContent=value;
-            }
-
+            td.textContent=colIndex===0 ? index+1 : value;
             tr.appendChild(td);
         });
 
@@ -664,12 +629,10 @@ function downloadRaw(){
         return;
     }
 
-    const data=[rawHeaders,...rawRows];
-    const ws=XLSX.utils.aoa_to_sheet(data);
+    const ws=XLSX.utils.aoa_to_sheet([rawHeaders,...rawRows]);
     const wb=XLSX.utils.book_new();
 
     XLSX.utils.book_append_sheet(wb,ws,"Raw Data");
-
     XLSX.writeFile(wb,"VBGRAMG_RAW_DATA.xlsx");
 }
 
@@ -680,23 +643,14 @@ function downloadSummary(){
         return;
     }
 
-    const data=[summaryHeaders,...summaryRows];
-    const ws=XLSX.utils.aoa_to_sheet(data);
+    const ws=XLSX.utils.aoa_to_sheet([summaryHeaders,...summaryRows]);
     const wb=XLSX.utils.book_new();
 
     XLSX.utils.book_append_sheet(wb,ws,"Summary");
 
     ws["!cols"]=[
-        {wch:7},
-        {wch:25},
-        {wch:25},
-        {wch:18},
-        {wch:22},
-        {wch:35},
-        {wch:22},
-        {wch:35},
-        {wch:30},
-        {wch:20}
+        {wch:7},{wch:25},{wch:25},{wch:18},{wch:22},
+        {wch:35},{wch:22},{wch:35},{wch:30},{wch:20}
     ];
 
     XLSX.writeFile(wb,"VBGRAMG_SUMMARY_REPORT.xlsx");
@@ -717,13 +671,11 @@ function showTab(tab){
     if(tab==="raw"){
         raw.classList.remove("hidden");
         summary.classList.add("hidden");
-
         rawBtn.classList.add("active");
         summaryBtn.classList.remove("active");
     }else{
         raw.classList.add("hidden");
         summary.classList.remove("hidden");
-
         rawBtn.classList.remove("active");
         summaryBtn.classList.add("active");
     }
@@ -735,19 +687,17 @@ function showTab(tab){
 
 function clearData(){
 
-    if(!confirm("क्या आप पूरा लोड किया हुआ डेटा हटाना चाहते हैं?")){
-        return;
-    }
+    if(!confirm("क्या आप पूरा लोड किया हुआ डेटा हटाना चाहते हैं?")) return;
 
     rawHeaders=[];
     rawRows=[];
     summaryRows=[];
 
     document.getElementById("excelFile").value="";
-    document.getElementById("rawTable").querySelector("thead").innerHTML="";
-    document.getElementById("rawTable").querySelector("tbody").innerHTML="";
-    document.getElementById("summaryTable").querySelector("thead").innerHTML="";
-    document.getElementById("summaryTable").querySelector("tbody").innerHTML="";
+    document.querySelector("#rawTable thead").innerHTML="";
+    document.querySelector("#rawTable tbody").innerHTML="";
+    document.querySelector("#summaryTable thead").innerHTML="";
+    document.querySelector("#summaryTable tbody").innerHTML="";
 
     document.getElementById("totalRecords").innerText="0";
     document.getElementById("ongoingRecords").innerText="0";
@@ -759,6 +709,5 @@ function clearData(){
     showTab("raw");
 }
 </script>
-
 </body>
 </html>
