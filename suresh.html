@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VB-G RAM G – WORK DATA DASHBOARD</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:#172033}
@@ -24,7 +23,7 @@ input[type=file],input[type=text]{padding:10px;border:1px solid #cbd5e1;border-r
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
 .tab{background:#64748b}
 .tab.active{background:#123c69}
-.status{padding:10px;background:#e0f2fe;border-radius:7px;margin-top:12px;color:#075985;line-height:1.6}
+.status{padding:10px;background:#e0f2fe;border-radius:7px;margin-top:12px;color:#075985;line-height:1.7}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
 .metric{background:white;padding:16px;border-radius:10px;box-shadow:0 2px 8px #00000010}
 .metric span{display:block;color:#64748b;font-size:13px}
@@ -98,10 +97,7 @@ let rawHeaders=[];
 let rawRows=[];
 let summaryRows=[];
 
-/* =====================================================
-   MASTER MAPPING
-   FORMAT: [CLUSTER, SUB ENG, GRAM PANCHAYAT]
-===================================================== */
+/* MASTER MAPPING: [CLUSTER, SUB ENG, GRAM PANCHAYAT] */
 
 const masterMapping = [
 ["MALAWAR","VIVEK LALIT","AGAR"],
@@ -215,9 +211,7 @@ const masterMapping = [
 ["LAKHANWAS","Kartik Rajpoot-2","UMRED"]
 ];
 
-/* =====================================================
-   HEADER MATCHING - MULTIPLE ALIASES
-===================================================== */
+/* HEADER MATCHING */
 
 function normalize(value){
     return String(value ?? "")
@@ -227,26 +221,11 @@ function normalize(value){
         .toUpperCase();
 }
 
-const headerAliases = {
-    "PANCHAYAT NAME":[
-        "PANCHAYAT NAME",
-        "GRAM PANCHAYAT",
-        "GRAM PANCHAYAT NAME"
-    ],
-    "WORK STATUS":[
-        "WORK STATUS",
-        "STATUS"
-    ],
-    "WORK NAME":[
-        "WORK NAME",
-        "NAME OF WORK"
-    ],
-    "TOTAL MANDAYS":[
-        "TOTAL MANDAYS",
-        "TOTAL MAN DAYS",
-        "TOTAL MAN-DAYS",
-        "TOTAL MANDAYS GENERATED"
-    ],
+const headerAliases={
+    "PANCHAYAT NAME":["PANCHAYAT NAME","GRAM PANCHAYAT","GRAM PANCHAYAT NAME"],
+    "WORK STATUS":["WORK STATUS","STATUS"],
+    "WORK NAME":["WORK NAME","NAME OF WORK"],
+    "TOTAL MANDAYS":["TOTAL MANDAYS","TOTAL MAN DAYS","TOTAL MAN-DAYS","TOTAL MANDAYS GENERATED"],
     "MANDAYS GENERATED":[
         "MANDAYS GENERATED",
         "MANDAYS GENERATED IN CURRENT FIN YEAR",
@@ -261,13 +240,9 @@ const headerAliases = {
 };
 
 function getColIndex(name){
-
     const target=normalize(name);
     const possible=headerAliases[target] || [target];
-
-    return rawHeaders.findIndex(header=>
-        possible.includes(normalize(header))
-    );
+    return rawHeaders.findIndex(header=>possible.includes(normalize(header)));
 }
 
 function getValue(row,name){
@@ -275,29 +250,15 @@ function getValue(row,name){
     return index<0 ? "" : row[index];
 }
 
-/* =====================================================
-   NUMBER CONVERSION
-===================================================== */
-
 function toNumber(value){
+    if(typeof value==="number") return Number.isFinite(value)?value:0;
+    if(value===null || value===undefined || value==="") return 0;
 
-    if(typeof value==="number"){
-        return Number.isFinite(value) ? value : 0;
-    }
-
-    if(value===null || value===undefined || value===""){
-        return 0;
-    }
-
-    let s=String(value)
-        .replace(/,/g,"")
-        .replace(/\s/g,"")
-        .replace(/[^\d.-]/g,"");
-
+    let s=String(value).replace(/,/g,"").replace(/\s/g,"").replace(/[^\d.-]/g,"");
     if(s==="" || s==="-" || s===".") return 0;
 
     const n=Number(s);
-    return Number.isFinite(n) ? n : 0;
+    return Number.isFinite(n)?n:0;
 }
 
 function isOngoing(row){
@@ -309,9 +270,7 @@ function isPMAY(row){
         normalize("Construction of PMAY-G House for Individuals");
 }
 
-/* =====================================================
-   MAPPING INDEX
-===================================================== */
+/* MAPPING INDEX */
 
 const mappingByPanchayat=new Map();
 
@@ -322,9 +281,7 @@ masterMapping.forEach(item=>{
     });
 });
 
-/* =====================================================
-   LOAD EXCEL
-===================================================== */
+/* LOAD EXCEL */
 
 function loadExcel(){
 
@@ -338,17 +295,11 @@ function loadExcel(){
     const reader=new FileReader();
 
     reader.onload=function(e){
-
         try{
-
             const data=new Uint8Array(e.target.result);
             const workbook=XLSX.read(data,{type:"array"});
             const sheet=workbook.Sheets[workbook.SheetNames[0]];
-
-            const json=XLSX.utils.sheet_to_json(sheet,{
-                header:1,
-                defval:""
-            });
+            const json=XLSX.utils.sheet_to_json(sheet,{header:1,defval:""});
 
             if(json.length<2){
                 alert("फाइल में पर्याप्त डेटा नहीं है।");
@@ -360,24 +311,11 @@ function loadExcel(){
                 row.some(cell=>String(cell).trim()!=="")
             );
 
-            const required=[
-                "PANCHAYAT NAME",
-                "WORK STATUS",
-                "WORK NAME",
-                "TOTAL MANDAYS",
-                "MANDAYS GENERATED"
-            ];
-
+            const required=["PANCHAYAT NAME","WORK STATUS","WORK NAME","TOTAL MANDAYS","MANDAYS GENERATED"];
             const missing=required.filter(name=>getColIndex(name)<0);
 
             if(missing.length){
-
-                alert(
-                    "Excel में आवश्यक कॉलम नहीं मिले:\n"+
-                    missing.join(", ")+
-                    "\n\nExcel के वास्तविक कॉलम नाम जाँचें।"
-                );
-
+                alert("Excel में आवश्यक कॉलम नहीं मिले:\n"+missing.join(", "));
                 return;
             }
 
@@ -398,21 +336,16 @@ function loadExcel(){
             document.getElementById("status").innerHTML=
                 "फाइल सफलतापूर्वक लोड हुई।<br>"+
                 "कुल रिकॉर्ड: "+rawRows.length+
-                "<br>पहचाना गया Total Mandays कॉलम: "+
-                rawHeaders[totalIndex]+
-                "<br>पहचाना गया Mandays Generated कॉलम: "+
-                rawHeaders[generatedIndex]+
-                "<br>Excel में Total Mandays का जोड़: "+
-                totalMandaysFound.toLocaleString("en-IN")+
-                "<br>Excel में Generated Mandays का जोड़: "+
-                generatedMandaysFound.toLocaleString("en-IN");
+                "<br>पहचाना गया Total Mandays कॉलम: "+rawHeaders[totalIndex]+
+                "<br>पहचाना गया Mandays Generated कॉलम: "+rawHeaders[generatedIndex]+
+                "<br>Excel Total Mandays का जोड़: "+totalMandaysFound.toLocaleString("en-IN")+
+                "<br>Excel Generated Mandays का जोड़: "+generatedMandaysFound.toLocaleString("en-IN");
 
             renderRaw();
             renderSummary();
             showTab("summary");
 
         }catch(error){
-
             console.error(error);
             alert("फाइल पढ़ने में समस्या हुई। कृपया सही Excel फाइल चुनें।");
         }
@@ -421,9 +354,7 @@ function loadExcel(){
     reader.readAsArrayBuffer(file);
 }
 
-/* =====================================================
-   SUMMARY CALCULATION
-===================================================== */
+/* SUMMARY CALCULATION */
 
 function makeSummary(){
 
@@ -439,78 +370,72 @@ function makeSummary(){
         const key=normalize(panchayat);
 
         if(!groups.has(key)){
-
             const mapping=mappingByPanchayat.get(key);
 
             groups.set(key,{
                 panchayat:panchayat,
                 subEngineer:mapping ? mapping.subEngineer : "मैपिंग उपलब्ध नहीं",
                 total:0,
-                nonHousing:0,
-                nonHousingMuster:0,
                 pmay:0,
-                pmayMuster:0,
                 remainingMandays:0
             });
         }
 
         const item=groups.get(key);
 
+        // कुल प्रगतिरत कार्य
         item.total++;
 
+        // प्रधानमंत्री आवास कार्य
         if(isPMAY(row)){
             item.pmay++;
-        }else{
-            item.nonHousing++;
         }
 
+        // शेष मानव दिवस
         const totalMandays=toNumber(getValue(row,"TOTAL MANDAYS"));
         const generatedMandays=toNumber(getValue(row,"MANDAYS GENERATED"));
 
-        const remaining=totalMandays-generatedMandays;
-
-        item.remainingMandays+=remaining;
+        item.remainingMandays += totalMandays-generatedMandays;
     });
 
     summaryRows=Array.from(groups.values())
         .sort((a,b)=>a.panchayat.localeCompare(b.panchayat,"en"))
-        .map((item,index)=>[
-            index+1,
-            item.panchayat,
-            item.subEngineer,
-            item.total,
-            item.nonHousing,
-            item.nonHousingMuster,
-            item.pmay,
-            item.pmayMuster,
-            Math.round(item.remainingMandays*100)/100,
-            ""
-        ]);
+        .map((item,index)=>{
+
+            // आवास छोड़कर कार्य = कुल कार्य - PMAY कार्य
+            const nonHousing=item.total-item.pmay;
+
+            return [
+                index+1,
+                item.panchayat,
+                item.subEngineer,
+                item.total,
+                nonHousing,
+                0,
+                item.pmay,
+                0,
+                Math.round(item.remainingMandays*100)/100,
+                ""
+            ];
+        });
 }
 
-/* =====================================================
-   DASHBOARD COUNTS
-===================================================== */
+/* DASHBOARD COUNTS */
 
 function updateDashboard(){
 
-    document.getElementById("totalRecords").innerText=
-        rawRows.length.toLocaleString("en-IN");
+    document.getElementById("totalRecords").innerText=rawRows.length.toLocaleString("en-IN");
 
     const ongoing=rawRows.filter(isOngoing);
-
-    document.getElementById("ongoingRecords").innerText=
-        ongoing.length.toLocaleString("en-IN");
+    document.getElementById("ongoingRecords").innerText=ongoing.length.toLocaleString("en-IN");
 
     const panchayats=new Set(
-        ongoing.map(row=>normalize(getValue(row,"PANCHAYAT NAME")))
-            .filter(Boolean)
+        ongoing.map(row=>normalize(getValue(row,"PANCHAYAT NAME"))).filter(Boolean)
     );
 
     document.getElementById("totalPanchayat").innerText=panchayats.size;
 
     let mapped=0;
-
     panchayats.forEach(name=>{
         if(mappingByPanchayat.has(name)) mapped++;
     });
@@ -518,9 +443,7 @@ function updateDashboard(){
     document.getElementById("mappedPanchayat").innerText=mapped;
 }
 
-/* =====================================================
-   RAW DATA TABLE
-===================================================== */
+/* RAW DATA TABLE */
 
 function renderRaw(){
 
@@ -549,7 +472,6 @@ function renderRaw(){
     );
 
     filtered.forEach(row=>{
-
         const tr=document.createElement("tr");
 
         rawHeaders.forEach((header,index)=>{
@@ -562,9 +484,7 @@ function renderRaw(){
     });
 }
 
-/* =====================================================
-   SUMMARY TABLE
-===================================================== */
+/* SUMMARY TABLE */
 
 const summaryHeaders=[
     "क्र.",
@@ -604,11 +524,9 @@ function renderSummary(){
     );
 
     filtered.forEach((row,index)=>{
-
         const tr=document.createElement("tr");
 
         row.forEach((value,colIndex)=>{
-
             const td=document.createElement("td");
             td.textContent=colIndex===0 ? index+1 : value;
             tr.appendChild(td);
@@ -618,9 +536,7 @@ function renderSummary(){
     });
 }
 
-/* =====================================================
-   DOWNLOAD EXCEL
-===================================================== */
+/* DOWNLOAD EXCEL */
 
 function downloadRaw(){
 
@@ -656,9 +572,7 @@ function downloadSummary(){
     XLSX.writeFile(wb,"VBGRAMG_SUMMARY_REPORT.xlsx");
 }
 
-/* =====================================================
-   TAB CONTROL
-===================================================== */
+/* TAB CONTROL */
 
 function showTab(tab){
 
@@ -681,9 +595,7 @@ function showTab(tab){
     }
 }
 
-/* =====================================================
-   CLEAR DATA
-===================================================== */
+/* CLEAR DATA */
 
 function clearData(){
 
@@ -703,7 +615,6 @@ function clearData(){
     document.getElementById("ongoingRecords").innerText="0";
     document.getElementById("totalPanchayat").innerText="0";
     document.getElementById("mappedPanchayat").innerText="0";
-
     document.getElementById("status").innerText="डेटा हटा दिया गया है।";
 
     showTab("raw");
