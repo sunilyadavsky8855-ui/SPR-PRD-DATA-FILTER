@@ -11,24 +11,29 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f1f5f9;
  color:#172033;
 }
+
 header{
  background:#142d4e;
  color:white;
  padding:18px;
  text-align:center;
 }
+
 header h2{margin:0}
+
 .container{
  max-width:1150px;
  margin:25px auto;
  padding:15px;
 }
+
 .card{
  background:white;
  padding:22px;
@@ -36,7 +41,9 @@ header h2{margin:0}
  box-shadow:0 3px 14px #0001;
  margin-bottom:18px;
 }
+
 h3{margin-top:0;color:#183b60}
+
 input,select{
  padding:11px;
  border:1px solid #ccd5e0;
@@ -44,6 +51,7 @@ input,select{
  width:100%;
  margin:7px 0 14px;
 }
+
 button{
  padding:12px 20px;
  border:0;
@@ -54,48 +62,72 @@ button{
  font-weight:bold;
  margin:5px 3px;
 }
+
 button:hover{background:#104b80}
 .secondary{background:#334155}
 .hidden{display:none}
+
 .menu{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
  gap:15px;
 }
+
 .menu button{
  height:100px;
  font-size:19px;
 }
+
 .stats{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
  gap:12px;
 }
+
 .stat{
  background:#eaf3ff;
  padding:18px;
  border-radius:9px;
 }
+
 .stat strong{
  display:block;
  font-size:25px;
  color:#145b99;
  margin-top:8px;
 }
+
+.location{
+ background:#eaf3ff;
+ border:1px solid #c9ddf4;
+ padding:18px;
+ border-radius:10px;
+}
+
+.location label{
+ font-weight:bold;
+ color:#145b99;
+}
+
 .table-wrap{overflow:auto}
+
 table{
  border-collapse:collapse;
  width:100%;
  font-size:13px;
 }
+
 th,td{
  padding:9px;
  border:1px solid #ddd;
  text-align:left;
  white-space:nowrap;
 }
+
 th{background:#e6eef8}
+
 canvas{max-height:360px}
+
 #message{color:#b42318}
 </style>
 </head>
@@ -110,114 +142,214 @@ canvas{max-height:360px}
 <div class="container">
 
 <!-- LOGIN -->
+
 <div class="card" id="loginBox">
+
 <h3>🔐 Secure Login</h3>
 
 <label>User ID</label>
 <input id="userId" placeholder="Enter User ID">
 
 <label>Password</label>
-<input id="password" type="password" placeholder="Enter Password">
+<input id="password" type="password"
+placeholder="Enter Password">
 
 <label>4 Digit Security PIN</label>
-<input id="pin" type="password" maxlength="4"
-inputmode="numeric" placeholder="Enter 4 Digit PIN">
+<input id="pin" type="password"
+maxlength="4" inputmode="numeric"
+placeholder="Enter 4 Digit PIN">
 
 <button onclick="login()">LOGIN</button>
+
 <p id="message"></p>
+
 </div>
 
 <!-- MAIN MENU -->
+
 <div id="mainBox" class="hidden">
 
 <div class="card">
+
 <h3>MAIN MENU</h3>
+
 <div class="menu">
-<button onclick="showUpload()">📁 UPLOAD EXCEL</button>
-<button onclick="createDashboard()">📊 CREATE DASHBOARD</button>
+
+<button onclick="showUpload()">
+📁 UPLOAD EXCEL
+</button>
+
+<button onclick="createDashboard()">
+📊 CREATE DASHBOARD
+</button>
+
 </div>
 </div>
 
 <!-- UPLOAD -->
+
 <div class="card hidden" id="uploadBox">
+
 <h3>UPLOAD EXCEL FILE</h3>
 
 <input type="file" id="excelFile"
 accept=".xlsx,.xls,.csv">
 
 <label>Sheet Select करें</label>
+
 <select id="sheetSelect">
 <option value="">पहले Excel अपलोड करें</option>
 </select>
 
 <button onclick="loadSheet()">LOAD DATA</button>
-<button class="secondary" onclick="hideAll()">BACK</button>
+
+<button class="secondary"
+onclick="hideAll()">BACK</button>
 
 <p id="fileStatus"></p>
+
 </div>
 
 <!-- DASHBOARD -->
+
 <div id="dashboardBox" class="hidden">
 
+<!-- DISTRICT AND BLOCK -->
+
 <div class="card">
+
+<h3>LOCATION DETAILS</h3>
+
+<div class="stats">
+
+<div class="location">
+
+<label>DISTRICT</label>
+
+<input type="text"
+id="districtName"
+value="RAJGARH">
+
+</div>
+
+<div class="location">
+
+<label>BLOCK</label>
+
+<input type="text"
+id="blockName"
+value="BIAORA">
+
+</div>
+
+</div>
+</div>
+
+<!-- TOTAL RECORDS -->
+
+<div class="card">
+
 <h3>📊 DASHBOARD</h3>
+
 <p id="dataInfo">No Data Loaded</p>
 
 <div class="stats">
+
 <div class="stat">
 Total Records
 <strong id="totalRows">0</strong>
 </div>
+
 <div class="stat">
 Total Columns
 <strong id="totalCols">0</strong>
 </div>
+
 <div class="stat">
 Numeric Columns
 <strong id="numericCols">0</strong>
 </div>
+
 </div>
 </div>
 
+<!-- FILTER -->
+
 <div class="card">
+
 <h3>DATA FILTER</h3>
+
 <input id="searchBox"
 placeholder="Search any record..."
 oninput="renderTable()">
 
-<select id="columnFilter" onchange="renderTable()">
+<select id="columnFilter"
+onchange="renderTable()">
+
 <option value="">सभी रिकॉर्ड</option>
+
 </select>
 
-<select id="valueFilter" onchange="renderTable()">
+<select id="valueFilter"
+onchange="renderTable()">
+
 <option value="">सभी मान</option>
+
 </select>
+
 </div>
 
+<!-- SUMMARY -->
+
 <div class="card">
+
 <h3>DATA SUMMARY</h3>
+
 <div id="summary"></div>
+
 </div>
 
+<!-- CHART -->
+
 <div class="card">
+
 <h3>DATA CHART</h3>
+
 <label>Category Column</label>
+
 <select id="categoryCol"></select>
 
 <label>Value Column</label>
+
 <select id="valueCol"></select>
 
-<button onclick="drawChart()">CREATE CHART</button>
+<button onclick="drawChart()">
+CREATE CHART
+</button>
+
 <canvas id="myChart"></canvas>
+
 </div>
 
+<!-- TABLE -->
+
 <div class="card">
+
 <h3>EXCEL DATA TABLE</h3>
+
 <div class="table-wrap">
+
 <table id="dataTable"></table>
+
 </div>
-<button onclick="downloadExcel()">DOWNLOAD FILTERED EXCEL</button>
-<button class="secondary" onclick="hideAll()">BACK</button>
+
+<button onclick="downloadExcel()">
+DOWNLOAD FILTERED EXCEL
+</button>
+
+<button class="secondary"
+onclick="hideAll()">BACK</button>
+
 </div>
 
 </div>
@@ -227,7 +359,7 @@ oninput="renderTable()">
 <script>
 
 // =====================================
-// LOGIN SETTINGS - CHANGE THESE VALUES
+// LOGIN SETTINGS
 // =====================================
 
 const LOGIN_ID = "admin";
@@ -242,38 +374,82 @@ let allData = [];
 let filteredData = [];
 let chartInstance = null;
 
-function login(){
+// District और Block को टेबल से छिपाना
+const hiddenColumns = ["DISTRICT","BLOCK"];
 
- const id = document.getElementById("userId").value;
- const pass = document.getElementById("password").value;
- const pin = document.getElementById("pin").value;
+function getVisibleHeaders(){
 
- if(id === LOGIN_ID &&
-    pass === LOGIN_PASSWORD &&
-    pin === LOGIN_PIN){
+ return headers.filter(h =>
+  !hiddenColumns.includes(
+   String(h).trim().toUpperCase()
+  )
+ );
 
-  document.getElementById("loginBox").classList.add("hidden");
-  document.getElementById("mainBox").classList.remove("hidden");
-
- }else{
-  document.getElementById("message").innerText =
-  "गलत ID, Password या PIN!";
- }
 }
 
+// =====================================
+// LOGIN
+// =====================================
+
+function login(){
+
+ const id=document.getElementById("userId").value;
+ const pass=document.getElementById("password").value;
+ const pin=document.getElementById("pin").value;
+
+ if(
+  id===LOGIN_ID &&
+  pass===LOGIN_PASSWORD &&
+  pin===LOGIN_PIN
+ ){
+
+  document.getElementById("loginBox")
+  .classList.add("hidden");
+
+  document.getElementById("mainBox")
+  .classList.remove("hidden");
+
+ }else{
+
+  document.getElementById("message")
+  .innerText="गलत ID, Password या PIN!";
+
+ }
+
+}
+
+// =====================================
+// MENU
+// =====================================
+
 function hideAll(){
- document.getElementById("uploadBox").classList.add("hidden");
- document.getElementById("dashboardBox").classList.add("hidden");
+
+ document.getElementById("uploadBox")
+ .classList.add("hidden");
+
+ document.getElementById("dashboardBox")
+ .classList.add("hidden");
+
 }
 
 function showUpload(){
+
  hideAll();
- document.getElementById("uploadBox").classList.remove("hidden");
+
+ document.getElementById("uploadBox")
+ .classList.remove("hidden");
+
 }
 
-document.getElementById("excelFile").addEventListener("change",function(e){
+// =====================================
+// EXCEL UPLOAD
+// =====================================
+
+document.getElementById("excelFile")
+.addEventListener("change",function(e){
 
  const file=e.target.files[0];
+
  if(!file)return;
 
  const reader=new FileReader();
@@ -281,37 +457,60 @@ document.getElementById("excelFile").addEventListener("change",function(e){
  reader.onload=function(event){
 
   try{
-   workbook=XLSX.read(event.target.result,{type:"array"});
 
-   const select=document.getElementById("sheetSelect");
+   workbook=XLSX.read(
+    event.target.result,
+    {type:"array"}
+   );
+
+   const select=
+   document.getElementById("sheetSelect");
+
    select.innerHTML="";
 
    workbook.SheetNames.forEach(name=>{
+
     const option=document.createElement("option");
+
     option.value=name;
     option.textContent=name;
+
     select.appendChild(option);
+
    });
 
-   document.getElementById("fileStatus").innerText=
-   "File Loaded: "+file.name;
+   document.getElementById("fileStatus")
+   .innerText="File Loaded: "+file.name;
 
   }catch(err){
+
    alert("Excel File पढ़ने में समस्या हुई।");
+
   }
+
  };
 
  reader.readAsArrayBuffer(file);
+
 });
+
+// =====================================
+// LOAD DATA
+// =====================================
 
 function loadSheet(){
 
  if(!workbook){
+
   alert("पहले Excel File Upload करें");
+
   return;
+
  }
 
- const sheetName=document.getElementById("sheetSelect").value;
+ const sheetName=
+ document.getElementById("sheetSelect").value;
+
  const sheet=workbook.Sheets[sheetName];
 
  const json=XLSX.utils.sheet_to_json(sheet,{
@@ -320,112 +519,182 @@ function loadSheet(){
  });
 
  if(!json.length){
+
   alert("इस Sheet में डेटा नहीं मिला।");
+
   return;
+
  }
 
  headers=Object.keys(json[0]);
+
  allData=json;
 
- document.getElementById("fileStatus").innerText=
- "Loaded "+allData.length+" Records";
+ document.getElementById("fileStatus")
+ .innerText="Loaded "+allData.length+" Records";
 
  alert("Data Successfully Loaded!");
+
 }
+
+// =====================================
+// CREATE DASHBOARD
+// =====================================
 
 function createDashboard(){
 
  if(!allData.length){
+
   alert("पहले Excel Upload करके LOAD DATA करें।");
+
   showUpload();
+
   return;
+
  }
 
  hideAll();
 
- document.getElementById("dashboardBox").classList.remove("hidden");
+ document.getElementById("dashboardBox")
+ .classList.remove("hidden");
 
- document.getElementById("totalRows").innerText=allData.length;
- document.getElementById("totalCols").innerText=headers.length;
+ document.getElementById("totalRows")
+ .innerText=allData.length;
+
+ document.getElementById("totalCols")
+ .innerText=getVisibleHeaders().length;
 
  const numeric=headers.filter(h=>
-  allData.some(r=>r[h]!=="" && !isNaN(Number(r[h])))
+  allData.some(r=>
+   r[h]!=="" &&
+   !isNaN(Number(r[h]))
+  )
  );
 
- document.getElementById("numericCols").innerText=numeric.length;
+ document.getElementById("numericCols")
+ .innerText=numeric.length;
 
- document.getElementById("dataInfo").innerText=
- "Loaded Excel Data: "+allData.length+" Records";
+ document.getElementById("dataInfo")
+ .innerText="Loaded Excel Data: "+allData.length+" Records";
 
- // Column filters
+ // COLUMN FILTER
+
  const cf=document.getElementById("columnFilter");
+
  cf.innerHTML='<option value="">सभी रिकॉर्ड</option>';
 
  headers.forEach(h=>{
+
   let op=document.createElement("option");
+
   op.value=h;
   op.textContent=h;
+
   cf.appendChild(op);
+
  });
 
- // Chart dropdowns
+ // CHART DROPDOWN
+
  const cat=document.getElementById("categoryCol");
  const val=document.getElementById("valueCol");
 
  cat.innerHTML="";
  val.innerHTML="";
 
- headers.forEach(h=>{
+ getVisibleHeaders().forEach(h=>{
+
   let a=document.createElement("option");
+
   a.value=h;
   a.textContent=h;
+
   cat.appendChild(a);
+
  });
 
- numeric.forEach(h=>{
+ numeric.filter(h=>
+  getVisibleHeaders().includes(h)
+ ).forEach(h=>{
+
   let a=document.createElement("option");
+
   a.value=h;
   a.textContent=h;
+
   val.appendChild(a);
+
  });
 
  createSummary();
+
  renderTable();
+
 }
+
+// =====================================
+// DATA SUMMARY
+// =====================================
 
 function createSummary(){
 
  const box=document.getElementById("summary");
+
  box.innerHTML="";
 
  const numeric=headers.filter(h=>
-  allData.some(r=>r[h]!=="" && !isNaN(Number(r[h])))
+  getVisibleHeaders().includes(h) &&
+  allData.some(r=>
+   r[h]!=="" &&
+   !isNaN(Number(r[h]))
+  )
  );
 
  numeric.forEach(h=>{
 
   let total=allData.reduce((sum,r)=>{
+
    const n=Number(r[h]);
-   return sum+(r[h]!=="" && Number.isFinite(n)?n:0);
+
+   return sum+
+   (r[h]!=="" && Number.isFinite(n)?n:0);
+
   },0);
 
   const div=document.createElement("div");
+
   div.className="stat";
   div.style.margin="8px 0";
 
-  div.innerHTML="<b></b><strong></strong>";
-  div.children[0].textContent=h+" – Total";
-  div.children[1].textContent=total.toLocaleString("en-IN");
+  const label=document.createElement("b");
+  label.textContent=h+" – Total";
+
+  const amount=document.createElement("strong");
+  amount.textContent=total.toLocaleString("en-IN");
+
+  div.appendChild(label);
+  div.appendChild(amount);
 
   box.appendChild(div);
+
  });
+
 }
+
+// =====================================
+// TABLE FILTER
+// =====================================
 
 function renderTable(){
 
- const search=document.getElementById("searchBox").value.toLowerCase();
- const col=document.getElementById("columnFilter").value;
- const value=document.getElementById("valueFilter").value;
+ const search=document.getElementById("searchBox")
+ .value.toLowerCase();
+
+ const col=document.getElementById("columnFilter")
+ .value;
+
+ const value=document.getElementById("valueFilter")
+ .value;
 
  let rows=allData.filter(row=>{
 
@@ -433,122 +702,211 @@ function renderTable(){
    String(row[h]).toLowerCase().includes(search)
   );
 
-  const matchValue=!col || !value || String(row[col])===value;
+  const matchValue=
+   !col || !value || String(row[col])===value;
 
   return matchSearch && matchValue;
+
  });
 
  filteredData=rows;
 
  const table=document.getElementById("dataTable");
 
+ const visibleHeaders=getVisibleHeaders();
+
  let html="<thead><tr>";
 
- headers.forEach(h=>html+="<th>"+escapeHTML(h)+"</th>");
+ visibleHeaders.forEach(h=>{
+
+  html+="<th>"+escapeHTML(h)+"</th>";
+
+ });
 
  html+="</tr></thead><tbody>";
 
  rows.forEach(row=>{
+
   html+="<tr>";
-  headers.forEach(h=>{
+
+  visibleHeaders.forEach(h=>{
+
    html+="<td>"+escapeHTML(row[h])+"</td>";
+
   });
+
   html+="</tr>";
+
  });
 
  html+="</tbody>";
 
  table.innerHTML=html;
 
+ // VALUE FILTER
+
  const valueSelect=document.getElementById("valueFilter");
+
  const oldValue=valueSelect.value;
 
- valueSelect.innerHTML='<option value="">सभी मान</option>';
+ valueSelect.innerHTML=
+ '<option value="">सभी मान</option>';
 
  if(col){
-  const values=[...new Set(allData.map(r=>String(r[col])))];
+
+  const values=[
+   ...new Set(allData.map(r=>String(r[col])))
+  ];
 
   values.forEach(v=>{
+
    let op=document.createElement("option");
+
    op.value=v;
    op.textContent=v;
+
    valueSelect.appendChild(op);
+
   });
 
-  valueSelect.value=values.includes(oldValue)?oldValue:"";
+  valueSelect.value=
+  values.includes(oldValue)?oldValue:"";
+
  }
+
 }
 
+// =====================================
+// SAFE HTML
+// =====================================
+
 function escapeHTML(value){
+
  return String(value??"").replace(/[&<>"']/g,c=>({
+
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
   '"':"&quot;",
   "'":"&#39;"
+
  }[c]));
+
 }
+
+// =====================================
+// CHART
+// =====================================
 
 function drawChart(){
 
- const category=document.getElementById("categoryCol").value;
- const value=document.getElementById("valueCol").value;
+ const category=
+ document.getElementById("categoryCol").value;
+
+ const value=
+ document.getElementById("valueCol").value;
 
  if(!category || !value){
+
   alert("Category और Value Column चुनें");
+
   return;
+
  }
 
  const grouped={};
 
  filteredData.forEach(row=>{
+
   const key=String(row[category]||"खाली");
+
   const n=Number(row[value]);
 
   if(Number.isFinite(n)){
+
    grouped[key]=(grouped[key]||0)+n;
+
   }
+
  });
 
  const labels=Object.keys(grouped);
  const values=Object.values(grouped);
 
- if(chartInstance)chartInstance.destroy();
+ if(chartInstance){
+
+  chartInstance.destroy();
+
+ }
 
  chartInstance=new Chart(
   document.getElementById("myChart"),
   {
+
    type:"bar",
+
    data:{
+
     labels:labels,
+
     datasets:[{
+
      label:value,
      data:values
+
     }]
+
    },
+
    options:{
+
     responsive:true,
+
     plugins:{
+
      legend:{display:true}
+
     }
+
    }
+
   }
+
  );
+
 }
+
+// =====================================
+// DOWNLOAD EXCEL
+// =====================================
 
 function downloadExcel(){
 
  if(!filteredData.length){
+
   alert("Download करने के लिए डेटा नहीं है");
+
   return;
+
  }
 
+ // Original Excel data के सभी कॉलम सुरक्षित रहेंगे
+
  const ws=XLSX.utils.json_to_sheet(filteredData);
+
  const wb=XLSX.utils.book_new();
 
- XLSX.utils.book_append_sheet(wb,ws,"Dashboard Data");
+ XLSX.utils.book_append_sheet(
+  wb,
+  ws,
+  "Dashboard Data"
+ );
 
- XLSX.writeFile(wb,"Dashboard_Filtered_Data.xlsx");
+ XLSX.writeFile(
+  wb,
+  "Dashboard_Filtered_Data.xlsx"
+ );
+
 }
 
 </script>
