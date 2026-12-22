@@ -374,7 +374,8 @@ let allData = [];
 let filteredData = [];
 let chartInstance = null;
 
-// District और Block को टेबल से छिपाना
+// DISTRICT और BLOCK को हटाने की सूची
+
 const hiddenColumns = ["DISTRICT","BLOCK"];
 
 function getVisibleHeaders(){
@@ -565,6 +566,7 @@ function createDashboard(){
  .innerText=getVisibleHeaders().length;
 
  const numeric=headers.filter(h=>
+  getVisibleHeaders().includes(h) &&
   allData.some(r=>
    r[h]!=="" &&
    !isNaN(Number(r[h]))
@@ -583,7 +585,7 @@ function createDashboard(){
 
  cf.innerHTML='<option value="">सभी रिकॉर्ड</option>';
 
- headers.forEach(h=>{
+ getVisibleHeaders().forEach(h=>{
 
   let op=document.createElement("option");
 
@@ -613,9 +615,7 @@ function createDashboard(){
 
  });
 
- numeric.filter(h=>
-  getVisibleHeaders().includes(h)
- ).forEach(h=>{
+ numeric.forEach(h=>{
 
   let a=document.createElement("option");
 
@@ -696,9 +696,11 @@ function renderTable(){
  const value=document.getElementById("valueFilter")
  .value;
 
+ const visibleHeaders=getVisibleHeaders();
+
  let rows=allData.filter(row=>{
 
-  const matchSearch=headers.some(h=>
+  const matchSearch=visibleHeaders.some(h=>
    String(row[h]).toLowerCase().includes(search)
   );
 
@@ -712,8 +714,6 @@ function renderTable(){
  filteredData=rows;
 
  const table=document.getElementById("dataTable");
-
- const visibleHeaders=getVisibleHeaders();
 
  let html="<thead><tr>";
 
@@ -890,9 +890,23 @@ function downloadExcel(){
 
  }
 
- // Original Excel data के सभी कॉलम सुरक्षित रहेंगे
+ // Download में भी DISTRICT और BLOCK नहीं होंगे
 
- const ws=XLSX.utils.json_to_sheet(filteredData);
+ const visibleHeaders=getVisibleHeaders();
+
+ const exportData=filteredData.map(row=>{
+
+  const newRow={};
+
+  visibleHeaders.forEach(h=>{
+   newRow[h]=row[h];
+  });
+
+  return newRow;
+
+ });
+
+ const ws=XLSX.utils.json_to_sheet(exportData);
 
  const wb=XLSX.utils.book_new();
 
