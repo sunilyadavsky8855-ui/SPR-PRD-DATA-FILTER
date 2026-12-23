@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -38,15 +39,14 @@ tr:nth-child(even){background:#f8fafc}
 footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 </style>
 </head>
-
 <body>
+
 <header>
 <h1>VB-G RAM G – WORK DATA DASHBOARD</h1>
 <p>Janpad Panchayat Biaora | Work Progress Report</p>
 </header>
 
 <div class="container">
-
 <div class="panel">
 <h2>DATA GATE – Excel Upload</h2>
 <p class="note">VB-G RAM G पोर्टल से प्राप्त Excel या CSV फाइल यहाँ अपलोड करें। पहली Sheet का डेटा Dashboard में लोड होगा।</p>
@@ -75,35 +75,30 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 <h2>RAW DATA</h2>
 <input class="search" id="rawSearch" type="text" placeholder="डेटा में खोजें..." oninput="renderRaw()">
 <button class="green" onclick="downloadRaw()">DOWNLOAD RAW EXCEL</button>
-<div class="table-wrap">
-<table id="rawTable"><thead></thead><tbody></tbody></table>
-</div>
+<div class="table-wrap"><table id="rawTable"><thead></thead><tbody></tbody></table></div>
 </div>
 
 <div id="summarySection" class="hidden">
 <h2>SUMMARY REPORT</h2>
 <input class="search" id="summarySearch" type="text" placeholder="ग्राम पंचायत खोजें..." oninput="renderSummary()">
 <button class="green" onclick="downloadSummary()">DOWNLOAD SUMMARY EXCEL</button>
-<div class="table-wrap">
-<table id="summaryTable"><thead></thead><tbody></tbody></table>
-</div>
+<div class="table-wrap"><table id="summaryTable"><thead></thead><tbody></tbody></table></div>
 </div>
 
 <div id="workListSection" class="hidden">
 <h2>WORK LIST – कार्यवार सूची</h2>
 <input class="search" id="workListSearch" type="text" placeholder="पंचायत / Work Code / Work Name खोजें..." oninput="renderWorkList()">
 <button class="green" onclick="downloadWorkList()">DOWNLOAD WORK LIST EXCEL</button>
-<div class="table-wrap">
-<table id="workListTable"><thead></thead><tbody></tbody></table>
-</div>
+<div class="table-wrap"><table id="workListTable"><thead></thead><tbody></tbody></table></div>
 <p class="note">मजदूरी/सामग्री का अलग विवरण, CC/PC और Muster की जानकारी उपलब्ध Raw Data में नहीं होने से खाली रखी गई है। व्यय राशि के कुल में वर्तमान वित्तीय वर्ष की Amount Booked राशि ली गई है।</p>
 </div>
 
 <div id="clusterSection" class="hidden">
 <h2>CLUSTER WISE SUMMARY – क्लस्टरवार प्रगति</h2>
-<p class="note">किसी Cluster पर क्लिक करने से उस Cluster की पंचायतवार Summary खुलेगी। पंचायत पर क्लिक करने से उस पंचायत के कार्यों का विवरण दिखाई देगा।</p>
+<p class="note">किसी Cluster पर क्लिक करने से उस Cluster की पंचायतवार Summary खुलेगी। पंचायत पर क्लिक करने से उस पंचायत के प्रगतिरत कार्यों का विवरण दिखाई देगा।</p>
 <button class="green" onclick="downloadClusterSummary()">DOWNLOAD CLUSTER WISE EXCEL</button>
 <div class="table-wrap"><table id="clusterTable"><thead></thead><tbody></tbody></table></div>
+
 <div id="clusterDetailSection" class="hidden" style="margin-top:18px">
 <h2 id="clusterDetailTitle">Cluster Detail</h2>
 <div class="cards" id="clusterMetricCards"></div>
@@ -111,6 +106,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 <button class="green" onclick="downloadSelectedCluster()">DOWNLOAD THIS CLUSTER EXCEL</button>
 <div class="table-wrap"><table id="clusterPanchayatTable"><thead></thead><tbody></tbody></table></div>
 </div>
+
 <div id="panchayatDetailSection" class="hidden" style="margin-top:18px">
 <h2 id="panchayatDetailTitle">Panchayat Detail</h2>
 <button onclick="backToClusterDetail()">← Cluster Summary</button>
@@ -124,6 +120,8 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 <footer>VB-G RAM G Work Data Dashboard | Janpad Panchayat Biaora</footer>
 
 <script>
+"use strict";
+
 let rawHeaders=[];
 let rawRows=[];
 let summaryRows=[];
@@ -132,9 +130,27 @@ let selectedCluster="";
 let selectedPanchayat="";
 let clusterSummaryRows=[];
 
-/* MASTER MAPPING: [CLUSTER, SUB ENG, GRAM PANCHAYAT] */
+const summaryHeaders=[
+"क्र.","ग्राम पंचायत का नाम","क्लस्टर","उपयंत्री का नाम",
+"प्रगतिरत कुल कार्य","आवास को छोड़कर प्रगतिरत कार्य",
+"आवास को छोड़कर प्रगतिरत कार्य जिन पर मस्टर जारी",
+"प्रगतिरत प्रधानमंत्री आवास",
+"प्रगतिरत प्रधानमंत्री आवास जिन पर मस्टर जारी है",
+"कुल प्रगतिरत कार्य पर शेष मानव दिवस","रिमार्क"
+];
 
-const masterMapping = [
+const workListHeaders=[
+"SNo.","CLUSTER","SUB ENG","Panchayat Name","Work Start Fin Year",
+"Work Code","CODE","Work Name","Agency Name",
+"स्वीकृत - मजदूरी","स्वीकृत - सामग्री","स्वीकृत - कुल राशि",
+"मनरेगा में व्यय - मजदूरी","मनरेगा में व्यय - सामग्री","मनरेगा में व्यय - कुल व्यय",
+"वीबी-जीरामजी में व्यय - मजदूरी","वीबी-जीरामजी में व्यय - सामग्री","वीबी-जीरामजी में व्यय - कुल व्यय",
+"कुल व्यय राशि - मजदूरी","कुल व्यय राशि - सामग्री","कुल व्यय राशि - कुल व्यय",
+"SHESH MANDAY","कार्य की सीसी /पीसी होना है","muster","Work Started Date"
+];
+
+/* MASTER MAPPING: [CLUSTER, SUB ENG, GRAM PANCHAYAT] */
+const masterMapping=[
 ["MALAWAR","VIVEK LALIT","AGAR"],
 ["CHATHA","ARUN KU GATHE-2","ALAMPURA"],
 ["BISONIYA","AJAY PARMAR","AMARGARH"],
@@ -217,7 +233,7 @@ const masterMapping = [
 ["BARKHEDA","AJAY PARMAR-2","NIWANIYA"],
 ["PAHADGARH","Kartik Rajpoot","NIWARA"],
 ["LAKHANWAS","Kartik Rajpoot-2","PADLI GUSAI"],
-    ["CHATHA","ARUN KU GATHE-2","PADONIYA"],
+["CHATHA","ARUN KU GATHE-2","PADONIYA"],
 ["BARWAN","RAHUL NESRAM-2","PAGARA"],
 ["PAHADGARH","Kartik Rajpoot","PAHADGARH"],
 ["BHILWADIYA","RAHUL NESRAM","PANALI"],
@@ -246,622 +262,506 @@ const masterMapping = [
 ["LAKHANWAS","Kartik Rajpoot-2","UMRED"]
 ];
 
-/* HEADER MATCHING */
-
+/* COMMON HELPERS */
 function normalize(value){
-    return String(value ?? "")
-        .replace(/\u00a0/g," ")
-        .trim()
-        .replace(/\s+/g," ")
-        .toUpperCase();
+ return String(value??"").replace(/\u00a0/g," ").trim().replace(/\s+/g," ").toUpperCase();
 }
-
 const headerAliases={
-    "PANCHAYAT NAME":["PANCHAYAT NAME","GRAM PANCHAYAT","GRAM PANCHAYAT NAME"],
-    "WORK STATUS":["WORK STATUS","STATUS"],
-    "WORK NAME":["WORK NAME","NAME OF WORK"],
-    "TOTAL MANDAYS":["TOTAL MANDAYS","TOTAL MAN DAYS","TOTAL MAN-DAYS","TOTAL MANDAYS GENERATED"],
-    "WORK START FIN YEAR":["WORK START FIN YEAR","WORK START FINANCIAL YEAR","FINANCIAL YEAR"],
-    "WORK CODE":["WORK CODE","WORKCODE"],
-    "AGENCY NAME":["AGENCY NAME","AGENCY"],
-    "SANCTION AMOUNT":["SANCTION AMOUNT","SANCTIONED AMOUNT"],
-    "AMOUNT BOOKED CURRENT FY":["AMOUNT BOOKED IN CURRENT FIN YEAR (IN RS)","AMOUNT BOOKED IN CURRENT FINANCIAL YEAR (IN RS)","AMOUNT BOOKED IN CURRENT FIN YEAR","AMOUNT BOOKED"],
-    "IS VBGRAMG WORK":["IS VBGRAMG WORK","IS VB-GRAM-G WORK","VBGRAMG WORK"],
-    "WORK STARTED DATE":["WORK STARTED DATE","WORK START DATE"],
-    "MANDAYS GENERATED":[
-        "MANDAYS GENERATED",
-        "MANDAYS GENERATED IN CURRENT FIN YEAR",
-        "MANDAYS GENERATED IN CURRENT FINANCIAL YEAR",
-        "MANDAYS GENERATED IN CURRENT YEAR",
-        "MANDAYS GENERATED CURRENT FIN YEAR",
-        "MANDAYS GENERATED SINCE INCEPTION",
-        "MANDAYS GENERATED TILL DATE",
-        "MAN DAYS GENERATED",
-        "MAN-DAYS GENERATED"
-    ]
+ "PANCHAYAT NAME":["PANCHAYAT NAME","GRAM PANCHAYAT","GRAM PANCHAYAT NAME"],
+ "WORK STATUS":["WORK STATUS","STATUS"],
+ "WORK NAME":["WORK NAME","NAME OF WORK"],
+ "TOTAL MANDAYS":["TOTAL MANDAYS","TOTAL MAN DAYS","TOTAL MAN-DAYS"],
+ "WORK START FIN YEAR":["WORK START FIN YEAR","WORK START FINANCIAL YEAR","FINANCIAL YEAR"],
+ "WORK CODE":["WORK CODE","WORKCODE"],
+ "AGENCY NAME":["AGENCY NAME","AGENCY"],
+ "SANCTION AMOUNT":["SANCTION AMOUNT","SANCTIONED AMOUNT"],
+ "AMOUNT BOOKED CURRENT FY":["AMOUNT BOOKED IN CURRENT FIN YEAR (IN RS)","AMOUNT BOOKED IN CURRENT FINANCIAL YEAR (IN RS)","AMOUNT BOOKED IN CURRENT FIN YEAR","AMOUNT BOOKED"],
+ "IS VBGRAMG WORK":["IS VBGRAMG WORK","IS VB-GRAM-G WORK","VBGRAMG WORK"],
+ "WORK STARTED DATE":["WORK STARTED DATE","WORK START DATE"],
+ "MANDAYS GENERATED":["MANDAYS GENERATED","MANDAYS GENERATED IN CURRENT FIN YEAR","MANDAYS GENERATED IN CURRENT FINANCIAL YEAR","MANDAYS GENERATED IN CURRENT YEAR","MANDAYS GENERATED SINCE INCEPTION","MANDAYS GENERATED TILL DATE","MAN DAYS GENERATED","MAN-DAYS GENERATED"]
 };
 
 function getColIndex(name){
-    const target=normalize(name);
-    const possible=headerAliases[target] || [target];
-    return rawHeaders.findIndex(header=>possible.includes(normalize(header)));
+ const possible=headerAliases[name]||[name];
+ return rawHeaders.findIndex(h=>possible.includes(normalize(h)));
 }
-
 function getValue(row,name){
-    const index=getColIndex(name);
-    return index<0 ? "" : row[index];
+ const i=getColIndex(name);
+ return i<0?"":row[i];
 }
-
 function toNumber(value){
-    if(typeof value==="number") return Number.isFinite(value)?value:0;
-    if(value===null || value===undefined || value==="") return 0;
-
-    let s=String(value).replace(/,/g,"").replace(/\s/g,"").replace(/[^\d.-]/g,"");
-    if(s==="" || s==="-" || s===".") return 0;
-
-    const n=Number(s);
-    return Number.isFinite(n)?n:0;
+ if(typeof value==="number")return Number.isFinite(value)?value:0;
+ if(value===null||value===undefined||value==="")return 0;
+ const n=Number(String(value).replace(/,/g,"").replace(/[^\d.-]/g,""));
+ return Number.isFinite(n)?n:0;
 }
+function isOngoing(row){return normalize(getValue(row,"WORK STATUS"))==="ONGOING";}
 
-function isOngoing(row){
-    return normalize(getValue(row,"WORK STATUS"))==="ONGOING";
-}
-
-/* WORK NAME CATEGORY: Excel formula के समान पहचान */
 function classifyWorkName(value){
-    const name = normalize(value);
-
-    if(!name) return "";
-    if(name.includes("AMRIT")) return "अमृत सरोवर";
-    if(name.includes("CONSTR")) return "प्रधानमंत्री आवास";
-    if(name.includes("BAGIYA")) return "एक बगिया माँ के नाम";
-    if(name.includes("HITESHI")) return "हितग्राही कूप";
-    if(name.includes("KHET TALAB")) return "खेत तालाब";
-    if(name.includes("ROOF") || name.includes("ROOFTOP")) return "छत वर्षा जल संचयन";
-    if(name.includes("STAGGERED")) return "सीढ़ीनुमा समोच्च खाई";
-    if(name.includes("SUGAM")) return "सुगम संपर्क मार्ग";
-
-    return "अन्य कार्य";
+ const name=normalize(value);
+ if(!name)return "";
+ if(name.includes("CONSTRUCTION OF PMAY-G HOUSE FOR INDIVIDUALS"))return "प्रधानमंत्री आवास";
+ if(name.includes("AMRIT"))return "अमृत सरोवर";
+ if(name.includes("BAGIYA"))return "एक बगिया माँ के नाम";
+ if(name.includes("HITESHI"))return "हितग्राही कूप";
+ if(name.includes("KHET TALAB"))return "खेत तालाब";
+ if(name.includes("ROOF")||name.includes("ROOFTOP"))return "छत वर्षा जल संचयन";
+ if(name.includes("STAGGERED"))return "सीढ़ीनुमा समोच्च खाई";
+ if(name.includes("SUGAM"))return "सुगम संपर्क मार्ग";
+ return "अन्य कार्य";
 }
-
 function isPMAY(row){
-    return classifyWorkName(getValue(row,"WORK NAME")) === "प्रधानमंत्री आवास";
+ return classifyWorkName(getValue(row,"WORK NAME"))==="प्रधानमंत्री आवास";
 }
-
-/* MAPPING INDEX */
 
 const mappingByPanchayat=new Map();
-
 masterMapping.forEach(item=>{
-    mappingByPanchayat.set(normalize(item[2]),{
-        cluster:item[0],
-        subEngineer:item[1]
-    });
+ mappingByPanchayat.set(normalize(item[2]),{cluster:item[0],subEngineer:item[1]});
 });
 
-/* LOAD EXCEL */
-
+/* EXCEL LOAD */
 function loadExcel(){
+ const file=document.getElementById("excelFile").files[0];
+ if(!file){alert("कृपया Excel या CSV फाइल चुनें।");return;}
+ if(typeof XLSX==="undefined"){alert("Excel लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें और पेज Refresh करें।");return;}
 
-    const file=document.getElementById("excelFile").files[0];
+ const reader=new FileReader();
+ reader.onload=function(e){
+  try{
+   const workbook=XLSX.read(new Uint8Array(e.target.result),{type:"array"});
+   const sheet=workbook.Sheets[workbook.SheetNames[0]];
+   const json=XLSX.utils.sheet_to_json(sheet,{header:1,defval:""});
+   if(json.length<2){alert("फाइल में पर्याप्त डेटा नहीं है।");return;}
 
-    if(!file){
-        alert("कृपया Excel या CSV फाइल चुनें।");
-        return;
-    }
+   rawHeaders=json[0].map(x=>String(x).trim());
+   rawRows=json.slice(1).filter(row=>row.some(cell=>String(cell).trim()!==""));
 
-    const reader=new FileReader();
+   const required=["PANCHAYAT NAME","WORK STATUS","WORK NAME","TOTAL MANDAYS","MANDAYS GENERATED"];
+   const missing=required.filter(name=>getColIndex(name)<0);
+   if(missing.length){
+    alert("Excel में आवश्यक कॉलम नहीं मिले:\n"+missing.join(", ")+"\n\nExcel के वास्तविक Header नाम जाँचें।");
+    clearLoadedData(false);
+    return;
+   }
 
-    reader.onload=function(e){
-        try{
-            const data=new Uint8Array(e.target.result);
-            const workbook=XLSX.read(data,{type:"array"});
-            const sheet=workbook.Sheets[workbook.SheetNames[0]];
-            const json=XLSX.utils.sheet_to_json(sheet,{header:1,defval:""});
+   makeSummary();
+   makeWorkList();
+   buildClusterSummary();
+   updateDashboard();
+   renderRaw();
+   renderSummary();
+   renderWorkList();
+   renderClusterWise();
+   showTab("summary");
 
-            if(json.length<2){
-                alert("फाइल में पर्याप्त डेटा नहीं है।");
-                return;
-            }
+   const totalIndex=getColIndex("TOTAL MANDAYS");
+   const generatedIndex=getColIndex("MANDAYS GENERATED");
+   const totalSum=rawRows.reduce((a,r)=>a+toNumber(r[totalIndex]),0);
+   const generatedSum=rawRows.reduce((a,r)=>a+toNumber(r[generatedIndex]),0);
 
-            rawHeaders=json[0].map(x=>String(x).trim());
-            rawRows=json.slice(1).filter(row=>
-                row.some(cell=>String(cell).trim()!=="")
-            );
-
-            const required=["PANCHAYAT NAME","WORK STATUS","WORK NAME","TOTAL MANDAYS","MANDAYS GENERATED"];
-            const missing=required.filter(name=>getColIndex(name)<0);
-
-            if(missing.length){
-                alert("Excel में आवश्यक कॉलम नहीं मिले:\n"+missing.join(", "));
-                return;
-            }
-
-            makeSummary();
-            makeWorkList();
-            buildClusterSummary();
-            updateDashboard();
-
-            const totalIndex=getColIndex("TOTAL MANDAYS");
-            const generatedIndex=getColIndex("MANDAYS GENERATED");
-
-            let totalMandaysFound=0;
-            let generatedMandaysFound=0;
-
-            rawRows.forEach(row=>{
-                totalMandaysFound+=toNumber(row[totalIndex]);
-                generatedMandaysFound+=toNumber(row[generatedIndex]);
-            });
-
-            document.getElementById("status").innerHTML=
-                "फाइल सफलतापूर्वक लोड हुई।<br>"+
-                "कुल रिकॉर्ड: "+rawRows.length+
-                "<br>पहचाना गया Total Mandays कॉलम: "+rawHeaders[totalIndex]+
-                "<br>पहचाना गया Mandays Generated कॉलम: "+rawHeaders[generatedIndex]+
-                "<br>Excel Total Mandays का जोड़: "+totalMandaysFound.toLocaleString("en-IN")+
-                "<br>Excel Generated Mandays का जोड़: "+generatedMandaysFound.toLocaleString("en-IN");
-
-            renderRaw();
-            renderSummary();
-            showTab("summary");
-
-        }catch(error){
-            console.error(error);
-            alert("फाइल पढ़ने में समस्या हुई। कृपया सही Excel फाइल चुनें।");
-        }
-    };
-
-    reader.readAsArrayBuffer(file);
+   document.getElementById("status").innerHTML=
+    "फाइल सफलतापूर्वक लोड हुई।<br>"+
+    "कुल रिकॉर्ड: "+rawRows.length.toLocaleString("en-IN")+
+    "<br>पहचाना गया Total Mandays कॉलम: "+rawHeaders[totalIndex]+
+    "<br>पहचाना गया Mandays Generated कॉलम: "+rawHeaders[generatedIndex]+
+    "<br>Excel Total Mandays का जोड़: "+totalSum.toLocaleString("en-IN")+
+    "<br>Excel Generated Mandays का जोड़: "+generatedSum.toLocaleString("en-IN");
+  }catch(error){
+   console.error(error);
+   alert("फाइल पढ़ने में समस्या हुई: "+error.message);
+  }
+ };
+ reader.onerror=()=>alert("फाइल पढ़ने में समस्या हुई।");
+ reader.readAsArrayBuffer(file);
 }
 
-/* SUMMARY CALCULATION */
-
+/* SUMMARY */
 function makeSummary(){
+ const groups=new Map();
 
-    const groups=new Map();
+ rawRows.forEach(row=>{
+  if(!isOngoing(row))return;
+  const panchayat=String(getValue(row,"PANCHAYAT NAME")).trim();
+  if(!panchayat)return;
+  const key=normalize(panchayat);
+  if(!groups.has(key)){
+   const mapping=mappingByPanchayat.get(key);
+   groups.set(key,{
+    panchayat,
+    cluster:mapping?mapping.cluster:"मैपिंग उपलब्ध नहीं",
+    subEngineer:mapping?mapping.subEngineer:"मैपिंग उपलब्ध नहीं",
+    total:0,pmay:0,remainingMandays:0
+   });
+  }
+  const item=groups.get(key);
+  item.total++;
+  if(isPMAY(row))item.pmay++;
+  item.remainingMandays+=toNumber(getValue(row,"TOTAL MANDAYS"))-toNumber(getValue(row,"MANDAYS GENERATED"));
+ });
 
-    rawRows.forEach(row=>{
-
-        if(!isOngoing(row)) return;
-
-        const panchayat=String(getValue(row,"PANCHAYAT NAME")).trim();
-        if(!panchayat) return;
-
-        const key=normalize(panchayat);
-
-        if(!groups.has(key)){
-            const mapping=mappingByPanchayat.get(key);
-
-            groups.set(key,{
-                panchayat:panchayat,
-                cluster:mapping ? mapping.cluster : "मैपिंग उपलब्ध नहीं",
-                subEngineer:mapping ? mapping.subEngineer : "मैपिंग उपलब्ध नहीं",
-                total:0,
-                                pmay:0,
-                remainingMandays:0
-            });
-        }
-
-        const item=groups.get(key);
-
-        // कुल प्रगतिरत कार्य
-        item.total++;
-
-        // प्रधानमंत्री आवास कार्य
-        if(isPMAY(row)){
-            item.pmay++;
-        }
-
-        // शेष मानव दिवस
-        const totalMandays=toNumber(getValue(row,"TOTAL MANDAYS"));
-        const generatedMandays=toNumber(getValue(row,"MANDAYS GENERATED"));
-
-        item.remainingMandays += totalMandays-generatedMandays;
-    });
-
-    summaryRows=Array.from(groups.values())
-        .sort((a,b)=>a.panchayat.localeCompare(b.panchayat,"en"))
-        .map((item,index)=>{
-
-            // आवास छोड़कर कार्य = कुल कार्य - PMAY कार्य
-            const nonHousing=item.total-item.pmay;
-
-            return [
-                index+1,
-                item.panchayat,
-                item.cluster,
-                item.subEngineer,
-                item.total,
-                nonHousing,
-                0,
-                item.pmay,
-                0,
-                Math.round(item.remainingMandays*100)/100,
-                ""
-            ];
-        });
+ summaryRows=Array.from(groups.values())
+  .sort((a,b)=>a.panchayat.localeCompare(b.panchayat,"en"))
+  .map((item,index)=>[
+   index+1,item.panchayat,item.cluster,item.subEngineer,
+   item.total,item.total-item.pmay,0,item.pmay,0,
+   Math.round(item.remainingMandays*100)/100,""
+  ]);
 }
 
-/* WORK LIST: RAW DATA से 25 कॉलम की कार्यवार सूची */
-const workListHeaders = [
- "SNo.","CLUSTER","SUB ENG","Panchayat Name","Work Start Fin Year","Work Code","CODE","Work Name","Agency Name",
- "स्वीकृत - मजदूरी","स्वीकृत - सामग्री","स्वीकृत - कुल राशि",
- "मनरेगा में व्यय - मजदूरी","मनरेगा में व्यय - सामग्री","मनरेगा में व्यय - कुल व्यय",
- "वीबी-जीरामजी में व्यय - मजदूरी","वीबी-जीरामजी में व्यय - सामग्री","वीबी-जीरामजी में व्यय - कुल व्यय",
- "कुल व्यय राशि - मजदूरी","कुल व्यय राशि - सामग्री","कुल व्यय राशि - कुल व्यय",
- "SHESH MANDAY","कार्य की सीसी /पीसी होना है","muster","Work Started Date"
-];
-
+/* WORK LIST */
 function makeWorkList(){
-    const fyIndex=getColIndex("WORK START FIN YEAR");
-    const codeIndex=getColIndex("WORK CODE");
-    const agencyIndex=getColIndex("AGENCY NAME");
-    const sanctionIndex=getColIndex("SANCTION AMOUNT");
-    const bookedIndex=getColIndex("AMOUNT BOOKED CURRENT FY");
-    const vbIndex=getColIndex("IS VBGRAMG WORK");
-    const startedIndex=getColIndex("WORK STARTED DATE");
-    const totalIndex=getColIndex("TOTAL MANDAYS");
-    const generatedIndex=getColIndex("MANDAYS GENERATED");
-    workListRows=rawRows.map((row,i)=>{
-        const panchayat=String(getValue(row,"PANCHAYAT NAME")||"").trim();
-        const mapping=mappingByPanchayat.get(normalize(panchayat));
-        const workName=String(getValue(row,"WORK NAME")||"").trim();
-        const sanction=sanctionIndex<0?0:toNumber(row[sanctionIndex]);
-        const expense=bookedIndex<0?0:toNumber(row[bookedIndex]);
-        const vbValue=vbIndex<0?"":normalize(row[vbIndex]);
-        const isVB= ["YES","Y","TRUE","1","VBGRAMG","VB-GRAM-G"].includes(vbValue);
-        const remaining=(totalIndex<0?0:toNumber(row[totalIndex]))-(generatedIndex<0?0:toNumber(row[generatedIndex]));
-        const fy=fyIndex<0?"":row[fyIndex];
-        const workCode=codeIndex<0?"":row[codeIndex];
-        const agency=agencyIndex<0?"":row[agencyIndex];
-        const started=startedIndex<0?"":row[startedIndex];
-        // उपलब्ध Raw Data में मजदूरी/सामग्री का अलग-अलग विभाजन नहीं है।
-        const manregaExpense=isVB?0:expense;
-        const vbExpense=isVB?expense:0;
-        return [i+1,mapping?mapping.cluster:"मैपिंग उपलब्ध नहीं",mapping?mapping.subEngineer:"मैपिंग उपलब्ध नहीं",panchayat,fy,workCode,classifyWorkName(workName),workName,agency,
-            "","",sanction,
-            "","",manregaExpense,
-            "","",vbExpense,
-            "","",expense,
-            Math.round(remaining*100)/100,"","",started];
-    });
+ const fyIndex=getColIndex("WORK START FIN YEAR");
+ const codeIndex=getColIndex("WORK CODE");
+ const agencyIndex=getColIndex("AGENCY NAME");
+ const sanctionIndex=getColIndex("SANCTION AMOUNT");
+ const bookedIndex=getColIndex("AMOUNT BOOKED CURRENT FY");
+ const vbIndex=getColIndex("IS VBGRAMG WORK");
+ const startedIndex=getColIndex("WORK STARTED DATE");
+
+ workListRows=rawRows.map((row,i)=>{
+  const panchayat=String(getValue(row,"PANCHAYAT NAME")||"").trim();
+  const mapping=mappingByPanchayat.get(normalize(panchayat));
+  const workName=String(getValue(row,"WORK NAME")||"").trim();
+  const sanction=sanctionIndex<0?0:toNumber(row[sanctionIndex]);
+  const expense=bookedIndex<0?0:toNumber(row[bookedIndex]);
+  const vbValue=vbIndex<0?"":normalize(row[vbIndex]);
+  const isVB=["YES","Y","TRUE","1","VBGRAMG","VB-GRAM-G"].includes(vbValue);
+  const remaining=toNumber(getValue(row,"TOTAL MANDAYS"))-toNumber(getValue(row,"MANDAYS GENERATED"));
+  const manregaExpense=isVB?0:expense;
+  const vbExpense=isVB?expense:0;
+
+  return [
+   i+1,mapping?mapping.cluster:"मैपिंग उपलब्ध नहीं",
+   mapping?mapping.subEngineer:"मैपिंग उपलब्ध नहीं",
+   panchayat,fyIndex<0?"":row[fyIndex],
+   codeIndex<0?"":row[codeIndex],
+   classifyWorkName(workName),workName,
+   agencyIndex<0?"":row[agencyIndex],
+   "","",sanction,
+   "","",manregaExpense,
+   "","",vbExpense,
+   "","",expense,
+   Math.round(remaining*100)/100,"","",
+   startedIndex<0?"":row[startedIndex]
+  ];
+ });
 }
 
 function renderWorkList(){
-    const thead=document.querySelector("#workListTable thead");
-    const tbody=document.querySelector("#workListTable tbody");
-    thead.innerHTML=""; tbody.innerHTML="";
-    if(!rawHeaders.length) return;
-    const groups=[
-      {name:"",start:0,span:9},
-      {name:"स्वीकृत",start:9,span:3},
-      {name:"मनरेगा में व्यय राशि",start:12,span:3},
-      {name:"वीबी-जीरामजी में व्यय राशि",start:15,span:3},
-      {name:"कुल व्यय राशि",start:18,span:3},
-      {name:"",start:21,span:4}
-    ];
-    const tr1=document.createElement("tr");
-    groups.forEach(g=>{const th=document.createElement("th");th.textContent=g.name;th.colSpan=g.span;th.style.textAlign="center";tr1.appendChild(th);});
-    const tr2=document.createElement("tr");
-    const sub=["SNo.","CLUSTER","SUB ENG","Panchayat Name","Work Start Fin Year","Work Code","CODE","Work Name","Agency Name","मजदूरी","सामग्री","कुल राशि","मजदूरी","सामग्री","कुल व्यय","मजदूरी","सामग्री","कुल व्यय","मजदूरी","सामग्री","कुल व्यय","SHESH MANDAY","कार्य की सीसी /पीसी होना है","muster","Work Started Date"];
-    sub.forEach((h,i)=>{const th=document.createElement("th");th.textContent=h;tr2.appendChild(th);});
-    thead.append(tr1,tr2);
-    const q=normalize(document.getElementById("workListSearch").value);
-    workListRows.filter(row=>!q||normalize(row.join(" ")).includes(q)).forEach(row=>{
-      const tr=document.createElement("tr");
-      row.forEach(v=>{const td=document.createElement("td");td.textContent=v??"";tr.appendChild(td);});
-      tbody.appendChild(tr);
-    });
+ const thead=document.querySelector("#workListTable thead");
+ const tbody=document.querySelector("#workListTable tbody");
+ thead.innerHTML="";tbody.innerHTML="";
+ if(!rawHeaders.length)return;
+
+ const groups=[
+  {name:"",span:9},{name:"स्वीकृत",span:3},
+  {name:"मनरेगा में व्यय राशि",span:3},
+  {name:"वीबी-जीरामजी में व्यय राशि",span:3},
+  {name:"कुल व्यय राशि",span:3},{name:"",span:4}
+ ];
+ const tr1=document.createElement("tr");
+ groups.forEach(g=>{
+  const th=document.createElement("th");
+  th.textContent=g.name;th.colSpan=g.span;th.style.textAlign="center";
+  tr1.appendChild(th);
+ });
+ const sub=["SNo.","CLUSTER","SUB ENG","Panchayat Name","Work Start Fin Year","Work Code","CODE","Work Name","Agency Name","मजदूरी","सामग्री","कुल राशि","मजदूरी","सामग्री","कुल व्यय","मजदूरी","सामग्री","कुल व्यय","मजदूरी","सामग्री","कुल व्यय","SHESH MANDAY","कार्य की सीसी /पीसी होना है","muster","Work Started Date"];
+ const tr2=document.createElement("tr");
+ sub.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr2.appendChild(th);});
+ thead.append(tr1,tr2);
+
+ const q=normalize(document.getElementById("workListSearch").value);
+ workListRows.filter(row=>!q||normalize(row.join(" ")).includes(q)).forEach(row=>{
+  const tr=document.createElement("tr");
+  row.forEach(v=>{const td=document.createElement("td");td.textContent=v??"";tr.appendChild(td);});
+  tbody.appendChild(tr);
+ });
 }
 
 function downloadWorkList(){
-    if(!workListRows.length){alert("पहले Excel डेटा लोड करें।");return;}
-    const top=["SNo.","CLUSTER","SUB ENG","Panchayat Name","Work Start Fin Year","Work Code","CODE","Work Name","Agency Name","स्वीकृत","","","मनरेगा में व्यय राशि","","","वीबी-जीरामजी में व्यय राशि","","","कुल व्यय राशि","","","SHESH MANDAY","कार्य की सीसी /पीसी होना है","muster","Work Started Date"];
-    const sub=["","","","","","","","","","मजदूरी","सामग्री","कुल राशि","मजदूरी","सामग्री","कुल व्यय","मजदूरी","सामग्री","कुल व्यय","मजदूरी","सामग्री","कुल व्यय","","","",""];
-    const ws=XLSX.utils.aoa_to_sheet([top,sub,...workListRows]);
-    ws["!merges"]=[{s:{r:0,c:9},e:{r:0,c:11}},{s:{r:0,c:12},e:{r:0,c:14}},{s:{r:0,c:15},e:{r:0,c:17}},{s:{r:0,c:18},e:{r:0,c:20}}];
-    ws["!cols"]=[{wch:7},{wch:16},{wch:22},{wch:22},{wch:18},{wch:28},{wch:24},{wch:65},{wch:22},...Array(12).fill({wch:15}),{wch:16},{wch:25},{wch:12},{wch:18}];
-    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Work List");
-    XLSX.writeFile(wb,"VBGRAMG_WORK_LIST.xlsx");
+ if(!workListRows.length){alert("पहले Excel डेटा लोड करें।");return;}
+ const top=["SNo.","CLUSTER","SUB ENG","Panchayat Name","Work Start Fin Year","Work Code","CODE","Work Name","Agency Name","स्वीकृत","","","मनरेगा में व्यय राशि","","","वीबी-जीरामजी में व्यय राशि","","","कुल व्यय राशि","","","SHESH MANDAY","कार्य की सीसी /पीसी होना है","muster","Work Started Date"];
+ const sub=["","","","","","","","","","मजदूरी","सामग्री","कुल राशि","मजदूरी","सामग्री","कुल व्यय","मजदूरी","सामग्री","कुल व्यय","मजदूरी","सामग्री","कुल व्यय","","","",""];
+ const ws=XLSX.utils.aoa_to_sheet([top,sub,...workListRows]);
+ ws["!merges"]=[
+  {s:{r:0,c:9},e:{r:0,c:11}},
+  {s:{r:0,c:12},e:{r:0,c:14}},
+  {s:{r:0,c:15},e:{r:0,c:17}},
+  {s:{r:0,c:18},e:{r:0,c:20}}
+ ];
+ const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,ws,"Work List");
+ XLSX.writeFile(wb,"VBGRAMG_WORK_LIST.xlsx");
 }
 
-/* CLUSTER WISE SUMMARY + DRILL DOWN */
+/* CLUSTER SUMMARY */
 function buildClusterSummary(){
-    const groups=new Map();
-    [...new Set(masterMapping.map(item=>item[0]))].forEach(cluster=>groups.set(cluster,{cluster,panchayats:0,total:0,nonHousing:0,pmay:0,remaining:0}));
-    summaryRows.forEach(row=>{
-        const cluster=String(row[2]||"मैपिंग उपलब्ध नहीं");
-        if(!groups.has(cluster)) groups.set(cluster,{cluster,panchayats:0,total:0,nonHousing:0,pmay:0,remaining:0});
-        const g=groups.get(cluster);
-        g.panchayats++;
-        g.total+=toNumber(row[4]);
-        g.nonHousing+=toNumber(row[5]);
-        g.pmay+=toNumber(row[7]);
-        g.remaining+=toNumber(row[9]);
-    });
-    clusterSummaryRows=Array.from(groups.values()).sort((a,b)=>a.cluster.localeCompare(b.cluster,"en"));
+ const groups=new Map();
+ [...new Set(masterMapping.map(item=>item[0]))].forEach(cluster=>{
+  groups.set(cluster,{cluster,panchayats:0,total:0,nonHousing:0,pmay:0,remaining:0});
+ });
+
+ summaryRows.forEach(row=>{
+  const cluster=String(row[2]||"मैपिंग उपलब्ध नहीं");
+  if(!groups.has(cluster))groups.set(cluster,{cluster,panchayats:0,total:0,nonHousing:0,pmay:0,remaining:0});
+  const g=groups.get(cluster);
+  g.panchayats++;
+  g.total+=toNumber(row[4]);
+  g.nonHousing+=toNumber(row[5]);
+  g.pmay+=toNumber(row[7]);
+  g.remaining+=toNumber(row[9]);
+ });
+ clusterSummaryRows=Array.from(groups.values()).sort((a,b)=>a.cluster.localeCompare(b.cluster,"en"));
 }
 
 function renderClusterWise(){
-    const thead=document.querySelector("#clusterTable thead"), tbody=document.querySelector("#clusterTable tbody");
-    thead.innerHTML=""; tbody.innerHTML="";
-    const headers=["क्र.","Cluster Name","कुल पंचायत","प्रगतिरत कुल कार्य","आवास छोड़कर कार्य","प्रधानमंत्री आवास","शेष मानव दिवस"];
-    const tr=document.createElement("tr");
-    headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr.appendChild(th);});
-    thead.appendChild(tr);
-    clusterSummaryRows.forEach((g,i)=>{
-        const row=document.createElement("tr");
-        [i+1,g.cluster,g.panchayats,g.total,g.nonHousing,g.pmay,Math.round(g.remaining*100)/100].forEach((v,j)=>{
-            const td=document.createElement("td");
-            if(j===1){const b=document.createElement("button");b.textContent=v;b.onclick=()=>openCluster(g.cluster);td.appendChild(b);}else td.textContent=Number(v).toLocaleString("en-IN");
-            row.appendChild(td);
-        });
-        tbody.appendChild(row);
-    });
+ const thead=document.querySelector("#clusterTable thead");
+ const tbody=document.querySelector("#clusterTable tbody");
+ thead.innerHTML="";tbody.innerHTML="";
+ const headers=["क्र.","Cluster Name","कुल पंचायत (कार्य वाली)","प्रगतिरत कुल कार्य","आवास छोड़कर कार्य","प्रधानमंत्री आवास","शेष मानव दिवस"];
+ const tr=document.createElement("tr");
+ headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr.appendChild(th);});
+ thead.appendChild(tr);
+
+ clusterSummaryRows.forEach((g,i)=>{
+  const tr=document.createElement("tr");
+  [i+1,g.cluster,g.panchayats,g.total,g.nonHousing,g.pmay,Math.round(g.remaining*100)/100].forEach((v,j)=>{
+   const td=document.createElement("td");
+   if(j===1){
+    const b=document.createElement("button");b.textContent=v;b.onclick=()=>openCluster(g.cluster);td.appendChild(b);
+   }else td.textContent=typeof v==="number"?v.toLocaleString("en-IN"):v;
+   tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+ });
 }
 
 function openCluster(cluster){
-    selectedCluster=cluster; selectedPanchayat="";
-    document.getElementById("clusterDetailSection").classList.remove("hidden");
-    document.getElementById("panchayatDetailSection").classList.add("hidden");
-    document.getElementById("clusterDetailTitle").textContent=cluster+" – पंचायतवार Summary";
-    const rows=summaryRows.filter(r=>String(r[2])===cluster);
-    const total=rows.reduce((a,r)=>a+toNumber(r[4]),0);
-    const pmay=rows.reduce((a,r)=>a+toNumber(r[7]),0);
-    const mandays=rows.reduce((a,r)=>a+toNumber(r[9]),0);
-    document.getElementById("clusterMetricCards").innerHTML=`
-      <div class="metric"><span>कुल पंचायत</span><strong>${rows.length}</strong></div>
-      <div class="metric"><span>प्रगतिरत कुल कार्य</span><strong>${total.toLocaleString("en-IN")}</strong></div>
-      <div class="metric"><span>प्रधानमंत्री आवास</span><strong>${pmay.toLocaleString("en-IN")}</strong></div>
-      <div class="metric"><span>शेष मानव दिवस</span><strong>${Math.round(mandays).toLocaleString("en-IN")}</strong></div>`;
-    const thead=document.querySelector("#clusterPanchayatTable thead"),tbody=document.querySelector("#clusterPanchayatTable tbody");
-    thead.innerHTML="";tbody.innerHTML="";
-    const headers=["क्र.","ग्राम पंचायत","उपयंत्री","कुल कार्य","आवास छोड़कर कार्य","प्रधानमंत्री आवास","शेष मानव दिवस"];
-    const tr=document.createElement("tr");headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr.appendChild(th);});thead.appendChild(tr);
-    rows.forEach((r,i)=>{
-      const tr=document.createElement("tr");
-      [r[1],r[3],r[4],r[5],r[7],r[9]].forEach((v,j)=>{const td=document.createElement("td");if(j===0){const b=document.createElement("button");b.textContent=v;b.onclick=()=>openPanchayat(v);td.appendChild(b);}else td.textContent=Number(v||0).toLocaleString("en-IN");tr.appendChild(td);});
-      tbody.appendChild(tr);
-    });
-    renderClusterWise();
+ selectedCluster=cluster;selectedPanchayat="";
+ document.getElementById("clusterDetailSection").classList.remove("hidden");
+ document.getElementById("panchayatDetailSection").classList.add("hidden");
+ document.getElementById("clusterDetailTitle").textContent=cluster+" – पंचायतवार Summary";
+
+ const rows=summaryRows.filter(r=>String(r[2])===cluster);
+ const total=rows.reduce((a,r)=>a+toNumber(r[4]),0);
+ const pmay=rows.reduce((a,r)=>a+toNumber(r[7]),0);
+ const mandays=rows.reduce((a,r)=>a+toNumber(r[9]),0);
+
+ document.getElementById("clusterMetricCards").innerHTML=`
+ <div class="metric"><span>कार्य वाली पंचायत</span><strong>${rows.length}</strong></div>
+ <div class="metric"><span>प्रगतिरत कुल कार्य</span><strong>${total.toLocaleString("en-IN")}</strong></div>
+ <div class="metric"><span>प्रधानमंत्री आवास</span><strong>${pmay.toLocaleString("en-IN")}</strong></div>
+ <div class="metric"><span>शेष मानव दिवस</span><strong>${Math.round(mandays).toLocaleString("en-IN")}</strong></div>`;
+
+ const thead=document.querySelector("#clusterPanchayatTable thead");
+ const tbody=document.querySelector("#clusterPanchayatTable tbody");
+ thead.innerHTML="";tbody.innerHTML="";
+ const headers=["क्र.","ग्राम पंचायत","उपयंत्री","कुल कार्य","आवास छोड़कर कार्य","प्रधानमंत्री आवास","शेष मानव दिवस"];
+ const tr=document.createElement("tr");
+ headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr.appendChild(th);});
+ thead.appendChild(tr);
+
+ rows.forEach((r,i)=>{
+  const tr=document.createElement("tr");
+  [r[1],r[3],r[4],r[5],r[7],r[9]].forEach((v,j)=>{
+   const td=document.createElement("td");
+   if(j===0){
+    const b=document.createElement("button");b.textContent=v;b.onclick=()=>openPanchayat(v);td.appendChild(b);
+   }else td.textContent=typeof v==="number"?v.toLocaleString("en-IN"):v;
+   tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+ });
 }
 
 function openPanchayat(panchayat){
-    selectedPanchayat=panchayat;
-    const summary=summaryRows.find(r=>normalize(r[1])===normalize(panchayat));
-    document.getElementById("panchayatDetailSection").classList.remove("hidden");
-    document.getElementById("panchayatDetailTitle").textContent=panchayat+" – विस्तृत Summary";
-    const workRows=workListRows.filter(r=>normalize(r[3])===normalize(panchayat));
-    document.getElementById("panchayatMetricCards").innerHTML=`
-      <div class="metric"><span>कुल प्रगतिरत कार्य</span><strong>${summary?Number(summary[4]).toLocaleString("en-IN"):0}</strong></div>
-      <div class="metric"><span>आवास छोड़कर कार्य</span><strong>${summary?Number(summary[5]).toLocaleString("en-IN"):0}</strong></div>
-      <div class="metric"><span>प्रधानमंत्री आवास</span><strong>${summary?Number(summary[7]).toLocaleString("en-IN"):0}</strong></div>
-      <div class="metric"><span>कुल कार्य रिकॉर्ड</span><strong>${workRows.length.toLocaleString("en-IN")}</strong></div>`;
-    const thead=document.querySelector("#panchayatWorkTable thead"),tbody=document.querySelector("#panchayatWorkTable tbody");
-    thead.innerHTML="";tbody.innerHTML="";
-    const headers=["Work Code","CODE","Work Name","Agency Name","स्वीकृत कुल राशि","मनरेगा व्यय","VB-GRAMG व्यय","कुल व्यय","शेष मानव दिवस"];
-    const tr=document.createElement("tr");headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr.appendChild(th);});thead.appendChild(tr);
-    workRows.forEach(r=>{const tr=document.createElement("tr");[r[5],r[6],r[7],r[8],r[11],r[14],r[17],r[20],r[21]].forEach(v=>{const td=document.createElement("td");td.textContent=v??"";tr.appendChild(td);});tbody.appendChild(tr);});
+ selectedPanchayat=panchayat;
+ const summary=summaryRows.find(r=>normalize(r[1])===normalize(panchayat));
+ document.getElementById("panchayatDetailSection").classList.remove("hidden");
+ document.getElementById("panchayatDetailTitle").textContent=panchayat+" – विस्तृत Summary";
+
+ /* केवल Ongoing कार्य */
+ const workRows=workListRows.filter(r=>
+  normalize(r[3])===normalize(panchayat) &&
+  rawRows.some(raw=>
+   normalize(getValue(raw,"PANCHAYAT NAME"))===normalize(panchayat) &&
+   normalize(getValue(raw,"WORK CODE"))===normalize(r[5]) &&
+   isOngoing(raw)
+  )
+ );
+
+ document.getElementById("panchayatMetricCards").innerHTML=`
+ <div class="metric"><span>कुल प्रगतिरत कार्य</span><strong>${summary?Number(summary[4]).toLocaleString("en-IN"):0}</strong></div>
+ <div class="metric"><span>आवास छोड़कर कार्य</span><strong>${summary?Number(summary[5]).toLocaleString("en-IN"):0}</strong></div>
+ <div class="metric"><span>प्रधानमंत्री आवास</span><strong>${summary?Number(summary[7]).toLocaleString("en-IN"):0}</strong></div>
+ <div class="metric"><span>कुल प्रगतिरत कार्य रिकॉर्ड</span><strong>${workRows.length.toLocaleString("en-IN")}</strong></div>`;
+
+ const thead=document.querySelector("#panchayatWorkTable thead");
+ const tbody=document.querySelector("#panchayatWorkTable tbody");
+ thead.innerHTML="";tbody.innerHTML="";
+ const headers=["Work Code","CODE","Work Name","Agency Name","स्वीकृत कुल राशि","मनरेगा व्यय","VB-GRAMG व्यय","कुल व्यय","शेष मानव दिवस"];
+ const tr=document.createElement("tr");
+ headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr.appendChild(th);});
+ thead.appendChild(tr);
+ workRows.forEach(r=>{
+  const tr=document.createElement("tr");
+  [r[5],r[6],r[7],r[8],r[11],r[14],r[17],r[20],r[21]].forEach(v=>{
+   const td=document.createElement("td");td.textContent=v??"";tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+ });
 }
-function backToClusters(){document.getElementById("clusterDetailSection").classList.add("hidden");document.getElementById("panchayatDetailSection").classList.add("hidden");}
-function backToClusterDetail(){document.getElementById("panchayatDetailSection").classList.add("hidden");}
+
+function backToClusters(){
+ document.getElementById("clusterDetailSection").classList.add("hidden");
+ document.getElementById("panchayatDetailSection").classList.add("hidden");
+}
+function backToClusterDetail(){
+ document.getElementById("panchayatDetailSection").classList.add("hidden");
+}
+
+/* DOWNLOAD CLUSTER */
 function downloadClusterSummary(){
-    if(!clusterSummaryRows.length){alert("पहले Excel डेटा लोड करें।");return;}
-    const rows=[["Cluster Name","कुल पंचायत","प्रगतिरत कुल कार्य","आवास छोड़कर कार्य","प्रधानमंत्री आवास","शेष मानव दिवस"],...clusterSummaryRows.map(g=>[g.cluster,g.panchayats,g.total,g.nonHousing,g.pmay,Math.round(g.remaining*100)/100])];
-    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),"Cluster Summary");XLSX.writeFile(wb,"VBGRAMG_CLUSTER_WISE.xlsx");
+ if(!clusterSummaryRows.length){alert("पहले Excel डेटा लोड करें।");return;}
+ const rows=[
+  ["Cluster Name","कुल पंचायत (कार्य वाली)","प्रगतिरत कुल कार्य","आवास छोड़कर कार्य","प्रधानमंत्री आवास","शेष मानव दिवस"],
+  ...clusterSummaryRows.map(g=>[g.cluster,g.panchayats,g.total,g.nonHousing,g.pmay,Math.round(g.remaining*100)/100])
+ ];
+ const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),"Cluster Summary");
+ XLSX.writeFile(wb,"VBGRAMG_CLUSTER_WISE.xlsx");
 }
+
 function downloadSelectedCluster(){
-    if(!selectedCluster)return;
-    const rows=summaryRows.filter(r=>String(r[2])===selectedCluster);
-    const out=[["क्र.",...summaryHeaders.slice(1)],...rows];
-    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(out),"Panchayat Summary");
-    const works=workListRows.filter(r=>String(r[1])===selectedCluster);
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([workListHeaders,...works]),"Work List");
-    XLSX.writeFile(wb,"VBGRAMG_"+selectedCluster+"_DETAIL.xlsx");
-}
-        XLSX.writeFile(wb,"VBGRAMG_"+selectedCluster.replace(/[^A-Z0-9]+/gi,"_")+".xlsx");
+ if(!selectedCluster){alert("पहले Cluster चुनें।");return;}
+ const rows=summaryRows.filter(r=>String(r[2])===selectedCluster);
+ const wb=XLSX.utils.book_new();
+
+ XLSX.utils.book_append_sheet(
+  wb,
+  XLSX.utils.aoa_to_sheet([summaryHeaders,...rows]),
+  "Panchayat Summary"
+ );
+
+ const works=workListRows.filter(r=>String(r[1])===selectedCluster);
+ XLSX.utils.book_append_sheet(
+  wb,
+  XLSX.utils.aoa_to_sheet([workListHeaders,...works]),
+  "Work List"
+ );
+
+ const safeName=selectedCluster.replace(/[^A-Z0-9]+/gi,"_");
+ XLSX.writeFile(wb,"VBGRAMG_"+safeName+"_DETAIL.xlsx");
 }
 
 /* DASHBOARD COUNTS */
-
 function updateDashboard(){
+ document.getElementById("totalRecords").innerText=rawRows.length.toLocaleString("en-IN");
+ const ongoing=rawRows.filter(isOngoing);
+ document.getElementById("ongoingRecords").innerText=ongoing.length.toLocaleString("en-IN");
 
-    document.getElementById("totalRecords").innerText=rawRows.length.toLocaleString("en-IN");
+ const panchayats=new Set(ongoing.map(row=>normalize(getValue(row,"PANCHAYAT NAME"))).filter(Boolean));
+ document.getElementById("totalPanchayat").innerText=panchayats.size;
 
-    const ongoing=rawRows.filter(isOngoing);
-    document.getElementById("ongoingRecords").innerText=ongoing.length.toLocaleString("en-IN");
-
-    const panchayats=new Set(
-        ongoing.map(row=>normalize(getValue(row,"PANCHAYAT NAME"))).filter(Boolean)
-    );
-
-    document.getElementById("totalPanchayat").innerText=panchayats.size;
-
-    let mapped=0;
-    panchayats.forEach(name=>{
-        if(mappingByPanchayat.has(name)) mapped++;
-    });
-
-    document.getElementById("mappedPanchayat").innerText=mapped;
+ let mapped=0;
+ panchayats.forEach(name=>{if(mappingByPanchayat.has(name))mapped++;});
+ document.getElementById("mappedPanchayat").innerText=mapped;
 }
 
 /* RAW DATA TABLE */
-
 function renderRaw(){
+ const thead=document.querySelector("#rawTable thead");
+ const tbody=document.querySelector("#rawTable tbody");
+ thead.innerHTML="";tbody.innerHTML="";
+ if(!rawHeaders.length)return;
 
-    const thead=document.querySelector("#rawTable thead");
-    const tbody=document.querySelector("#rawTable tbody");
+ const tr=document.createElement("tr");
+ rawHeaders.forEach(header=>{const th=document.createElement("th");th.textContent=header;tr.appendChild(th);});
+ thead.appendChild(tr);
 
-    thead.innerHTML="";
-    tbody.innerHTML="";
-
-    if(!rawHeaders.length) return;
-
-    const tr=document.createElement("tr");
-
-    rawHeaders.forEach(header=>{
-        const th=document.createElement("th");
-        th.textContent=header;
-        tr.appendChild(th);
-    });
-
-    thead.appendChild(tr);
-
-    const search=normalize(document.getElementById("rawSearch").value);
-
-    const filtered=rawRows.filter(row=>
-        !search || normalize(row.join(" ")).includes(search)
-    );
-
-    filtered.forEach(row=>{
-        const tr=document.createElement("tr");
-
-        rawHeaders.forEach((header,index)=>{
-            const td=document.createElement("td");
-            td.textContent=row[index] ?? "";
-            tr.appendChild(td);
-        });
-
-        tbody.appendChild(tr);
-    });
+ const search=normalize(document.getElementById("rawSearch").value);
+ rawRows.filter(row=>!search||normalize(row.join(" ")).includes(search)).forEach(row=>{
+  const tr=document.createElement("tr");
+  rawHeaders.forEach((header,index)=>{
+   const td=document.createElement("td");td.textContent=row[index]??"";tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+ });
 }
 
 /* SUMMARY TABLE */
-
-const summaryHeaders=[
-    "क्र.",
-    "ग्राम पंचायत का नाम",
-    "क्लस्टर",
-    "उपयंत्री का नाम",
-    "प्रगतिरत कुल कार्य",
-    "आवास को छोड़कर प्रगतिरत कार्य",
-    "आवास को छोड़कर प्रगतिरत कार्य जिन पर मस्टर जारी",
-    "प्रगतिरत प्रधानमंत्री आवास",
-    "प्रगतिरत प्रधानमंत्री आवास जिन पर मस्टर जारी है",
-    "कुल प्रगतिरत कार्य पर शेष मानव दिवस",
-    "रिमार्क"
-];
-
 function renderSummary(){
+ const thead=document.querySelector("#summaryTable thead");
+ const tbody=document.querySelector("#summaryTable tbody");
+ thead.innerHTML="";tbody.innerHTML="";
+ const tr=document.createElement("tr");
+ summaryHeaders.forEach(header=>{const th=document.createElement("th");th.textContent=header;tr.appendChild(th);});
+ thead.appendChild(tr);
 
-    const thead=document.querySelector("#summaryTable thead");
-    const tbody=document.querySelector("#summaryTable tbody");
-
-    thead.innerHTML="";
-    tbody.innerHTML="";
-
-    const tr=document.createElement("tr");
-
-    summaryHeaders.forEach(header=>{
-        const th=document.createElement("th");
-        th.textContent=header;
-        tr.appendChild(th);
-    });
-
-    thead.appendChild(tr);
-
-    const search=normalize(document.getElementById("summarySearch").value);
-
-    const filtered=summaryRows.filter(row=>
-        !search || normalize(row[1]).includes(search) ||
-        normalize(row[2]).includes(search) ||
-        normalize(row[3]).includes(search)
-    );
-
-    filtered.forEach((row,index)=>{
-        const tr=document.createElement("tr");
-
-        row.forEach((value,colIndex)=>{
-            const td=document.createElement("td");
-            td.textContent=colIndex===0 ? index+1 : value;
-            tr.appendChild(td);
-        });
-
-        tbody.appendChild(tr);
-    });
+ const search=normalize(document.getElementById("summarySearch").value);
+ summaryRows.filter(row=>
+  !search||normalize(row[1]).includes(search)||normalize(row[2]).includes(search)||normalize(row[3]).includes(search)
+ ).forEach((row,index)=>{
+  const tr=document.createElement("tr");
+  row.forEach((value,colIndex)=>{
+   const td=document.createElement("td");td.textContent=colIndex===0?index+1:value;tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+ });
 }
 
-/* DOWNLOAD EXCEL */
-
+/* DOWNLOAD RAW */
 function downloadRaw(){
-
-    if(!rawRows.length){
-        alert("पहले Excel डेटा लोड करें।");
-        return;
-    }
-
-    const ws=XLSX.utils.aoa_to_sheet([rawHeaders,...rawRows]);
-    const wb=XLSX.utils.book_new();
-
-    XLSX.utils.book_append_sheet(wb,ws,"Raw Data");
-    XLSX.writeFile(wb,"VBGRAMG_RAW_DATA.xlsx");
+ if(!rawRows.length){alert("पहले Excel डेटा लोड करें।");return;}
+ const ws=XLSX.utils.aoa_to_sheet([rawHeaders,...rawRows]);
+ const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,ws,"Raw Data");
+ XLSX.writeFile(wb,"VBGRAMG_RAW_DATA.xlsx");
 }
 
+/* DOWNLOAD SUMMARY */
 function downloadSummary(){
-
-    if(!summaryRows.length){
-        alert("पहले Excel डेटा लोड करें।");
-        return;
-    }
-
-    const ws=XLSX.utils.aoa_to_sheet([summaryHeaders,...summaryRows]);
-    const wb=XLSX.utils.book_new();
-
-    XLSX.utils.book_append_sheet(wb,ws,"Summary");
-
-    ws["!cols"]=[
-        {wch:7},{wch:25},{wch:18},{wch:25},{wch:18},{wch:22},
-        {wch:35},{wch:22},{wch:35},{wch:30},{wch:20}
-    ];
-
-    XLSX.writeFile(wb,"VBGRAMG_SUMMARY_REPORT.xlsx");
+ if(!summaryRows.length){alert("पहले Excel डेटा लोड करें।");return;}
+ const ws=XLSX.utils.aoa_to_sheet([summaryHeaders,...summaryRows]);
+ ws["!cols"]=[
+  {wch:7},{wch:25},{wch:18},{wch:25},{wch:18},{wch:22},
+  {wch:35},{wch:22},{wch:35},{wch:30},{wch:20}
+ ];
+ const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,ws,"Summary");
+ XLSX.writeFile(wb,"VBGRAMG_SUMMARY_REPORT.xlsx");
 }
 
 /* TAB CONTROL */
-
 function showTab(tab){
-    const sections={raw:"rawSection",summary:"summarySection",worklist:"workListSection",cluster:"clusterSection"};
-    const buttons={raw:"rawTabBtn",summary:"summaryTabBtn",worklist:"workListTabBtn",cluster:"clusterTabBtn"};
-    Object.keys(sections).forEach(key=>{
-        document.getElementById(sections[key]).classList.toggle("hidden",key!==tab);
-        document.getElementById(buttons[key]).classList.toggle("active",key===tab);
-    });
-    if(tab==="worklist") renderWorkList();
-    if(tab==="cluster") { buildClusterSummary(); renderClusterWise(); }
+ const sections={raw:"rawSection",summary:"summarySection",worklist:"workListSection",cluster:"clusterSection"};
+ const buttons={raw:"rawTabBtn",summary:"summaryTabBtn",worklist:"workListTabBtn",cluster:"clusterTabBtn"};
+ Object.keys(sections).forEach(key=>{
+  document.getElementById(sections[key]).classList.toggle("hidden",key!==tab);
+  document.getElementById(buttons[key]).classList.toggle("active",key===tab);
+ });
+ if(tab==="worklist")renderWorkList();
+ if(tab==="cluster"){buildClusterSummary();renderClusterWise();}
 }
 
 /* CLEAR DATA */
-
+function clearLoadedData(resetStatus=true){
+ rawHeaders=[];rawRows=[];summaryRows=[];workListRows=[];clusterSummaryRows=[];
+ selectedCluster="";selectedPanchayat="";
+ ["rawTable","summaryTable","workListTable","clusterTable","clusterPanchayatTable","panchayatWorkTable"].forEach(id=>{
+  const table=document.getElementById(id);
+  if(table){table.querySelector("thead").innerHTML="";table.querySelector("tbody").innerHTML="";}
+ });
+ document.getElementById("clusterDetailSection").classList.add("hidden");
+ document.getElementById("panchayatDetailSection").classList.add("hidden");
+ ["totalRecords","ongoingRecords","totalPanchayat","mappedPanchayat"].forEach(id=>document.getElementById(id).innerText="0");
+ if(resetStatus)document.getElementById("status").innerText="डेटा हटा दिया गया है।";
+}
 function clearData(){
-
-    if(!confirm("क्या आप पूरा लोड किया हुआ डेटा हटाना चाहते हैं?")) return;
-
-    rawHeaders=[];
-    rawRows=[];
-    summaryRows=[];
-    workListRows=[];
-    clusterSummaryRows=[];
-    selectedCluster=""; selectedPanchayat="";
-
-    document.getElementById("excelFile").value="";
-    document.querySelector("#rawTable thead").innerHTML="";
-    document.querySelector("#rawTable tbody").innerHTML="";
-    document.querySelector("#summaryTable thead").innerHTML="";
-    document.querySelector("#summaryTable tbody").innerHTML="";
-    document.querySelector("#workListTable thead").innerHTML="";
-    document.querySelector("#workListTable tbody").innerHTML="";
-    document.querySelector("#clusterTable thead").innerHTML="";
-    document.querySelector("#clusterTable tbody").innerHTML="";
-    document.getElementById("clusterDetailSection").classList.add("hidden");
-    document.getElementById("panchayatDetailSection").classList.add("hidden");
-
-    document.getElementById("totalRecords").innerText="0";
-    document.getElementById("ongoingRecords").innerText="0";
-    document.getElementById("totalPanchayat").innerText="0";
-    document.getElementById("mappedPanchayat").innerText="0";
-    document.getElementById("status").innerText="डेटा हटा दिया गया है।";
-
-    showTab("raw");
+ if(!confirm("क्या आप पूरा लोड किया हुआ डेटा हटाना चाहते हैं?"))return;
+ document.getElementById("excelFile").value="";
+ clearLoadedData(true);
+ showTab("raw");
 }
 </script>
 </body>
