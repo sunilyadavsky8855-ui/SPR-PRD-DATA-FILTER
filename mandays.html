@@ -4,36 +4,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PMAY-G TONKA WORK DASHBOARD</title>
+<title>PMAY-G TONKA Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Arial,"Noto Sans Devanagari",sans-serif}
-header{background:#123c69;color:white;padding:22px 12px;text-align:center}
+header{background:#123c69;color:white;text-align:center;padding:22px 10px}
 header h2{margin:0 0 8px}
 .container{max-width:1100px;margin:auto;padding:14px}
-.panel,.stat,.work-card{background:#fff;border-radius:12px;padding:15px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.panel,.stat,.work-card{background:white;border-radius:12px;padding:15px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{text-align:center;margin:0}
-.stat strong{display:block;color:#0755a5;font-size:26px;margin-top:8px}
+.stat strong{display:block;font-size:26px;color:#0755a5;margin-top:8px}
 input,button{font-size:15px;padding:11px;border-radius:7px}
-input{border:1px solid #cbd5e1;width:100%;margin:5px 0}
+input{width:100%;border:1px solid #cbd5e1;margin:5px 0}
 button{border:0;background:#0755a5;color:white;cursor:pointer;margin:4px}
-.secondary{background:#475569}
+button.gray{background:#475569}
+button.green{background:#16804a}
+button.red{background:#a52b2b}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:150px}
 .work-card{border-left:5px solid #16804a}
 .work-card h3{color:#0755a5;margin:0 0 12px}
 .work-card p{margin:8px 0;overflow-wrap:anywhere}
-.tag{display:inline-block;padding:5px 10px;background:#e4f3e9;color:#17633b;border-radius:20px;font-size:13px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>*{flex:1;min-width:150px}
-.status{padding:10px;background:#e8f1ff;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#e4f3e9;color:#17633b;padding:5px 10px;border-radius:20px;font-size:13px}
+.status{background:#e8f1ff;padding:11px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .small{font-size:13px;color:#64748b}
+.hidden{display:none!important}
 @media(max-width:600px){.stats{grid-template-columns:1fr}.container{padding:9px}}
-@media print{header{background:#fff;color:#000}.no-print{display:none!important}.work-card,.stat{box-shadow:none;break-inside:avoid}.container{max-width:100%}}
+@media print{
+.no-print{display:none!important}
+header{background:white;color:black}
+.panel,.stat,.work-card{box-shadow:none;break-inside:avoid}
+.container{max-width:100%}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h2>PMAY-G WORK DASHBOARD</h2>
 <div>ग्राम पंचायत TONKA | जनपद पंचायत ब्यावरा</div>
@@ -44,9 +53,9 @@ button{border:0;background:#0755a5;color:white;cursor:pointer;margin:4px}
 
 <div class="panel no-print">
 <div class="row">
-<button onclick="loadData()">↻ डेटा रिफ्रेश</button>
-<button class="secondary" onclick="downloadExcel()">Excel डाउनलोड</button>
-<button class="secondary" onclick="window.print()">प्रिंट रिपोर्ट</button>
+<button onclick="loadData()">↻ डेटा रिफ्रेश करें</button>
+<button class="gray" onclick="downloadExcel()">Excel डाउनलोड</button>
+<button class="gray" onclick="window.print()">प्रिंट रिपोर्ट</button>
 </div>
 <div id="status" class="status">डेटा लोड हो रहा है...</div>
 </div>
@@ -58,18 +67,21 @@ button{border:0;background:#0755a5;color:white;cursor:pointer;margin:4px}
 </div>
 
 <div class="panel no-print">
-<h3>कार्य खोजें और फ़िल्टर करें</h3>
-<input id="search" placeholder="Work Code / Job Card No. खोजें" oninput="render()">
-<input id="panchayatFilter" value="TONKA" placeholder="पंचायत का नाम" oninput="render()">
-<div class="small">पंचायत फ़िल्टर में TONKA डिफ़ॉल्ट है। सभी पंचायतें देखने के लिए इसे खाली करें।</div>
+<h3>कार्य खोजें और पंचायत फ़िल्टर</h3>
+<input id="search" placeholder="Work Code या Job Card No. खोजें" oninput="render()">
+<input id="panchayatFilter" value="TONKA" placeholder="पंचायत का नाम लिखें" oninput="render()">
+<div class="small">डिफ़ॉल्ट पंचायत TONKA है। सभी पंचायत देखने के लिए फ़िल्टर खाली करें।</div>
 </div>
 
 <div class="panel no-print">
-<h3>एडमिन – Excel अपलोड</h3>
-<p class="small">अपलोड करने पर Google Sheet का पुराना डेटा नए डेटा से बदल जाएगा।</p>
-<input type="password" id="adminPin" maxlength="4" placeholder="4 अंकों का एडमिन PIN">
+<h3>एडमिन – Excel से नया डेटा तैयार करें</h3>
+<p class="small">Excel अपलोड करने के बाद JSON फाइल डाउनलोड होगी। उसे GitHub में data.json की जगह अपलोड करना होगा।</p>
+<input type="password" id="adminPin" maxlength="4" placeholder="एडमिन PIN (डिफ़ॉल्ट 5678)">
 <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
-<button onclick="uploadExcel()">Excel अपलोड और सेव करें</button>
+<button class="green" onclick="uploadExcel()">Excel पढ़ें और JSON बनाएँ</button>
+<button class="gray" onclick="document.getElementById('jsonFile').click()">JSON फाइल से डेटा लोड करें</button>
+<input type="file" id="jsonFile" accept=".json" class="hidden" onchange="importJSON(event)">
+<div class="small">PIN केवल सामान्य रोकथाम है, यह सुरक्षित सर्वर-आधारित लॉगिन नहीं है।</div>
 </div>
 
 <div id="workList"></div>
@@ -77,69 +89,105 @@ button{border:0;background:#0755a5;color:white;cursor:pointer;margin:4px}
 </div>
 
 <script>
-/* =================================================
-   GOOGLE APPS SCRIPT WEB APP URL
-   यहां अपना Web App URL डालें
-================================================= */
-const API_URL = "WEB_APP_URL_HERE";
+/* ==========================================
+   SETTINGS
+========================================== */
 
-/* =================================================
-   DATA
-================================================= */
+// GitHub Pages पर इसी फोल्डर की data.json फाइल पढ़ी जाएगी।
+const DATA_FILE = "./data.json";
+
+// अपनी जरूरत के अनुसार PIN बदलें।
+const ADMIN_PIN = "5678";
+
 let allRecords = [];
 
-function status(message){
+/* ==========================================
+   STATUS
+========================================== */
+
+function setStatus(message){
   document.getElementById("status").textContent=message;
 }
 
-function loadData(){
-  if(API_URL.includes("WEB_APP_URL_HERE")){
-    status("पहले API_URL में Google Apps Script Web App URL डालें।");
-    return;
+/* ==========================================
+   LOAD SHARED JSON
+========================================== */
+
+async function loadData(){
+  setStatus("GitHub से साझा डेटा लोड हो रहा है...");
+
+  try{
+    const response=await fetch(DATA_FILE+"?t="+Date.now(),{
+      cache:"no-store"
+    });
+
+    if(!response.ok){
+      throw new Error("data.json फाइल नहीं मिली। GitHub पर फाइल अपलोड करें।");
+    }
+
+    const data=await response.json();
+
+    if(!data || !Array.isArray(data.records)){
+      throw new Error("data.json का फॉर्मेट सही नहीं है।");
+    }
+
+    allRecords=cleanRecords(data.records);
+
+    setStatus("डेटा सफलतापूर्वक लोड हुआ। कुल कार्य: "+allRecords.length);
+    render();
+
+  }catch(error){
+    allRecords=[];
+    render();
+    setStatus("डेटा लोड नहीं हुआ: "+error.message);
   }
-
-  status("ऑनलाइन डेटा लोड हो रहा है...");
-
-  const old=document.getElementById("jsonLoader");
-  if(old) old.remove();
-
-  const script=document.createElement("script");
-  script.id="jsonLoader";
-  script.src=API_URL+"?callback=receiveData&t="+Date.now();
-  script.onerror=()=>status("डेटा लोड नहीं हुआ। Web App URL और Deployment जाँचें।");
-  document.body.appendChild(script);
 }
 
-function receiveData(data){
-  if(!data || !data.success){
-    status("सर्वर से डेटा प्राप्त नहीं हुआ।");
-    return;
-  }
+/* ==========================================
+   CLEAN JSON RECORDS
+========================================== */
 
-  allRecords=Array.isArray(data.records)?data.records:[];
-  status("डेटा सफलतापूर्वक लोड हुआ। कुल रिकॉर्ड: "+allRecords.length);
-  render();
+function cleanRecords(records){
+  const unique=new Map();
+
+  records.forEach(r=>{
+    const code=String(r.workCode||"").trim();
+    if(!code || unique.has(code)) return;
+
+    unique.set(code,{
+      panchayat:String(r.panchayat||"").trim(),
+      workCode:code,
+      jcn:String(r.jcn||"").trim(),
+      mandays:Number(r.mandays)||0
+    });
+  });
+
+  return Array.from(unique.values());
 }
 
-/* =================================================
-   DASHBOARD RENDER
-================================================= */
+/* ==========================================
+   DASHBOARD
+========================================== */
+
 function render(){
-  const q=document.getElementById("search").value.trim().toLowerCase();
+  const query=document.getElementById("search").value.trim().toLowerCase();
   const gp=document.getElementById("panchayatFilter").value.trim().toLowerCase();
 
   const filtered=allRecords.filter(r=>{
-    const p=String(r.panchayat||"").toLowerCase();
-    const code=String(r.workCode||"").toLowerCase();
-    const jcn=String(r.jcn||"").toLowerCase();
+    const p=String(r.panchayat).toLowerCase();
+    const code=String(r.workCode).toLowerCase();
+    const jcn=String(r.jcn).toLowerCase();
 
     return (!gp || p.includes(gp)) &&
-           (!q || code.includes(q) || jcn.includes(q));
+           (!query || code.includes(query) || jcn.includes(query));
   });
 
-  document.getElementById("totalWorks").textContent=filtered.length;
+  document.getElementById("totalWorks").textContent=
+    filtered.length.toLocaleString("en-IN");
+
   document.getElementById("totalDays").textContent=
-    filtered.reduce((sum,r)=>sum+(Number(r.mandays)||0),0).toLocaleString("en-IN");
+    filtered.reduce((sum,r)=>sum+(Number(r.mandays)||0),0)
+    .toLocaleString("en-IN");
 
   document.getElementById("totalGP").textContent=
     new Set(filtered.map(r=>r.panchayat).filter(Boolean)).size;
@@ -148,10 +196,14 @@ function render(){
   list.innerHTML="";
 
   if(!filtered.length){
-    list.textContent="कोई रिकॉर्ड नहीं मिला।";
+    const empty=document.createElement("div");
+    empty.className="panel";
+    empty.textContent="कोई रिकॉर्ड नहीं मिला।";
+    list.appendChild(empty);
     return;
   }
 
+  // प्रत्येक Work Code का कार्ड अलग और एक के नीचे एक।
   filtered.forEach((r,index)=>{
     const card=document.createElement("div");
     card.className="work-card";
@@ -185,36 +237,37 @@ function render(){
   });
 }
 
-/* =================================================
-   EXCEL HEADER DETECTION
-================================================= */
+/* ==========================================
+   FIND EXCEL HEADER
+========================================== */
+
 function findHeader(rows){
-  for(let i=0;i<Math.min(rows.length,40);i++){
-    const cells=rows[i].map(v=>String(v||"").trim().toLowerCase());
-    const gp=cells.indexOf("panchayat name");
-    const code=cells.indexOf("work code");
+  for(let i=0;i<Math.min(rows.length,50);i++){
+    const headers=rows[i].map(v=>
+      String(v||"").trim().toLowerCase().replace(/\s+/g," ")
+    );
+
+    const gp=headers.findIndex(v=>v==="panchayat name");
+    const code=headers.findIndex(v=>v==="work code");
 
     if(gp>=0 && code>=0){
-      return {row:i,headers:cells};
+      return {row:i,headers:headers};
     }
   }
+
   return null;
 }
 
-/* =================================================
-   EXCEL UPLOAD
-================================================= */
+/* ==========================================
+   EXCEL UPLOAD AND CONVERT TO JSON
+========================================== */
+
 function uploadExcel(){
   const pin=document.getElementById("adminPin").value.trim();
   const file=document.getElementById("excelFile").files[0];
 
-  if(API_URL.includes("WEB_APP_URL_HERE")){
-    alert("पहले API_URL सेट करें।");
-    return;
-  }
-
-  if(!/^\d{4}$/.test(pin)){
-    alert("कृपया 4 अंकों का एडमिन PIN डालें।");
+  if(pin!==ADMIN_PIN){
+    alert("एडमिन PIN गलत है।");
     return;
   }
 
@@ -223,32 +276,45 @@ function uploadExcel(){
     return;
   }
 
-  status("Excel पढ़ी जा रही है...");
+  setStatus("Excel फाइल पढ़ी जा रही है...");
 
   const reader=new FileReader();
 
   reader.onload=function(event){
     try{
-      const wb=XLSX.read(event.target.result,{type:"array"});
-      const ws=wb.Sheets[wb.SheetNames[0]];
-      const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:""});
+      const workbook=XLSX.read(event.target.result,{type:"array"});
+      const sheet=workbook.Sheets[workbook.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(sheet,{
+        header:1,
+        defval:""
+      });
+
       const found=findHeader(rows);
 
-      if(!found) throw new Error("Panchayat Name और Work Code हेडर नहीं मिले।");
+      if(!found){
+        throw new Error("Panchayat Name और Work Code वाले हेडर नहीं मिले।");
+      }
 
       const headers=found.headers;
-      const findCol=(text)=>headers.findIndex(h=>h===text.toLowerCase());
 
-      const gpCol=findCol("panchayat name");
-      const codeCol=findCol("work code");
-      const nameCol=findCol("work name");
-      const typeCol=findCol("work type");
+      const findExact=name=>headers.findIndex(h=>h===name);
+      const findContains=name=>headers.findIndex(h=>h.includes(name));
 
-      const jcnCol=headers.findIndex(h=>h.includes("individual beneficiary jcn"));
-      const daysCol=headers.findIndex(h=>h.includes("mandays generated in current fin year"));
+      const gpCol=findExact("panchayat name");
+      const codeCol=findExact("work code");
+      const nameCol=findExact("work name");
+
+      // Work Type के दोनों संभावित कॉलमों को जाँचें।
+      const typeCols=headers
+        .map((h,i)=>({h,i}))
+        .filter(x=>x.h==="work type" || x.h.includes("work type"))
+        .map(x=>x.i);
+
+      const jcnCol=findContains("individual beneficiary jcn");
+      const daysCol=findContains("mandays generated in current fin year");
 
       if(gpCol<0 || codeCol<0 || nameCol<0){
-        throw new Error("Panchayat, Work Code या Work Name कॉलम नहीं मिला।");
+        throw new Error("Panchayat Name / Work Code / Work Name कॉलम नहीं मिले।");
       }
 
       if(daysCol<0){
@@ -259,96 +325,162 @@ function uploadExcel(){
 
       for(let i=found.row+1;i<rows.length;i++){
         const r=rows[i];
-        const workName=String(r[nameCol]||"");
-        const workType=typeCol>=0?String(r[typeCol]||""):"";
 
-        const pmay=
-          workName.toLowerCase().includes("construction of pmay-g house for individuals") ||
-          workType.toLowerCase().includes("constr of pmay-g house for individuals");
+        const workName=String(r[nameCol]||"").toLowerCase();
 
-        if(!pmay) continue;
+        const workTypes=typeCols.map(c=>String(r[c]||"").toLowerCase());
 
-        const workCode=String(r[codeCol]||"").trim();
-        if(!workCode || unique.has(workCode)) continue;
+        const isPMAY=
+          workName.includes("construction of pmay-g house for individuals") ||
+          workTypes.some(t=>t.includes("constr of pmay-g house for individuals"));
 
-        unique.set(workCode,{
+        if(!isPMAY) continue;
+
+        const code=String(r[codeCol]||"").trim();
+        if(!code || unique.has(code)) continue;
+
+        let jcn="";
+
+        if(jcnCol>=0){
+          jcn=String(r[jcnCol]||"").trim();
+        }
+
+        // यदि JCN कॉलम में मान नहीं मिला तो पंक्ति में MP- से शुरू
+        // होने वाला Job Card No. खोजें।
+        if(!jcn){
+          const foundJcn=r.find(v=>
+            /^MP-/i.test(String(v||"").trim())
+          );
+          if(foundJcn) jcn=String(foundJcn).trim();
+        }
+
+        const rawDays=String(r[daysCol]||"")
+          .replace(/,/g,"")
+          .trim();
+
+        unique.set(code,{
           panchayat:String(r[gpCol]||"").trim(),
-          workCode:workCode,
-          jcn:jcnCol>=0?String(r[jcnCol]||"").trim():"",
-          mandays:Number(String(r[daysCol]||0).replace(/,/g,""))||0
+          workCode:code,
+          jcn:jcn,
+          mandays:Number(rawDays)||0
         });
       }
 
       const records=Array.from(unique.values());
 
       if(!records.length){
-        throw new Error("Excel में PMAY-G का कोई रिकॉर्ड नहीं मिला।");
+        throw new Error("इस Excel में PMAY-G कार्य नहीं मिले।");
       }
 
-      if(!confirm("कुल "+records.length+" PMAY-G कार्य मिले हैं। क्या इन्हें ऑनलाइन सेव करना है?")){
-        status("अपलोड रद्द किया गया।");
+      if(!confirm(
+        "कुल "+records.length+" PMAY-G कार्य मिले हैं।\n"+
+        "क्या JSON फाइल बनानी है?"
+      )){
+        setStatus("अपलोड प्रक्रिया रद्द की गई।");
         return;
       }
 
-      sendToServer(pin,records);
+      allRecords=records;
+      render();
+
+      const json={
+        title:"PMAY-G TONKA Dashboard",
+        updated:new Date().toISOString(),
+        totalRecords:records.length,
+        records:records
+      };
+
+      downloadJSON(json);
+
+      setStatus(
+        "JSON फाइल तैयार हो गई। अब इसे GitHub पर data.json नाम से अपलोड करें।"
+      );
+
+      alert(
+        "JSON फाइल डाउनलोड हो गई है।\n\n"+
+        "GitHub में पुरानी data.json की जगह इस नई फाइल को अपलोड करें।"
+      );
 
     }catch(error){
-      status("त्रुटि: "+error.message);
+      setStatus("त्रुटि: "+error.message);
       alert(error.message);
     }
   };
 
-  reader.onerror=()=>status("Excel फाइल पढ़ने में समस्या हुई।");
+  reader.onerror=()=>{
+    setStatus("Excel फाइल पढ़ने में समस्या हुई।");
+  };
+
   reader.readAsArrayBuffer(file);
 }
 
-/* =================================================
-   SAVE TO GOOGLE SHEET
-================================================= */
-function sendToServer(pin,records){
-  status("Google Sheet पर डेटा सेव किया जा रहा है...");
+/* ==========================================
+   DOWNLOAD JSON
+========================================== */
 
-  let frame=document.getElementById("uploadFrame");
+function downloadJSON(data){
+  const blob=new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
 
-  if(!frame){
-    frame=document.createElement("iframe");
-    frame.name="uploadFrame";
-    frame.id="uploadFrame";
-    frame.style.display="none";
-    document.body.appendChild(frame);
-  }
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
 
-  const form=document.createElement("form");
-  form.method="POST";
-  form.action=API_URL;
-  form.target="uploadFrame";
-  form.style.display="none";
+  a.href=url;
+  a.download="data.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 
-  const pinField=document.createElement("input");
-  pinField.name="pin";
-  pinField.value=pin;
-  form.appendChild(pinField);
-
-  const payload=document.createElement("textarea");
-  payload.name="payload";
-  payload.value=JSON.stringify({records:records});
-  form.appendChild(payload);
-
-  document.body.appendChild(form);
-  form.submit();
-  form.remove();
-
-  status("अपलोड अनुरोध भेज दिया गया है। कुछ सेकंड बाद डेटा रिफ्रेश करें।");
-
-  setTimeout(loadData,6000);
+  URL.revokeObjectURL(url);
 }
 
-/* =================================================
-   EXCEL DOWNLOAD
-================================================= */
+/* ==========================================
+   IMPORT JSON
+========================================== */
+
+function importJSON(event){
+  const pin=document.getElementById("adminPin").value.trim();
+
+  if(pin!==ADMIN_PIN){
+    alert("एडमिन PIN गलत है।");
+    event.target.value="";
+    return;
+  }
+
+  const file=event.target.files[0];
+  if(!file) return;
+
+  const reader=new FileReader();
+
+  reader.onload=function(e){
+    try{
+      const data=JSON.parse(e.target.result);
+
+      if(!Array.isArray(data.records)){
+        throw new Error("JSON में records उपलब्ध नहीं हैं।");
+      }
+
+      allRecords=cleanRecords(data.records);
+      render();
+      setStatus("JSON से "+allRecords.length+" रिकॉर्ड लोड हुए।");
+    }catch(error){
+      alert("JSON त्रुटि: "+error.message);
+    }
+  };
+
+  reader.readAsText(file);
+  event.target.value="";
+}
+
+/* ==========================================
+   DOWNLOAD EXCEL
+========================================== */
+
 function downloadExcel(){
   if(!allRecords.length){
-    alert("डाउनलोड के लिए डेटा उपलब्ध नहीं है।");
+    alert("डेटा उपलब्ध नहीं है।");
     return;
   }
 
@@ -363,12 +495,14 @@ function downloadExcel(){
   const wb=XLSX.utils.book_new();
 
   XLSX.utils.book_append_sheet(wb,ws,"PMAY TONKA");
+
   XLSX.writeFile(wb,"PMAY_TONKA_Dashboard.xlsx");
 }
 
-/* =================================================
+/* ==========================================
    START
-================================================= */
+========================================== */
+
 loadData();
 </script>
 </body>
