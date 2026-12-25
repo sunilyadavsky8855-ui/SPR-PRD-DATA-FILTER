@@ -4,543 +4,325 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panchayat Sahayak DESK</title>
+<title>पंचायत सहायक DESK</title>
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
- font-family:"Noto Sans Devanagari","Mangal","Segoe UI",sans-serif;
+* {
+    box-sizing: border-box;
 }
 
-body{
- background:#eef2f7;
- color:#172033;
- padding-bottom:65px;
+body {
+    margin: 0;
+    font-family: Arial, "Noto Sans Devanagari", sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
 }
 
-.header{
- background:linear-gradient(120deg,#102a56,#1d4ed8,#2563eb);
- color:white;
- padding:22px 12px;
- text-align:center;
- border-radius:0 0 25px 25px;
- box-shadow:0 5px 18px #1e3a8a33;
+header {
+    background: #166534;
+    color: white;
+    text-align: center;
+    padding: 18px 10px;
 }
 
-.header h1{
- font-size:25px;
- margin-bottom:7px;
+header h2 {
+    margin: 0 0 8px;
+    font-size: 25px;
 }
 
-.header p{
- font-size:13px;
+header p {
+    margin: 0;
+    font-size: 14px;
 }
 
-.tabs{
- display:flex;
- overflow-x:auto;
- gap:8px;
- padding:12px 10px;
- background:#fff;
- position:sticky;
- top:0;
- z-index:10;
- box-shadow:0 3px 8px #0000000c;
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: white;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #ddd;
 }
 
-.tab-btn{
- white-space:nowrap;
- padding:10px 17px;
- border-radius:22px;
- border:1px solid #bfdbfe;
- background:#eff6ff;
- color:#1e3a8a;
- font-weight:700;
- cursor:pointer;
+.tab-btn {
+    flex: 0 0 auto;
+    padding: 11px 17px;
+    border: 1px solid #166534;
+    border-radius: 7px;
+    background: #f0fdf4;
+    color: #166534;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
-.tab-btn.active{
- background:#1e3a8a;
- color:#fff;
+.tab-btn.active {
+    background: #166534;
+    color: white;
 }
 
-.container{
- padding:14px;
- max-width:1500px;
- margin:auto;
+.main {
+    padding: 15px;
+    padding-bottom: 85px;
 }
 
-.card{
- background:#fff;
- border-radius:17px;
- padding:16px;
- margin-bottom:15px;
- display:none;
- box-shadow:0 4px 18px #0f172a0c;
+.website-box {
+    display: none;
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 65vh;
+    box-shadow: 0 2px 8px #00000012;
 }
 
-.card.active{
- display:block;
+.website-box.active {
+    display: block;
 }
 
-.section-title{
- font-size:19px;
- color:#14532d;
- border-left:5px solid #16a34a;
- padding:5px 0 5px 11px;
- margin-bottom:12px;
+.website-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
 }
 
-.settings{
- background:#f8fafc;
- border:1px solid #cbd5e1;
- border-radius:12px;
- padding:14px;
- margin-bottom:12px;
+.website-title h3 {
+    margin: 0;
+    color: #166534;
+    font-size: 17px;
 }
 
-.settings label{
- display:block;
- font-size:13px;
- font-weight:bold;
- margin-top:10px;
+.open-link {
+    display: inline-block;
+    padding: 8px 13px;
+    background: #166534;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
 }
 
-.settings input{
- width:100%;
- padding:11px;
- margin-top:5px;
- border:1px solid #cbd5e1;
- border-radius:8px;
- font-size:14px;
+iframe {
+    width: 100%;
+    height: 72vh;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
 }
 
-.action-row{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:12px;
+.empty-message {
+    text-align: center;
+    padding: 60px 15px;
+    color: #64748b;
+    font-size: 16px;
 }
 
-.btn{
- padding:10px 15px;
- background:#2563eb;
- color:white;
- border-radius:9px;
- border:none;
- cursor:pointer;
- font-weight:bold;
+.counter {
+    text-align: center;
+    padding: 12px;
+    margin-bottom: 60px;
 }
 
-.btn-green{
- background:#15803d;
+.counter img {
+    height: 25px;
 }
 
-.btn-orange{
- background:#d97706;
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #166534;
+    color: white;
+    text-align: center;
+    padding: 13px 5px;
+    font-size: 14px;
+    z-index: 20;
 }
 
-.btn-dark{
- background:#172554;
-}
+@media(max-width:600px) {
+    header h2 {
+        font-size: 21px;
+    }
 
-.website-frame{
- width:100%;
- height:75vh;
- min-height:450px;
- border:1px solid #cbd5e1;
- border-radius:12px;
- background:white;
-}
+    .main {
+        padding: 8px;
+    }
 
-.empty{
- padding:35px 10px;
- text-align:center;
- color:#64748b;
- background:#f8fafc;
- border-radius:12px;
-}
-
-.visit{
- text-align:center;
- background:#1e3a8a;
- color:#fff;
- padding:10px;
- font-weight:bold;
-}
-
-.visit img{
- vertical-align:middle;
-}
-
-.footer{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- text-align:center;
- font-weight:bold;
- color:#fff;
- background:#172554;
- padding:12px;
- z-index:9999;
- font-size:13px;
-}
-
-@media(max-width:520px){
- .header h1{font-size:21px}
- .container{padding:9px}
- .card{padding:12px}
- .website-frame{height:70vh;min-height:400px}
+    iframe {
+        height: 70vh;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-<div class="header">
- <h1>🌾 पंचायत सहायक DESK</h1>
- <p>SUNIL KUMAR YADAV | GP NIWANIYA | 9755194687</p>
-</div>
+<header>
+    <h2>🌾 पंचायत सहायक DESK</h2>
+    <p>SUNIL KUMAR YADAV | GP NIWANIYA | 9755194687</p>
+</header>
 
-<!-- 10 WEBSITE TABS -->
+<!-- सभी 10 टैब के नाम और लिंक नीचे बदल सकते हैं -->
 <div class="tabs" id="tabs"></div>
 
-<!-- WEBSITE CONTENT -->
-<div class="container" id="websiteContainer"></div>
+<div class="main" id="websiteContainer"></div>
 
 <!-- VISIT COUNTER -->
-<div class="visit">
- 👁️ इस साइट को देखा गया :
- <img
- src="https://hits.sh/sunilyadavsky8855-ui.github.io/SPR-PRD-DATA-FILTER.svg?style=flat&label=VISIT&color=green"
- alt="Visit Counter">
- बार
+<div class="counter">
+    <img
+      src="https://hits.sh/sunilyadavsky8855-ui.github.io/SPR-PRD-DATA-FILTER.svg?style=flat&label=VISIT&color=green"
+      alt="VISIT COUNTER">
 </div>
 
-<!-- FOOTER -->
-<div class="footer">
- 🌾 सुनील कुमार यादव, GP निवानिया | 9755194687
-</div>
+<footer>
+    🌾 सुनील कुमार यादव, GP निवानिया | 9755194687
+</footer>
 
 <script>
 
-// =====================================
-// 10 TAB DEFAULT SETTINGS
-// =====================================
+/* ==========================================
+   TAB NAME और WEBSITE LINK यहीं बदलें
+   GitHub में इसी HTML फाइल को Edit करके
+   नाम और URL बदल सकते हैं।
+========================================== */
 
-const STORAGE_KEY = "PANCHAYAT_DESK_10_TABS";
+const sites = [
 
-const defaultTabs = [
- {
-  name:"समग्र और पंचायत दर्पण सूची जॉचे",
-  url:"https://sunilyadavsky8855-ui.github.io/SPR-PRD-DATA-FILTER/biaora.html"
- },
- {
-  name:"जाबकार्ड रिजन दर्ज करे",
-  url:"https://sunilyadavsky8855-ui.github.io/SPR-PRD-DATA-FILTER/approve.html"
- },
- {name:"ब्यावरा डैशबोर्ड",url:""},
- {name:"जानकारी दर्ज",url:""},
- {name:"नई वेबसाइट 5",url:""},
- {name:"नई वेबसाइट 6",url:""},
- {name:"नई वेबसाइट 7",url:""},
- {name:"नई वेबसाइट 8",url:""},
- {name:"नई वेबसाइट 9",url:""},
- {name:"नई वेबसाइट 10",url:""}
+    // TAB 1
+    {
+        name: "समग्र और पंचायत दर्पण सूची जॉचे",
+        url: "https://sunilyadavsky8855-ui.github.io/SPR-PRD-DATA-FILTER/biaora.html"
+    },
+
+    // TAB 2
+    {
+        name: "जाबकार्ड रिजन दर्ज करे",
+        url: "https://sunilyadavsky8855-ui.github.io/SPR-PRD-DATA-FILTER/approve.html"
+    },
+
+    // TAB 3
+    {
+        name: "नई वेबसाइट 3",
+        url: ""
+    },
+
+    // TAB 4
+    {
+        name: "नई वेबसाइट 4",
+        url: ""
+    },
+
+    // TAB 5
+    {
+        name: "नई वेबसाइट 5",
+        url: ""
+    },
+
+    // TAB 6
+    {
+        name: "नई वेबसाइट 6",
+        url: ""
+    },
+
+    // TAB 7
+    {
+        name: "नई वेबसाइट 7",
+        url: ""
+    },
+
+    // TAB 8
+    {
+        name: "नई वेबसाइट 8",
+        url: ""
+    },
+
+    // TAB 9
+    {
+        name: "नई वेबसाइट 9",
+        url: ""
+    },
+
+    // TAB 10
+    {
+        name: "नई वेबसाइट 10",
+        url: ""
+    }
+
 ];
 
-let tabSettings = [];
-let activeTab = 0;
+/* ==========================================
+   नीचे का कोड अपने आप 10 टैब बनाएगा।
+   इसमें बदलाव करने की जरूरत नहीं है।
+========================================== */
 
-try{
- const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+const tabs = document.getElementById("tabs");
+const container = document.getElementById("websiteContainer");
 
- if(Array.isArray(saved) && saved.length === 10){
-  tabSettings = saved;
- }else{
-  tabSettings = defaultTabs.map(t=>({...t}));
- }
+sites.forEach((site, index) => {
 
-}catch(e){
- tabSettings = defaultTabs.map(t=>({...t}));
-}
+    const button = document.createElement("button");
+    button.className = "tab-btn" + (index === 0 ? " active" : "");
+    button.textContent = site.name;
 
-// =====================================
-// CREATE 10 TABS
-// =====================================
+    button.addEventListener("click", () => {
+        openTab(index);
+    });
 
-function createTabs(){
+    tabs.appendChild(button);
 
- const tabs = document.getElementById("tabs");
- const container = document.getElementById("websiteContainer");
+    const box = document.createElement("div");
+    box.className = "website-box" + (index === 0 ? " active" : "");
+    box.id = "website-" + index;
 
- tabs.innerHTML = "";
- container.innerHTML = "";
+    if (site.url && site.url.trim() !== "") {
 
- tabSettings.forEach((tab,index)=>{
+        box.innerHTML = `
+            <div class="website-title">
+                <h3></h3>
+                <a class="open-link" target="_blank" rel="noopener">
+                    नए टैब में खोलें ↗
+                </a>
+            </div>
+            <iframe title="Website"></iframe>
+        `;
 
-  const button = document.createElement("button");
+        box.querySelector("h3").textContent = site.name;
+        box.querySelector("a").href = site.url;
+        box.querySelector("iframe").src = site.url;
 
-  button.className = "tab-btn";
-  button.textContent = tab.name || "नई वेबसाइट "+(index+1);
+    } else {
 
-  button.onclick = ()=>openTab(index);
+        box.innerHTML = `
+            <div class="empty-message">
+                <h3>यह टैब अभी खाली है</h3>
+                <p>GitHub HTML फाइल में इस टैब का नाम और लिंक डालें।</p>
+            </div>
+        `;
 
-  tabs.appendChild(button);
+    }
 
-  const card = document.createElement("div");
+    container.appendChild(box);
 
-  card.className = "card";
-  card.id = "site"+(index+1);
+});
 
-  card.innerHTML = `
-   <h2 class="section-title" id="heading${index}">
-    ${escapeHTML(tab.name)}
-   </h2>
+function openTab(index) {
 
-   <div class="settings">
+    document.querySelectorAll(".tab-btn").forEach((button, i) => {
+        button.classList.toggle("active", i === index);
+    });
 
-    <b>⚙️ TAB ${index+1} सेटिंग</b>
-
-    <label>वेबसाइट का नाम</label>
-    <input
-     type="text"
-     id="name${index}"
-     placeholder="वेबसाइट का नाम लिखें">
-
-    <label>वेबसाइट लिंक (URL)</label>
-    <input
-     type="url"
-     id="url${index}"
-     placeholder="https://example.com">
-
-    <div class="action-row">
-
-     <button class="btn btn-green"
-      onclick="saveTab(${index})">
-      💾 नाम और लिंक सेव करें
-     </button>
-
-     <button class="btn btn-dark"
-      onclick="loadWebsite(${index})">
-      🌐 वेबसाइट खोलें
-     </button>
-
-     <button class="btn btn-orange"
-      onclick="openNewTab(${index})">
-      नए TAB में खोलें
-     </button>
-
-    </div>
-   </div>
-
-   <div id="content${index}" class="empty">
-    वेबसाइट का लिंक जोड़ें।
-   </div>
-  `;
-
-  container.appendChild(card);
-
-  document.getElementById("name"+index).value = tab.name || "";
-  document.getElementById("url"+index).value = tab.url || "";
-
- });
-
- openTab(0);
-}
-
-// =====================================
-// ESCAPE HTML
-// =====================================
-
-function escapeHTML(value){
-
- return String(value || "").replace(/[&<>"']/g,ch=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[ch]));
+    document.querySelectorAll(".website-box").forEach((box, i) => {
+        box.classList.toggle("active", i === index);
+    });
 
 }
-
-// =====================================
-// OPEN TAB
-// =====================================
-
-function openTab(index){
-
- activeTab = index;
-
- document.querySelectorAll(".card").forEach(card=>{
-  card.classList.remove("active");
- });
-
- document.querySelectorAll(".tab-btn").forEach(btn=>{
-  btn.classList.remove("active");
- });
-
- document.getElementById("site"+(index+1)).classList.add("active");
-
- document.querySelectorAll(".tab-btn")[index].classList.add("active");
-
-}
-
-// =====================================
-// VALIDATE URL
-// =====================================
-
-function validURL(url){
-
- try{
-  const parsed = new URL(url);
-
-  return parsed.protocol === "https:" ||
-         parsed.protocol === "http:";
-
- }catch(e){
-  return false;
- }
-
-}
-
-// =====================================
-// SAVE TAB NAME AND LINK
-// =====================================
-
-function saveTab(index){
-
- const name = document.getElementById("name"+index).value.trim();
-
- const url = document.getElementById("url"+index).value.trim();
-
- if(!name){
-  alert("कृपया TAB का नाम लिखें।");
-  return;
- }
-
- if(url && !validURL(url)){
-  alert("कृपया सही वेबसाइट लिंक डालें।");
-  return;
- }
-
- tabSettings[index] = {
-  name:name,
-  url:url
- };
-
- try{
-
-  localStorage.setItem(
-   STORAGE_KEY,
-   JSON.stringify(tabSettings)
-  );
-
- }catch(e){
-
-  alert("सेटिंग सेव नहीं हो पाई।");
-  return;
-
- }
-
- createTabs();
- openTab(index);
-
- alert("TAB "+(index+1)+" की सेटिंग सेव हो गई।");
-
-}
-
-// =====================================
-// LOAD WEBSITE INSIDE TAB
-// =====================================
-
-function loadWebsite(index){
-
- const url = document.getElementById("url"+index).value.trim();
-
- if(!url){
-  alert("पहले वेबसाइट का URL डालें।");
-  return;
- }
-
- if(!validURL(url)){
-  alert("सही वेबसाइट URL डालें।");
-  return;
- }
-
- const name = document.getElementById("name"+index).value.trim();
-
- tabSettings[index] = {
-  name:name || "नई वेबसाइट "+(index+1),
-  url:url
- };
-
- localStorage.setItem(
-  STORAGE_KEY,
-  JSON.stringify(tabSettings)
- );
-
- createTabs();
- openTab(index);
-
- showWebsite(index,url);
-
-}
-
-// =====================================
-// SHOW WEBSITE
-// =====================================
-
-function showWebsite(index,url){
-
- const content = document.getElementById("content"+index);
-
- content.innerHTML = "";
-
- const frame = document.createElement("iframe");
-
- frame.className = "website-frame";
- frame.src = url;
- frame.title = tabSettings[index].name;
- frame.loading = "lazy";
- frame.setAttribute("allowfullscreen","");
-
- content.appendChild(frame);
-
-}
-
-// =====================================
-// OPEN WEBSITE IN NEW BROWSER TAB
-// =====================================
-
-function openNewTab(index){
-
- const url = document.getElementById("url"+index).value.trim();
-
- if(!url){
-  alert("पहले वेबसाइट का URL डालें।");
-  return;
- }
-
- if(!validURL(url)){
-  alert("सही वेबसाइट URL डालें।");
-  return;
- }
-
- window.open(url,"_blank","noopener");
-
-}
-
-// =====================================
-// INITIAL LOAD
-// =====================================
-
-createTabs();
 
 </script>
 
