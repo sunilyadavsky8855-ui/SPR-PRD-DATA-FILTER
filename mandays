@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VB-G RAM G PM Awas Data Collector</title>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ background:#f1f5f9;color:#172033;
+}
+header{
+ background:#123b68;color:white;padding:20px;
+ text-align:center;
+}
+header h2{margin:0 0 8px}
+header p{margin:0;color:#dbeafe}
+.container{max-width:1450px;margin:20px auto;padding:12px}
+.card{
+ background:white;border-radius:12px;padding:18px;
+ margin-bottom:16px;box-shadow:0 2px 8px #00000012;
+}
+h3{margin-top:0;color:#174a7e}
+button{
+ border:0;border-radius:6px;padding:11px 17px;
+ margin:4px;cursor:pointer;font-weight:bold;
+ background:#1769aa;color:white;
+}
+button:hover{opacity:.85}
+.green{background:#16834a}
+.orange{background:#d97706}
+.red{background:#c0392b}
+.gray{background:#475569}
+input[type=file]{padding:12px;width:100%;border:1px dashed #888}
+textarea{
+ width:100%;min-height:130px;padding:12px;
+ border:1px solid #bbb;border-radius:7px;
+ font-family:Arial;font-size:13px;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:12px;margin-bottom:16px;
+}
+.stat{
+ background:white;padding:17px;border-radius:10px;
+ border-left:5px solid #1769aa;
+}
+.stat strong{display:block;font-size:25px;color:#174a7e}
+.stat span{font-size:13px;color:#555}
+.table-wrap{overflow:auto;max-height:600px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{
+ background:#174a7e;color:white;position:sticky;top:0;
+ padding:11px 9px;
+}
+td{padding:9px;border-bottom:1px solid #ddd;text-align:left}
+tr:nth-child(even){background:#f1f6fb}
+tr:hover{background:#e0efff}
+.note{font-size:13px;color:#555;line-height:1.7}
+.status{padding:10px;background:#e8f3ff;border-radius:7px;margin-top:10px}
+.search{width:100%;padding:11px;border:1px solid #aaa;border-radius:6px}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:600px){
+ header h2{font-size:19px}
+ .container{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>VB-G RAM G – PM AWAS DATA COLLECTOR</h2>
+<p>Janpad Panchayat Biaora | District Rajgarh | Madhya Pradesh</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>1. डेटा अपलोड करें</h3>
+<p class="note">
+सरकारी VB-G RAM G वेबसाइट से ब्यावरा ब्लॉक का Excel या CSV डेटा डाउनलोड करके यहाँ अपलोड करें।
+सभी पंचायतों का डेटा एक ही मास्टर टेबल में जुड़ जाएगा।
+</p>
+
+<input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+
+<button onclick="processFile()">UPLOAD & COLLECT DATA</button>
+
+<hr>
+
+<h3>2. Copy किया हुआ डेटा Paste करें</h3>
+<textarea id="pasteData" placeholder="वेबसाइट की पूरी टेबल Copy करके यहाँ Paste करें..."></textarea>
+
+<button class="green" onclick="processPaste()">PASTE DATA COLLECT</button>
+<button class="gray" onclick="document.getElementById('pasteData').value=''">CLEAR PASTE BOX</button>
+
+<div id="status" class="status">डेटा अपलोड करने की प्रतीक्षा है।</div>
+</div>
+
+<div class="stats">
+<div class="stat">
+<strong id="totalRecords">0</strong>
+<span>कुल Work Records</span>
+</div>
+<div class="stat">
+<strong id="totalPanchayat">0</strong>
+<span>कुल पंचायतें</span>
+</div>
+<div class="stat">
+<strong id="totalAwas">0</strong>
+<span>PM Awas ID</span>
+</div>
+<div class="stat">
+<strong id="totalMandays">0</strong>
+<span>कुल Mandays Generated</span>
+</div>
+</div>
+
+<div class="card">
+<h3>3. Master Data Table</h3>
+
+<input class="search" id="searchBox"
+placeholder="Panchayat / Work Code / PM Awas ID / Jobcard खोजें..."
+oninput="renderTable()">
+
+<br><br>
+
+<button class="green" onclick="downloadExcel()">DOWNLOAD EXCEL</button>
+<button onclick="downloadCSV()">DOWNLOAD CSV</button>
+<button class="orange" onclick="downloadJSON()">BACKUP JSON</button>
+<button class="red" onclick="clearData()">DELETE ALL DATA</button>
+
+<div class="table-wrap" style="margin-top:15px">
+<table>
+<thead>
+<tr>
+<th>S.No.</th>
+<th>Panchayat Name</th>
+<th>Work Code</th>
+<th>PM Awas ID</th>
+<th>Mandays Generated</th>
+<th>Jobcard No</th>
+</tr>
+</thead>
+<tbody id="tableBody">
+<tr><td colspan="6" style="text-align:center">अभी कोई डेटा नहीं है।</td></tr>
+</tbody>
+</table>
+</div>
+<p id="showing" class="note"></p>
+</div>
+
+<div class="card">
+<h3>4. डेटा नियम</h3>
+<ul class="note">
+<li>District: RAJGARH</li>
+<li>Block: BIAORA</li>
+<li>सभी 109 पंचायतों का डेटा एक टेबल में।</li>
+<li>Work Code के आधार पर Duplicate रिकॉर्ड हटेंगे।</li>
+<li>Work Name में PMAY-G REG. NO. के बाद वाली ID निकलेगी।</li>
+<li>Mandays Generated: Column 21 (Index 20)।</li>
+<li>Jobcard No: अंतिम उपलब्ध कॉलम से।</li>
+<li>एक से अधिक फाइल अपलोड करने पर नया डेटा पुराने डेटा में जुड़ेगा।</li>
+</ul>
+</div>
+
+</div>
+
+<footer>VB-G RAM G Data Collector | GitHub Pages</footer>
+
+<script>
+let records = [];
+let rawRows = [];
+
+function setStatus(msg){
+ document.getElementById("status").innerText=msg;
+}
+
+// Header और डेटा की पंक्ति पहचानना
+function normalize(v){
+ return String(v??"").trim().toLowerCase()
+ .replace(/\s+/g," ")
+ .replace(/[._-]/g," ");
+}
+
+function findHeaderIndex(rows){
+ for(let i=0;i<Math.min(rows.length,20);i++){
+  let r=rows[i].map(normalize);
+  let hasWork=r.some(x=>x.includes("work code"));
+  let hasName=r.some(x=>x.includes("work name"));
+  let hasPanchayat=r.some(x=>x.includes("panchayat"));
+  if(hasWork && hasName && hasPanchayat) return i;
+ }
+ return -1;
+}
+
+function findCol(headers,terms){
+ return headers.findIndex(h=>terms.some(t=>normalize(h).includes(t)));
+}
+
+function getLastValue(row){
+ for(let i=row.length-1;i>=0;i--){
+  let v=String(row[i]??"").trim();
+  if(v!=="") return v;
+ }
+ return "";
+}
+
+function extractAwasId(workName){
+ let s=String(workName??"");
+
+ let match=s.match(/PMAY[\s-]*G\s*REG\.?\s*NO\.?\s*[:\-]?\s*([A-Z0-9/-]+)/i);
+
+ if(match) return match[1].trim();
+
+ // वैकल्पिक ID पहचान
+ match=s.match(/\bMP\d{6,}\b/i);
+ return match ? match[0].trim() : "";
+}
+
+function getCell(row,index){
+ if(index<0 || index>=row.length) return "";
+ return String(row[index]??"").trim();
+}
+
+function processRows(rows){
+ if(!rows || !rows.length){
+  setStatus("कोई डेटा नहीं मिला।");
+  return;
+ }
+
+ let headerIndex=findHeaderIndex(rows);
+ let headers=headerIndex>=0 ? rows[headerIndex] : [];
+
+ let pCol=findCol(headers,["panchayat name"]);
+ let wCol=findCol(headers,["work code"]);
+ let nCol=findCol(headers,["work name"]);
+ let mCol=findCol(headers,["mandays generated"]);
+
+ // पोर्टल की निर्धारित कॉलम पोजीशन के अनुसार fallback
+ if(pCol<0) pCol=3;
+ if(wCol<0) wCol=6;
+ if(nCol<0) nCol=7;
+ if(mCol<0) mCol=20;
+
+ let start=headerIndex>=0 ? headerIndex+1 : 0;
+ let added=0, skipped=0;
+
+ for(let i=start;i<rows.length;i++){
+  let row=rows[i];
+
+  let panchayat=getCell(row,pCol);
+  let workCode=getCell(row,wCol);
+  let workName=getCell(row,nCol);
+  let mandays=getCell(row,mCol);
+  let jobcard=getLastValue(row);
+
+  // खाली और Header पंक्तियां छोड़ें
+  if(!workCode || !panchayat || !workName){
+   skipped++;
+   continue;
+  }
+
+  // District और Block का मिलान, यदि उपलब्ध हो
+  let district=getCell(row,1);
+  let block=getCell(row,2);
+
+  if(district && !normalize(district).includes("rajgarh")){
+   skipped++;
+   continue;
+  }
+
+  if(block && !normalize(block).includes("biaora")){
+   skipped++;
+   continue;
+  }
+
+  let awasId=extractAwasId(workName);
+
+  let numericMandays=Number(
+   String(mandays).replace(/,/g,"").trim()
+  );
+
+  if(!Number.isFinite(numericMandays)) numericMandays=0;
+
+  let record={
+   panchayat:panchayat,
+   workCode:workCode,
+   awasId:awasId,
+   mandays:numericMandays,
+   jobcard:jobcard
+  };
+
+  // Work Code से Duplicate हटाना
+  let existing=records.findIndex(x=>x.workCode===workCode);
+
+  if(existing>=0){
+   records[existing]=record;
+   skipped++;
+  }else{
+   records.push(record);
+   added++;
+  }
+ }
+
+ updateStats();
+ renderTable();
+
+ setStatus(
+  "डेटा सफलतापूर्वक प्रोसेस हुआ। नए रिकॉर्ड: "+added+
+  " | छोड़े/डुप्लीकेट: "+skipped+
+  " | कुल रिकॉर्ड: "+records.length
+ );
+}
+
+// Excel और CSV अपलोड
+async function processFile(){
+ let file=document.getElementById("fileInput").files[0];
+
+ if(!file){
+  alert("पहले Excel या CSV फाइल चुनें।");
+  return;
+ }
+
+ try{
+  setStatus("फाइल पढ़ी जा रही है...");
+
+  let data=await file.arrayBuffer();
+  let workbook=XLSX.read(data,{type:"array"});
+
+  let sheet=workbook.Sheets[workbook.SheetNames[0]];
+  let rows=XLSX.utils.sheet_to_json(sheet,{
+   header:1,
+   defval:"",
+   raw:false
+  });
+
+  processRows(rows);
+
+ }catch(e){
+  setStatus("फाइल पढ़ने में समस्या: "+e.message);
+ }
+}
+
+// वेबसाइट से Copy किया गया Tab Separated डेटा
+function processPaste(){
+ let text=document.getElementById("pasteData").value.trim();
+
+ if(!text){
+  alert("पहले टेबल Paste करें।");
+  return;
+ }
+
+ let rows=text.split(/\r?\n/).map(line=>line.split("\t"));
+
+ // Markdown Table भी स्वीकार करें
+ if(rows[0] && rows[0][0].includes("|")){
+  rows=rows.map(r=>r.join("\t")
+   .split("|").map(x=>x.trim()))
+   .filter(r=>!r.every(x=>/^[-:\s]*$/.test(x)));
+ }
+
+ processRows(rows);
+}
+
+function updateStats(){
+ document.getElementById("totalRecords").innerText=records.length;
+
+ let panchayats=new Set(records.map(x=>x.panchayat));
+ document.getElementById("totalPanchayat").innerText=panchayats.size;
+
+ document.getElementById("totalAwas").innerText=
+ records.filter(x=>x.awasId).length;
+
+ let total=records.reduce((s,x)=>s+x.mandays,0);
+ document.getElementById("totalMandays").innerText=
+ total.toLocaleString("en-IN");
+}
+
+function renderTable(){
+ let search=normalize(document.getElementById("searchBox").value);
+
+ let filtered=records.filter(x=>
+  normalize([
+   x.panchayat,x.workCode,x.awasId,x.jobcard
+  ].join(" ")).includes(search)
+ );
+
+ let html="";
+
+ filtered.forEach((x,i)=>{
+  html+=`<tr>
+   <td>${i+1}</td>
+   <td>${escapeHTML(x.panchayat)}</td>
+   <td>${escapeHTML(x.workCode)}</td>
+   <td>${escapeHTML(x.awasId)}</td>
+   <td>${x.mandays.toLocaleString("en-IN")}</td>
+   <td>${escapeHTML(x.jobcard)}</td>
+  </tr>`;
+ });
+
+ document.getElementById("tableBody").innerHTML=
+ html || '<tr><td colspan="6">कोई रिकॉर्ड नहीं मिला।</td></tr>';
+
+ document.getElementById("showing").innerText=
+ "दिखाए जा रहे रिकॉर्ड: "+filtered.length+
+ " | कुल रिकॉर्ड: "+records.length;
+}
+
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+// Excel Download
+function downloadExcel(){
+ if(!records.length){
+  alert("पहले डेटा Collect करें।");
+  return;
+ }
+
+ let data=records.map((x,i)=>({
+  "S.No.":i+1,
+  "Panchayat Name":x.panchayat,
+  "Work Code":x.workCode,
+  "PM Awas ID":x.awasId,
+  "Mandays Generated":x.mandays,
+  "Jobcard No":x.jobcard
+ }));
+
+ let ws=XLSX.utils.json_to_sheet(data);
+ let wb=XLSX.utils.book_new();
+
+ XLSX.utils.book_append_sheet(wb,ws,"PM Awas Data");
+
+ XLSX.writeFile(wb,"BIAORA_PM_AWAS_DATA.xlsx");
+}
+
+function downloadCSV(){
+ if(!records.length){
+  alert("पहले डेटा Collect करें।");
+  return;
+ }
+
+ let headers=[
+  "S.No.","Panchayat Name","Work Code",
+  "PM Awas ID","Mandays Generated","Jobcard No"
+ ];
+
+ let rows=[headers,...records.map((x,i)=>[
+  i+1,x.panchayat,x.workCode,x.awasId,x.mandays,x.jobcard
+ ])];
+
+ let csv="\uFEFF"+rows.map(r=>
+  r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
+ ).join("\r\n");
+
+ let blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="BIAORA_PM_AWAS_DATA.csv";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function downloadJSON(){
+ if(!records.length){
+  alert("पहले डेटा Collect करें।");
+  return;
+ }
+
+ let blob=new Blob([JSON.stringify(records,null,2)],{
+  type:"application/json"
+ });
+
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="BIAORA_PM_AWAS_BACKUP.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function clearData(){
+ if(!confirm("क्या आप सभी रिकॉर्ड हटाना चाहते हैं?")) return;
+
+ records=[];
+ updateStats();
+ renderTable();
+ setStatus("सभी रिकॉर्ड हटा दिए गए हैं।");
+}
+</script>
+
+</body>
+</html>
