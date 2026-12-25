@@ -1,0 +1,439 @@
+{
+  "title": "PMAY-G TONKA Dashboard",
+  "updated": "2026-12-25T14:21:57.942Z",
+  "totalRecords": 72,
+  "records": [
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6318513",
+      "jcn": "MP-26-004-099-001/274-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6313912",
+      "jcn": "MP-26-004-099-001/222-A",
+      "mandays": 10
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6314306",
+      "jcn": "MP-26-004-099-001/170",
+      "mandays": 24
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6315399",
+      "jcn": "MP-26-004-099-001/100-A",
+      "mandays": 25
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6315725",
+      "jcn": "MP-26-004-099-001/193",
+      "mandays": 44
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6316072",
+      "jcn": "MP-26-004-099-001/36",
+      "mandays": 52
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6318510",
+      "jcn": "MP-26-004-099-001/145",
+      "mandays": 25
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6338901",
+      "jcn": "MP-26-004-099-001/216",
+      "mandays": 36
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309076",
+      "jcn": "MP-26-004-099-002/7",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6314774",
+      "jcn": "MP-26-004-099-002/147",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6315299",
+      "jcn": "MP-26-004-099-001/124-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6370325",
+      "jcn": "MP-26-004-099-002/43",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6370792",
+      "jcn": "MP-26-004-099-001/113-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6308871",
+      "jcn": "MP-26-004-099-003/5",
+      "mandays": 23
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309064",
+      "jcn": "MP-26-004-099-001/200-B",
+      "mandays": 12
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309079",
+      "jcn": "MP-26-004-099-002/30-A",
+      "mandays": 25
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309272",
+      "jcn": "MP-26-004-099-001/56-A",
+      "mandays": 12
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309394",
+      "jcn": "MP-26-004-099-001/204-A",
+      "mandays": 48
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309401",
+      "jcn": "MP-26-004-099-001/111",
+      "mandays": 58
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309403",
+      "jcn": "MP-26-004-099-001/135",
+      "mandays": 38
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6313900",
+      "jcn": "MP-26-004-099-001/133-B",
+      "mandays": 60
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6371245",
+      "jcn": "MP-26-004-099-002/50",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6315685",
+      "jcn": "MP-26-004-099-002/149",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6383053",
+      "jcn": "MP-26-004-099-001/298",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6338930",
+      "jcn": "MP-26-004-099-002/91-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6370831",
+      "jcn": "MP-26-004-099-002/24-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6314561",
+      "jcn": "MP-26-004-099-001/259",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6318517",
+      "jcn": "MP-26-004-099-001/168",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6383196",
+      "jcn": "MP-26-004-099-001/106-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309077",
+      "jcn": "MP-26-004-099-001/297",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6315387",
+      "jcn": "MP-26-004-099-001/134-B",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6318512",
+      "jcn": "MP-26-004-099-001/33-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6338980",
+      "jcn": "MP-26-004-099-002/156",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6339007",
+      "jcn": "MP-26-004-099-001/293",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6339035",
+      "jcn": "MP-26-004-099-001/221-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6370773",
+      "jcn": "MP-26-004-099-001/301",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6371124",
+      "jcn": "MP-26-004-099-001/149",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6371280",
+      "jcn": "MP-26-004-099-001/72-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6382913",
+      "jcn": "MP-26-004-099-001/79",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6386264",
+      "jcn": "MP-26-004-099-001/130-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6386420",
+      "jcn": "MP-26-004-099-002/7-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309075",
+      "jcn": "MP-26-004-099-001/125-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6370145",
+      "jcn": "MP-26-004-099-001/144-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6370674",
+      "jcn": "MP-26-004-099-002/37",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6371412",
+      "jcn": "MP-26-004-099-001/285",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309042",
+      "jcn": "MP-26-004-099-001/165-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6318511",
+      "jcn": "MP-26-004-099-001/163",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309069",
+      "jcn": "MP-26-004-099-001/151-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6313943",
+      "jcn": "MP-26-004-099-001/199-B",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6370685",
+      "jcn": "MP-26-004-099-001/3-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6409189",
+      "jcn": "MP-26-004-099-002/153",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6449189",
+      "jcn": "MP-26-004-099-001/294",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309078",
+      "jcn": "MP-26-004-099-001/155-A",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309393",
+      "jcn": "MP-26-004-099-001/54",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6313975",
+      "jcn": "MP-26-004-099-001/112",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6338990",
+      "jcn": "MP-26-004-099-001/221",
+      "mandays": 28
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6339032",
+      "jcn": "MP-26-004-099-002/13",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6339042",
+      "jcn": "MP-26-004-099-001/166-B",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6370100",
+      "jcn": "MP-26-004-099-001/198-B",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6370447",
+      "jcn": "MP-26-004-099-001/40",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6338931",
+      "jcn": "MP-26-004-099-001/287",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6339024",
+      "jcn": "MP-26-004-099-002/154",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6339068",
+      "jcn": "MP-26-004-099-001/184-B",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6450799",
+      "jcn": "MP-26-004-099-001/216-A",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6309274",
+      "jcn": "MP-26-004-099-002/28-A",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6313903",
+      "jcn": "MP-26-004-099-002/157",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6315301",
+      "jcn": "MP-26-004-099-002/75",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6316806",
+      "jcn": "MP-26-004-099-002/151",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6318520",
+      "jcn": "MP-26-004-099-001/75-A",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6371151",
+      "jcn": "MP-26-004-099-002/23",
+      "mandays": 14
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6313911",
+      "jcn": "MP-26-004-099-001/189",
+      "mandays": 0
+    },
+    {
+      "panchayat": "TONKA",
+      "workCode": "1726004099/IF/IAY/6383197",
+      "jcn": "MP-26-004-099-001/146",
+      "mandays": 0
+    }
+  ]
+}
